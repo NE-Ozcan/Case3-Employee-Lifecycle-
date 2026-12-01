@@ -1,0 +1,11 @@
+# Voorbeeld-variabelen voor Ansible Vault.
+# Kopieer naar vault.yml en versleutel met:
+#   ansible-vault encrypt ansible/group_vars/all/vault.yml
+#
+# Let op: commit NOOIT een onversleutelde vault.yml naar Git!
+
+vault_postgres_user: "keycloak"
+vault_postgres_password: "VERVANG_DOOR_STERK_WACHTWOORD"
+vault_postgres_db: "keycloak"
+vault_keycloak_admin: "admin"
+vault_keycloak_admin_password: "VERVANG_DOOR_STERK_ADMIN_WACHTWOORD"

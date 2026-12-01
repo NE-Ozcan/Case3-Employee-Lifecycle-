@@ -1,0 +1,159 @@
+---
+- name: Linux OS Hardening, K3s Installatie & IAM Stack (Bergman Clinics CS3)
+  hosts: k3s_nodes
+  become: true
+
+  vars:
+    k3s_manifests_dir: /var/lib/rancher/k3s/server/manifests/bergman-iam
+
+  tasks:
+    # ---------------------------------------------------------
+    # 1. Basispackages & Security Tooling
+    # ---------------------------------------------------------
+    - name: Update apt package cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Installeer verplichte systeem- en securitypackages
+      ansible.builtin.apt:
+        name:
+          - curl
+          - ufw
+          - fail2ban
+          - jq
+          - unattended-upgrades
+        state: present
+
+    # ---------------------------------------------------------
+    # 2. Firewall Hardening (UFW)
+    # ---------------------------------------------------------
+    - name: Configureer UFW standaardbeleid (default deny incoming)
+      community.general.ufw:
+        direction: incoming
+        policy: deny
+
+    - name: Configureer UFW uitgaand beleid (default allow outgoing)
+      community.general.ufw:
+        direction: outgoing
+        policy: allow
+
+    - name: Sta alleen noodzakelijke poorten toe (SSH, HTTP/HTTPS, K3s API)
+      community.general.ufw:
+        rule: allow
+        port: "{{ item }}"
+        proto: tcp
+      loop:
+        - "22"
+        - "80"
+        - "443"
+        - "6443"
+
+    - name: Schakel UFW firewall in
+      community.general.ufw:
+        state: enabled
+
+    # ---------------------------------------------------------
+    # 3. SSH & Fail2ban Hardening
+    # ---------------------------------------------------------
+    - name: Harden SSH-configuratie (geen root login, geen wachtwoorden)
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: "{{ item.regexp }}"
+        line: "{{ item.line }}"
+        validate: "/usr/sbin/sshd -t -f %s"
+      loop:
+        - { regexp: '^#?PermitRootLogin', line: 'PermitRootLogin no' }
+        - { regexp: '^#?PasswordAuthentication', line: 'PasswordAuthentication no' }
+        - { regexp: '^#?PubkeyAuthentication', line: 'PubkeyAuthentication yes' }
+        - { regexp: '^#?X11Forwarding', line: 'X11Forwarding no' }
+        - { regexp: '^#?MaxAuthTries', line: 'MaxAuthTries 3' }
+      notify: Restart ssh
+
+    - name: Configureer Fail2ban voor SSH brute-force bescherming
+      ansible.builtin.template:
+        src: templates/jail.local.j2
+        dest: /etc/fail2ban/jail.local
+        mode: "0644"
+      notify: Restart fail2ban
+
+    - name: Zorg dat Fail2ban actief is en bij boot start
+      ansible.builtin.service:
+        name: fail2ban
+        state: started
+        enabled: true
+
+    # ---------------------------------------------------------
+    # 4. Kernel / Sysctl instellingen voor K3s
+    # ---------------------------------------------------------
+    - name: Schakel IP forwarding en netfilter in voor K3s networking
+      ansible.posix.sysctl:
+        name: "{{ item.name }}"
+        value: "{{ item.value }}"
+        sysctl_file: /etc/sysctl.d/99-k3s-hardening.conf
+        reload: true
+      loop:
+        - { name: "net.ipv4.ip_forward", value: "1" }
+        - { name: "net.ipv4.conf.all.rp_filter", value: "1" }
+
+    # ---------------------------------------------------------
+    # 5. K3s Installatie (Lichtgewicht Kubernetes)
+    # ---------------------------------------------------------
+    - name: Controleer of K3s al geinstalleerd is
+      ansible.builtin.stat:
+        path: /usr/local/bin/k3s
+      register: k3s_bin
+
+    - name: Installeer K3s met veilige kubeconfig-rechten
+      ansible.builtin.shell: |
+        curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="--write-kubeconfig-mode 644" sh -
+      args:
+        creates: /usr/local/bin/k3s
+      when: not k3s_bin.stat.exists
+
+    - name: Wacht tot K3s node Ready is
+      ansible.builtin.command: k3s kubectl wait --for=condition=Ready node --all --timeout=120s
+      changed_when: false
+
+    # ---------------------------------------------------------
+    # 6. Deploy PostgreSQL (PVC) & Keycloak met Secrets/Vault
+    # ---------------------------------------------------------
+    - name: Maak manifest-directory aan op de host
+      ansible.builtin.file:
+        path: "{{ k3s_manifests_dir }}"
+        state: directory
+        mode: "0750"
+
+    - name: Render Kubernetes Secrets vanuit Ansible Vault
+      ansible.builtin.template:
+        src: templates/01-secrets.yaml.j2
+        dest: "{{ k3s_manifests_dir }}/01-secrets.yaml"
+        mode: "0600"
+      no_log: true
+      when: vault_postgres_password is defined
+
+    - name: Kopieer K3s manifests (Namespace, PostgreSQL PVC, Keycloak + Realm)
+      ansible.builtin.copy:
+        src: "../k8s/{{ item }}"
+        dest: "{{ k3s_manifests_dir }}/{{ item }}"
+        mode: "0644"
+      loop:
+        - 00-namespace.yaml
+        - 02-postgres.yaml
+        - 03-keycloak-realm.yaml
+        - 03-keycloak.yaml
+
+    - name: Pas alle manifests toe op het K3s-cluster
+      ansible.builtin.command: "k3s kubectl apply -f {{ k3s_manifests_dir }}/"
+      changed_when: true
+
+  handlers:
+    - name: Restart ssh
+      ansible.builtin.service:
+        name: ssh
+        state: restarted
+
+    - name: Restart fail2ban
+      ansible.builtin.service:
+        name: fail2ban
+        state: restarted

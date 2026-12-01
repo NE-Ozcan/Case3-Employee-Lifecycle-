@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: bergman-iam
+  labels:
+    project: case-study-3
+    environment: dev

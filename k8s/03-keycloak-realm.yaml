@@ -1,0 +1,82 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bergman-realm-config
+  namespace: bergman-iam
+data:
+  bergman-realm.json: |
+    {
+      "realm": "bergman-clinics",
+      "displayName": "Bergman Clinics IAM",
+      "enabled": true,
+      "registrationAllowed": false,
+      "loginWithEmailAllowed": true,
+      "duplicateEmailsAllowed": false,
+      "resetPasswordAllowed": false,
+      "bruteForceProtected": true,
+      "permanentLockout": false,
+      "maxFailureWaitSeconds": 900,
+      "failureFactor": 5,
+      "ssoSessionIdleTimeout": 1800,
+      "ssoSessionMaxLifespan": 36000,
+      "roles": {
+        "realm": [
+          {
+            "name": "chirurg",
+            "description": "Medisch specialist / chirurg met EPD-toegang"
+          },
+          {
+            "name": "verpleegkundige",
+            "description": "Verpleegkundig personeel op kliniekterminals"
+          },
+          {
+            "name": "kliniekadministratie",
+            "description": "Patientenplanning en balie-intake (geen medisch dossier)"
+          },
+          {
+            "name": "hr-medewerker",
+            "description": "HR / P&O personeelsmutaties"
+          },
+          {
+            "name": "it-beheerder",
+            "description": "Kliniek IT & platformbeheer (gescheiden van medische data)"
+          }
+        ]
+      },
+      "groups": [
+        { "name": "bergman-alle-medewerkers", "path": "/bergman-alle-medewerkers" },
+        { "name": "bergman-chirurgen", "path": "/bergman-chirurgen" },
+        { "name": "bergman-verpleegkundigen", "path": "/bergman-verpleegkundigen" },
+        { "name": "bergman-administratie", "path": "/bergman-administratie" },
+        { "name": "bergman-hr", "path": "/bergman-hr" },
+        { "name": "bergman-it-beheer", "path": "/bergman-it-beheer" }
+      ],
+      "clients": [
+        {
+          "clientId": "bergman-portaal",
+          "name": "Bergman Clinics Medewerkersportaal",
+          "enabled": true,
+          "protocol": "openid-connect",
+          "publicClient": true,
+          "standardFlowEnabled": true,
+          "directAccessGrantsEnabled": false,
+          "redirectUris": [
+            "http://localhost:8000/*",
+            "http://localhost:8080/*"
+          ],
+          "webOrigins": [
+            "http://localhost:8000",
+            "http://localhost:8080"
+          ]
+        },
+        {
+          "clientId": "lifecycle-automation",
+          "name": "Identity Lifecycle Script (lifecycle.py)",
+          "enabled": true,
+          "protocol": "openid-connect",
+          "publicClient": false,
+          "standardFlowEnabled": true,
+          "directAccessGrantsEnabled": true
+        }
+      ]
+    }

@@ -1,0 +1,9 @@
+# Fail2ban jail configuratie voor Bergman Clinics Linux-hosts (managed by Ansible)
+[sshd]
+enabled = true
+port = ssh
+filter = sshd
+logpath = /var/log/auth.log
+maxretry = 5
+findtime = 600
+bantime = 3600
