@@ -11,13 +11,53 @@ data:
       - job_name: "prometheus"
         static_configs:
           - targets: ["localhost:9090"]
+      - job_name: "node-exporter"
+        static_configs:
+          - targets: ["node-exporter:9100"]
       - job_name: "keycloak"
         metrics_path: /metrics
         static_configs:
-          - targets: ["keycloak:8080"]
-      - job_name: "postgres-db"
-        static_configs:
-          - targets: ["postgres-db:5432"]
+          - targets: ["keycloak:9000"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-exporter
+  namespace: bergman-iam
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: node-exporter
+  template:
+    metadata:
+      labels:
+        app: node-exporter
+    spec:
+      containers:
+        - name: node-exporter
+          image: prom/node-exporter:v1.8.2
+          ports:
+            - containerPort: 9100
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "32Mi"
+            limits:
+              cpu: "100m"
+              memory: "64Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: node-exporter
+  namespace: bergman-iam
+spec:
+  selector:
+    app: node-exporter
+  ports:
+    - port: 9100
+      targetPort: 9100
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -184,13 +224,134 @@ data:
     datasources:
       - name: Prometheus
         type: prometheus
+        uid: prometheus-ds
         access: proxy
         url: http://prometheus:9090
         isDefault: true
       - name: Loki
         type: loki
+        uid: loki-ds
         access: proxy
         url: http://loki:3100
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboards-provider
+  namespace: bergman-iam
+data:
+  dashboards.yaml: |
+    apiVersion: 1
+    providers:
+      - name: "bergman-case3"
+        orgId: 1
+        folder: "Bergman Clinics (Case 3)"
+        type: file
+        disableDeletion: false
+        editable: true
+        options:
+          path: /var/lib/grafana/dashboards
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-bergman
+  namespace: bergman-iam
+data:
+  bergman-case3.json: |
+    {
+      "uid": "bergman-cs3-overview",
+      "title": "Bergman Clinics — K3s, IAM & Logs (Case 3)",
+      "timezone": "browser",
+      "schemaVersion": 39,
+      "refresh": "10s",
+      "time": { "from": "now-30m", "to": "now" },
+      "panels": [
+        {
+          "id": 1,
+          "type": "timeseries",
+          "title": "Cluster Node CPU Gebruik (%)",
+          "gridPos": { "h": 8, "w": 8, "x": 0, "y": 0 },
+          "datasource": { "type": "prometheus", "uid": "prometheus-ds" },
+          "targets": [
+            {
+              "expr": "100 - (avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[1m])) * 100)",
+              "legendFormat": "CPU %"
+            }
+          ],
+          "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 } }
+        },
+        {
+          "id": 2,
+          "type": "timeseries",
+          "title": "Cluster Node RAM Gebruik (%)",
+          "gridPos": { "h": 8, "w": 8, "x": 8, "y": 0 },
+          "datasource": { "type": "prometheus", "uid": "prometheus-ds" },
+          "targets": [
+            {
+              "expr": "(1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100",
+              "legendFormat": "RAM %"
+            }
+          ],
+          "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 } }
+        },
+        {
+          "id": 3,
+          "type": "stat",
+          "title": "Actieve Scrape Targets (Prometheus)",
+          "gridPos": { "h": 8, "w": 8, "x": 16, "y": 0 },
+          "datasource": { "type": "prometheus", "uid": "prometheus-ds" },
+          "targets": [
+            {
+              "expr": "up",
+              "legendFormat": "{{job}}"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "mappings": [
+                { "type": "value", "options": { "1": { "text": "UP", "color": "green" }, "0": { "text": "DOWN", "color": "red" } } }
+              ]
+            }
+          }
+        },
+        {
+          "id": 4,
+          "type": "timeseries",
+          "title": "Netwerkverkeer (Bytes/sec)",
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+          "datasource": { "type": "prometheus", "uid": "prometheus-ds" },
+          "targets": [
+            {
+              "expr": "sum(rate(node_network_receive_bytes_total{device!=\"lo\"}[1m]))",
+              "legendFormat": "Ontvangen (RX)"
+            },
+            {
+              "expr": "sum(rate(node_network_transmit_bytes_total{device!=\"lo\"}[1m]))",
+              "legendFormat": "Verzonden (TX)"
+            }
+          ],
+          "fieldConfig": { "defaults": { "unit": "Bps" } }
+        },
+        {
+          "id": 5,
+          "type": "logs",
+          "title": "Centrale Pod Logs — bergman-iam (Loki / REQ-NCA-P3-05)",
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+          "datasource": { "type": "loki", "uid": "loki-ds" },
+          "targets": [
+            {
+              "expr": "{job=\"varlogs\"}"
+            }
+          ],
+          "options": {
+            "showTime": true,
+            "wrapLogMessage": true,
+            "enableLogDetails": true
+          }
+        }
+      ]
+    }
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -233,10 +394,20 @@ spec:
           volumeMounts:
             - name: datasources
               mountPath: /etc/grafana/provisioning/datasources
+            - name: dashboards-provider
+              mountPath: /etc/grafana/provisioning/dashboards
+            - name: dashboard-bergman
+              mountPath: /var/lib/grafana/dashboards
       volumes:
         - name: datasources
           configMap:
             name: grafana-datasources
+        - name: dashboards-provider
+          configMap:
+            name: grafana-dashboards-provider
+        - name: dashboard-bergman
+          configMap:
+            name: grafana-dashboard-bergman
 ---
 apiVersion: v1
 kind: Service

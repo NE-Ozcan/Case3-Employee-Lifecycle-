@@ -19,7 +19,10 @@ spec:
           args: ["start-dev", "--import-realm"]
           ports:
             - containerPort: 8080
+            - containerPort: 9000
           env:
+            - name: KC_METRICS_ENABLED
+              value: "true"
             - name: KC_DB
               value: "postgres"
             - name: KC_DB_URL
@@ -76,6 +79,11 @@ spec:
   selector:
     app: keycloak
   ports:
-    - protocol: TCP
+    - name: http
+      protocol: TCP
       port: 8080
       targetPort: 8080
+    - name: metrics
+      protocol: TCP
+      port: 9000
+      targetPort: 9000

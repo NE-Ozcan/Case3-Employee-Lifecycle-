@@ -164,3 +164,13 @@ Healthchecks:
 - **Prometheus:** `Prometheus Server is Ready.`
 - **Grafana:** `{"database": "ok", "version": "11.3.0"}`
 - **Linters:** `ruff` en `yamllint` gaven 0 fouten.
+
+---
+
+## 4. Visuele Bewijslast (Keycloak Omgeving)
+
+1. **`05_Keycloak_Clients_Bergman_Clinics.png`:** Overzicht van de OIDC-clients (`bergman-portaal` en `lifecycle-automation`) in de realm `bergman-clinics`.
+2. **`06_Keycloak_Realm_Roles_Bergman_Clinics.png`:** De 5 functierollen van Bergman Clinics (`chirurg`, `verpleegkundige`, `kliniekadministratie`, `hr-medewerker`, `it-beheerder`).
+3. **`07_Keycloak_Users_Daan_Bakker_Lifecycle.png`:** Gebruiker `daan.bakker`, automatisch aangemaakt in Keycloak via `lifecycle.py --provider keycloak`.
+4. **`08_Keycloak_Groups_Lifecycle_Setup.png`:** De 11 groepen in Keycloak (zowel de `bergman-*` groepen als de via `lifecycle.py setup` aangemaakte groepen).
+5. **`09_Keycloak_Client_Scopes.png`:** De gekoppelde OpenID Connect en SAML client scopes voor token-claims.
