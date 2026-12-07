@@ -6,8 +6,9 @@ Joiner / mover / leaver voor Innovatech Solutions:
   medewerkerstabel (SQLite)  ->  identity provider  ->  audit-log
 
 Providers:
-  lokaal  - nep-identity provider in een JSON-bestand (geen cloud nodig; oefenen en fallback)
-  aws     - AWS IAM Identity Center via boto3 (identitystore + sso-admin)
+  lokaal    - nep-identity provider in een JSON-bestand (geen cloud nodig; oefenen en fallback)
+  aws       - AWS IAM Identity Center via boto3 (identitystore + sso-admin)
+  keycloak  - Keycloak REST API op K3s (gekozen productie-route voor Bergman Clinics)
 
 Op Windows (PowerShell): gebruik `python` in plaats van `python3`.
 
@@ -53,6 +54,7 @@ import uuid
 from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
+PG_DSN = os.environ.get("ILM_PG_DSN", "")
 DB_PAD = Path(os.environ.get("ILM_DB", HIER / "medewerkers.db"))
 ROLLEN_PAD = Path(os.environ.get("ILM_ROLLEN", HIER / "rollen.json"))
 AUDIT_PAD = Path(os.environ.get("ILM_AUDIT", HIER / "audit.log"))
@@ -141,16 +143,61 @@ class Audit:
 
 # --------------------------------------------------------------------------- database
 
+class _PgCursorWrapper:
+    """Maakt psycopg2-queries compatibel met sqlite3 '?' placeholders."""
+
+    def __init__(self, cur):
+        self._cur = cur
+
+    def fetchall(self):
+        return self._cur.fetchall()
+
+    def fetchone(self):
+        return self._cur.fetchone()
+
+
+class _PgConnWrapper:
+    def __init__(self, dsn):
+        import psycopg2
+        import psycopg2.extras
+
+        self._con = psycopg2.connect(dsn)
+        self._cursor_factory = psycopg2.extras.RealDictCursor
+
+    def execute(self, sql, params=()):
+        cur = self._con.cursor(cursor_factory=self._cursor_factory)
+        cur.execute(sql.replace("?", "%s"), params)
+        return _PgCursorWrapper(cur)
+
+    def commit(self):
+        self._con.commit()
+
+    def close(self):
+        self._con.close()
+
+
+def db_is_postgres():
+    return bool(PG_DSN)
+
+
+def db_bestaat():
+    return True if db_is_postgres() else DB_PAD.exists()
+
+
 def db():
+    if db_is_postgres():
+        return _PgConnWrapper(PG_DSN)
     con = sqlite3.connect(DB_PAD)
     con.row_factory = sqlite3.Row
     return con
 
 
 def init_db(_args):
-    if DB_PAD.exists():
+    if not db_is_postgres() and DB_PAD.exists():
         DB_PAD.unlink()
     con = db()
+    if db_is_postgres():
+        con.execute("DROP TABLE IF EXISTS employees")
     con.execute(
         """CREATE TABLE employees (
                id          INTEGER PRIMARY KEY,
@@ -170,7 +217,8 @@ def init_db(_args):
             (mid, vn, an, email, afd, rol, status, nu()),
         )
     con.commit()
-    ok(f"Database {DB_PAD.name} aangemaakt met {len(DEMO_MEDEWERKERS)} medewerkers")
+    naam_db = "PostgreSQL (bergman-iam)" if db_is_postgres() else DB_PAD.name
+    ok(f"Database {naam_db} aangemaakt met {len(DEMO_MEDEWERKERS)} medewerkers")
     lijst(None)
 
 
@@ -438,8 +486,118 @@ class AwsIdP:
                                          MembershipId=membership_id)
 
 
+class KeycloakFout(Exception):
+    """Foutmelding bij communicatie met de Keycloak Admin REST API."""
+
+
+class KeycloakIdP:
+    """Identity provider voor Keycloak op K3s via de Admin REST API."""
+
+    naam = "keycloak"
+
+    def __init__(self):
+        try:
+            import requests
+        except ImportError as e:
+            raise KeycloakFout("Module 'requests' ontbreekt. Installeer met: pip install requests") from e
+
+        self.requests = requests
+        self.base_url = os.environ.get("KC_URL", "http://localhost:8080").rstrip("/")
+        self.realm = os.environ.get("KC_REALM", "bergman-clinics")
+        self.admin_user = os.environ.get("KC_ADMIN_USER", "admin")
+        self.admin_password = os.environ.get("KC_ADMIN_PASSWORD", "")
+        if not self.admin_password:
+            raise KeycloakFout(
+                "KC_ADMIN_PASSWORD ontbreekt in omgevingsvariabelen. "
+                "Haal het wachtwoord op uit secret 'iam-db-secret'."
+            )
+        self.token = self._haal_token()
+
+    def _haal_token(self):
+        url = f"{self.base_url}/realms/master/protocol/openid-connect/token"
+        try:
+            r = self.requests.post(
+                url,
+                data={
+                    "client_id": "admin-cli",
+                    "username": self.admin_user,
+                    "password": self.admin_password,
+                    "grant_type": "password",
+                },
+                timeout=10,
+            )
+            r.raise_for_status()
+            return r.json()["access_token"]
+        except Exception as e:
+            raise KeycloakFout(f"Kan geen token ophalen bij Keycloak ({url}): {e}") from e
+
+    def _api(self, method, path, **kwargs):
+        url = f"{self.base_url}/admin/realms/{self.realm}{path}"
+        headers = kwargs.pop("headers", {})
+        headers["Authorization"] = f"Bearer {self.token}"
+        try:
+            r = self.requests.request(method, url, headers=headers, timeout=10, **kwargs)
+            if r.status_code == 401:
+                self.token = self._haal_token()
+                headers["Authorization"] = f"Bearer {self.token}"
+                r = self.requests.request(method, url, headers=headers, timeout=10, **kwargs)
+            r.raise_for_status()
+            return r
+        except Exception as e:
+            raise KeycloakFout(f"Keycloak API fout bij {method} {path}: {e}") from e
+
+    def zoek_user(self, username):
+        r = self._api("GET", "/users", params={"username": username, "exact": "true"})
+        users = r.json()
+        return users[0]["id"] if users else None
+
+    def maak_user(self, username, voornaam, achternaam, email):
+        payload = {
+            "username": username,
+            "firstName": voornaam,
+            "lastName": achternaam,
+            "email": email,
+            "enabled": True,
+            "emailVerified": True,
+        }
+        self._api("POST", "/users", json=payload)
+        uid = self.zoek_user(username)
+        if not uid:
+            raise KeycloakFout(f"User '{username}' aangemaakt maar niet teruggevonden via API")
+        return uid
+
+    def verwijder_user(self, uid):
+        self._api("DELETE", f"/users/{uid}")
+
+    def zoek_groep(self, naam):
+        r = self._api("GET", "/groups", params={"search": naam, "exact": "true"})
+        for g in r.json():
+            if g.get("name") == naam:
+                return g["id"]
+        return None
+
+    def maak_groep(self, naam, omschrijving):
+        self._api("POST", "/groups", json={"name": naam, "attributes": {"description": [omschrijving]}})
+        gid = self.zoek_groep(naam)
+        if not gid:
+            raise KeycloakFout(f"Groep '{naam}' aangemaakt maar niet teruggevonden via API")
+        return gid
+
+    def groepen_van(self, uid):
+        """-> {groepsnaam: 'uid:gid'}"""
+        r = self._api("GET", f"/users/{uid}/groups")
+        return {g["name"]: f"{uid}:{g['id']}" for g in r.json()}
+
+    def voeg_toe(self, uid, gid):
+        self._api("PUT", f"/users/{uid}/groups/{gid}")
+
+    def haal_weg(self, membership_id):
+        uid, gid = membership_id.split(":", 1)
+        self._api("DELETE", f"/users/{uid}/groups/{gid}")
+
+
 def maak_provider(naam):
-    return {"lokaal": LokaalIdP, "aws": AwsIdP}[naam]()
+    return {"lokaal": LokaalIdP, "aws": AwsIdP, "keycloak": KeycloakIdP}[naam]()
 
 
 # --------------------------------------------------------------------------- lifecycle
@@ -558,16 +716,19 @@ def sync(idp, dry_run, audit, rollen):
     teller = {"joiner": 0, "controle": 0, "leaver": 0}
     for r in rijen:
         if r["status"] == "nieuw":
-            joiner(idp, r["id"], dry_run, audit, rollen); teller["joiner"] += 1
+            joiner(idp, r["id"], dry_run, audit, rollen)
+            teller["joiner"] += 1
         elif r["status"] == "actief":
             if not idp.zoek_user(gebruikersnaam(*_naam(r["id"]))):
                 joiner(idp, r["id"], dry_run, audit, rollen,
                        reden="  [status actief, maar nog geen account]")
                 teller["joiner"] += 1
             else:
-                mover(idp, r["id"], None, dry_run, audit, rollen); teller["controle"] += 1
+                mover(idp, r["id"], None, dry_run, audit, rollen)
+                teller["controle"] += 1
         elif r["status"] == "vertrekt":
-            leaver(idp, r["id"], False, dry_run, audit, rollen); teller["leaver"] += 1
+            leaver(idp, r["id"], False, dry_run, audit, rollen)
+            teller["leaver"] += 1
     print()
     ok(f"sync klaar: {teller['joiner']} joiners, {teller['controle']} gecontroleerd, "
        f"{teller['leaver']} leavers")
@@ -626,7 +787,7 @@ def toon_audit(mid, n):
 def main():
     p = argparse.ArgumentParser(description="Identity Lifecycle Management (WS1 CS3)")
     p.add_argument("--provider", default=os.environ.get("ILM_PROVIDER", "lokaal"),
-                   choices=["lokaal", "aws"])
+                   choices=["lokaal", "aws", "keycloak"])
     p.add_argument("--dry-run", action="store_true",
                    help="laat zien wat er zou gebeuren, verander niets")
     # --dry-run mag ook achter het subcommando staan
@@ -661,13 +822,13 @@ def main():
     if a.cmd == "init-db":
         return init_db(a)
     if a.cmd == "lijst":
-        if not DB_PAD.exists():
+        if not db_bestaat():
             fout("Geen database gevonden. Draai eerst: python lifecycle.py init-db  (macOS/Linux: python3)")
             sys.exit(2)
         return lijst(a)
     if a.cmd == "audit":
         return toon_audit(a.id, a.n)
-    if not DB_PAD.exists() and a.cmd not in ("setup", "rollen"):
+    if not db_bestaat() and a.cmd not in ("setup", "rollen"):
         fout("Geen database gevonden. Draai eerst: python lifecycle.py init-db  (macOS/Linux: python3)")
         sys.exit(2)
     if a.cmd == "zet-status":
@@ -679,7 +840,7 @@ def main():
         return toon_rollen(rollen)
     try:
         uitvoeren(a, rollen)
-    except AwsFout as e:
+    except (AwsFout, KeycloakFout) as e:
         fout(str(e))
         sys.exit(4)
 
