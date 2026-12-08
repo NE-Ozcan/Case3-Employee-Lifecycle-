@@ -9,6 +9,12 @@ python3 scripts/asbuilt_diagram.py      # -> docs/AS-BUILT_Topologie.png
 
 ![As-built topologie](docs/AS-BUILT_Topologie.png)
 
+## 0. Vergelijking: Huidige Situatie (As-Built) vs. Eindproduct (To-Be) & RBAC-Rechtenmatrix
+
+Onderstaand overzicht zet de huidige draaiende omgeving op de laptop naast de geharde doelarchitectuur (Week 15–17) en de volledige NEN 7510 rechtenmatrix uit `rollen.json`:
+
+![As-Built vs To-Be en RBAC Architectuur](docs/screenshots/12_AsBuilt_vs_ToBe_en_RBAC_Architectuur.png)
+
 ## 1. Wat draait er echt (gemeten met kubectl / docker / Keycloak API)
 
 | Laag | As-built | Bron |
