@@ -76,6 +76,7 @@ metadata:
   name: keycloak
   namespace: bergman-iam
 spec:
+  type: NodePort
   selector:
     app: keycloak
   ports:
@@ -83,6 +84,7 @@ spec:
       protocol: TCP
       port: 8080
       targetPort: 8080
+      nodePort: 30081
     - name: metrics
       protocol: TCP
       port: 9000

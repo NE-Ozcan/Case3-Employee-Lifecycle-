@@ -57,7 +57,7 @@ jobs:
       - name: Test dry-run (joiner, mover, leaver)
         run: |
           python3 lifecycle.py joiner 1004 --dry-run
-          python3 lifecycle.py mover 1004 --rol manager --dry-run
+          python3 lifecycle.py mover 1004 --rol it-beheerder --dry-run
           python3 lifecycle.py leaver 1004 --dry-run
 
       - name: Test joiner and idempotency
@@ -75,7 +75,7 @@ jobs:
 
       - name: Test mover, leaver and audit
         run: |
-          python3 lifecycle.py mover 1004 --rol manager
+          python3 lifecycle.py mover 1004 --rol it-beheerder
           python3 lifecycle.py leaver 1004
           python3 lifecycle.py toon 1004
           python3 lifecycle.py audit

@@ -2,7 +2,7 @@
 """
 Identity Lifecycle Management - demoscript WS1 (CS3, MA-NCA), versie 2
 
-Joiner / mover / leaver voor Innovatech Solutions:
+Joiner / mover / leaver voor Bergman Clinics B.V.:
   medewerkerstabel (SQLite)  ->  identity provider  ->  audit-log
 
 Providers:
@@ -59,19 +59,19 @@ DB_PAD = Path(os.environ.get("ILM_DB", HIER / "medewerkers.db"))
 ROLLEN_PAD = Path(os.environ.get("ILM_ROLLEN", HIER / "rollen.json"))
 AUDIT_PAD = Path(os.environ.get("ILM_AUDIT", HIER / "audit.log"))
 LOKAAL_IDP_PAD = Path(os.environ.get("ILM_LOKAAL_IDP", HIER / "lokaal-idp.json"))
-EMAILDOMEIN = os.environ.get("ILM_DOMEIN", "innovatech.example")
+EMAILDOMEIN = os.environ.get("ILM_DOMEIN", "bergmanclinics.example")
 
 STATUSSEN = ("nieuw", "actief", "vertrekt", "uit_dienst")
 
 DEMO_MEDEWERKERS = [
-    # id,  voornaam, achternaam,      afdeling,      rol,             status
-    (1001, "Sanne",  "de Vries",      "IT",          "it-beheerder",  "actief"),
-    (1002, "Mohamed", "El Amrani",    "Development", "developer",     "actief"),
-    (1003, "Lotte",  "Janssen",       "HR",          "hr-medewerker", "actief"),
-    (1004, "Daan",   "Bakker",        "Development", "developer",     "nieuw"),
-    (1005, "Priya",  "Ramdin",        "Sales",       "manager",       "nieuw"),
-    (1006, "Tom",    "Hendriks",      "Development", "stagiair",      "nieuw"),
-    (1007, "Eva",    "van den Berg",  "Finance",     "manager",       "actief"),
+    # id,  voornaam, achternaam,      afdeling,   rol,                status
+    (1001, "Sanne",  "de Vries",      "IT",       "it-beheerder",     "actief"),
+    (1002, "Mohamed", "El Amrani",    "Kliniek",  "arts",             "actief"),
+    (1003, "Lotte",  "Janssen",       "HR",       "hr-medewerker",    "actief"),
+    (1004, "Daan",   "Bakker",        "Kliniek",  "verpleegkundige",  "nieuw"),
+    (1005, "Priya",  "Ramdin",        "Balie",    "balie-medewerker", "nieuw"),
+    (1006, "Tom",    "Hendriks",      "Kliniek",  "stagiair",         "nieuw"),
+    (1007, "Eva",    "van den Berg",  "Kliniek",  "arts",             "actief"),
 ]
 
 
@@ -502,7 +502,7 @@ class KeycloakIdP:
             raise KeycloakFout("Module 'requests' ontbreekt. Installeer met: pip install requests") from e
 
         self.requests = requests
-        self.base_url = os.environ.get("KC_URL", "http://localhost:8080").rstrip("/")
+        self.base_url = os.environ.get("KC_URL", "http://localhost:8081")  # k3d: host 8081 -> NodePort 30081.rstrip("/")
         self.realm = os.environ.get("KC_REALM", "bergman-clinics")
         self.admin_user = os.environ.get("KC_ADMIN_USER", "admin")
         self.admin_password = os.environ.get("KC_ADMIN_PASSWORD", "")

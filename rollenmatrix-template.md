@@ -12,7 +12,7 @@
 
 | Rol (uit je medewerkerstabel) | Groep(en) | Cloud (permission set / IAM-rol) | Kubernetes (namespace + rechten) | Portal / app (rol) | MFA? | Wie keurt goed? |
 |---|---|---|---|---|---|---|
-| *voorbeeld: developer* | *ino-alle-medewerkers, ino-developers* | *ReadOnly* | *dev: edit* | *medewerker* | *ja* | *teamlead* |
+| *voorbeeld: verpleegkundige* | *bergman-alle-medewerkers, bergman-verpleegkundigen* | *ReadOnly* | *dev: edit* | *medewerker* | *ja* | *teamlead* |
 | | | | | | | |
 | | | | | | | |
 | | | | | | | |
