@@ -144,6 +144,8 @@ promtail-hjx6w                 1/1     Running   0          40s
 
 Uitvoer van de live `lifecycle.py --provider keycloak` test op PostgreSQL (`bergman_hr`):
 
+> **Transparantie:** deze run is uitgevoerd vóórdat `rollen.json` en `lifecycle.py` zijn omgezet van de WS1-kit (`ino-*`, `innovatech.example`) naar Bergman Clinics (`bergman-*`). De uitvoer is bewust niet aangepast. De `ino-*` groepen die deze run in Keycloak achterliet worden opgeruimd volgens stap 2 in AS-BUILT.md; de actuele stand staat in [AS-BUILT.md](AS-BUILT.md).
+
 ```text
 ✔ Database PostgreSQL (bergman-iam) aangemaakt met 7 medewerkers
 ▶ SETUP   groepen uit rollen.json aanmaken
