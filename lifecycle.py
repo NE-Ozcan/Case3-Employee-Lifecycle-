@@ -137,8 +137,11 @@ class Audit:
             regel["detail"] = detail
         if self.dry_run:
             return  # dry-run verandert niets, dus ook geen audit-regel
+        json_regel = json.dumps(regel, ensure_ascii=False)
         with open(self.pad, "a", encoding="utf-8") as f:
-            f.write(json.dumps(regel, ensure_ascii=False) + "\n")
+            f.write(json_regel + "\n")
+        if os.environ.get("ILM_AUDIT_STDOUT") == "1":
+            print(f"AUDIT_JSON {json_regel}", flush=True)
 
 
 # --------------------------------------------------------------------------- database

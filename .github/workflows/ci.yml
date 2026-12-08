@@ -79,3 +79,30 @@ jobs:
           python3 lifecycle.py leaver 1004
           python3 lifecycle.py toon 1004
           python3 lifecycle.py audit
+
+  validate-k3s-deploy:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Start ephemeral K3s cluster via k3d
+        run: |
+          curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash
+          k3d cluster create ci-bergman --wait
+
+      - name: Deploy namespace, secrets, manifests and CronJob to K3s
+        run: |
+          kubectl apply -f k8s/00-namespace.yaml
+          kubectl apply -f k8s/01-secrets.yaml.example
+          kubectl apply -f k8s/02-postgres.yaml
+          kubectl apply -f k8s/03-keycloak-realm.yaml
+          kubectl apply -f k8s/03-keycloak.yaml
+          kubectl apply -f k8s/04-observability.yaml
+          K3D_CLUSTER=ci-bergman bash scripts/deploy_cronjob.sh
+
+      - name: Verify PostgreSQL pod becomes Ready and K8s objects exist
+        run: |
+          kubectl rollout status deployment/postgres-db -n bergman-iam --timeout=120s
+          kubectl get deploy,cronjob,pvc,svc -n bergman-iam

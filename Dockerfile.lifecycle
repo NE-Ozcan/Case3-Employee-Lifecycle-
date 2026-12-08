@@ -1,0 +1,5 @@
+FROM alpine:3.20
+# Minimale, non-root runner voor lifecycle.py (PostgreSQL + Keycloak REST API)
+RUN apk add --no-cache python3 py3-psycopg2 py3-requests && \
+    adduser -D -u 10001 ilmrunner
+USER 10001

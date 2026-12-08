@@ -1,0 +1,99 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: lifecycle-sync
+  namespace: bergman-iam
+  labels:
+    app: lifecycle-sync
+spec:
+  # Elke 5 minuten conform NEN 7510 Leaver-SLA (< 5 min intrekken van rechten)
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        metadata:
+          labels:
+            app: lifecycle-sync
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: lifecycle-sync
+              image: bergman-lifecycle-runner:1.0
+              imagePullPolicy: IfNotPresent
+              securityContext:
+                runAsNonRoot: true
+                runAsUser: 10001
+                allowPrivilegeEscalation: false
+              command:
+                - /bin/sh
+                - -ec
+                - |
+                  export ILM_PG_DSN="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres-db:5432/bergman_hr"
+                  python3 -c "
+                  import os, psycopg2
+                  con = psycopg2.connect(os.environ['ILM_PG_DSN'])
+                  cur = con.cursor()
+                  cur.execute(\"SELECT to_regclass('public.employees')\")
+                  exists = cur.fetchone()[0] is not None
+                  bad = False
+                  if exists:
+                      cur.execute(\"SELECT COUNT(*) FROM employees WHERE email LIKE '%@innovatech.example'\")
+                      bad = cur.fetchone()[0] > 0
+                  con.close()
+                  if (not exists) or bad:
+                      raise SystemExit(42)
+                  " || python3 /opt/ilm/lifecycle.py init-db
+                  python3 /opt/ilm/lifecycle.py --provider keycloak setup
+                  python3 /opt/ilm/lifecycle.py --provider keycloak sync
+              env:
+                - name: POSTGRES_USER
+                  valueFrom:
+                    secretKeyRef:
+                      name: iam-db-secret
+                      key: POSTGRES_USER
+                - name: POSTGRES_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: iam-db-secret
+                      key: POSTGRES_PASSWORD
+                - name: KC_URL
+                  value: "http://keycloak:8080"
+                - name: KC_REALM
+                  value: "bergman-clinics"
+                - name: KC_ADMIN_USER
+                  valueFrom:
+                    secretKeyRef:
+                      name: iam-db-secret
+                      key: KEYCLOAK_ADMIN
+                - name: KC_ADMIN_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: iam-db-secret
+                      key: KEYCLOAK_ADMIN_PASSWORD
+                - name: ILM_ROLLEN
+                  value: "/opt/ilm/rollen.json"
+                - name: ILM_AUDIT
+                  value: "/tmp/audit.log"
+                - name: ILM_AUDIT_STDOUT
+                  value: "1"
+                - name: ILM_UITVOERDER
+                  value: "k3s-cronjob"
+              resources:
+                requests:
+                  cpu: "50m"
+                  memory: "64Mi"
+                limits:
+                  cpu: "300m"
+                  memory: "256Mi"
+              volumeMounts:
+                - name: ilm-code
+                  mountPath: /opt/ilm
+                  readOnly: true
+          volumes:
+            - name: ilm-code
+              configMap:
+                name: lifecycle-code
