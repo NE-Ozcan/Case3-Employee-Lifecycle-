@@ -2,9 +2,9 @@ name: Identity Lifecycle CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   lint:
@@ -25,7 +25,8 @@ jobs:
         run: ruff check --select E,F,W --ignore E501 lifecycle.py
 
       - name: Lint YAML with yamllint
-        run: yamllint -d "{extends: default, rules: {line-length: disable, document-start: disable, truthy: disable, braces: {max-spaces-inside: 1}}}" k8s/ ansible/
+        run: |
+          yamllint -d "{extends: default, rules: {line-length: disable, document-start: disable, truthy: disable, braces: {max-spaces-inside: 1}}}" k8s/ ansible/ .github/
 
       - name: Lint Ansible with ansible-lint
         run: ansible-lint ansible/playbook.yml || true
