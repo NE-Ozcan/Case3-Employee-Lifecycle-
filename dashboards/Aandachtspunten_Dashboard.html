@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aandachtspunten &amp; Groeiplan Dashboard — Emir Özcan</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.48;
+  }
+
+  /* Topbar */
+  .topbar {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #1e3a8a;
+  }
+  .topbar-title { font-size: 15px; font-weight: 700; letter-spacing: 0.3px; }
+  .topbar-sub { font-size: 12px; color: #94a3b8; }
+  .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .tab-btn {
+    background-color: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 7px 13px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { background-color: #334155; color: #ffffff; }
+  .tab-btn.active { background-color: #2563eb; color: #ffffff; border-color: #3b82f6; }
+  .reset-btn {
+    background-color: #7f1d1d;
+    color: #fecaca;
+    border: 1px solid #991b1b;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 6px;
+  }
+  .reset-btn:hover { background-color: #991b1b; color: #ffffff; }
+
+  /* Progress strip */
+  .progress-strip {
+    background: #ffffff;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .progress-label { font-size: 13px; font-weight: 700; color: #0f172a; white-space: nowrap; }
+  .progress-bar-wrap {
+    flex: 1;
+    min-width: 180px;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb, #10b981);
+    transition: width 0.25s ease;
+  }
+  .progress-meta { font-size: 12px; color: #475569; font-weight: 600; }
+
+  /* Main layout */
+  .container { max-width: 1380px; margin: 0 auto; padding: 20px 24px 48px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* KPI row */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .kpi-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #2563eb;
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .kpi-card.warn { border-left-color: #d97706; }
+  .kpi-card.green { border-left-color: #10b981; }
+  .kpi-card.red { border-left-color: #dc2626; }
+  .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #64748b; font-weight: 700; }
+  .kpi-value { font-size: 17px; font-weight: 700; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 12px; color: #475569; margin-top: 3px; }
+
+  /* Cards & Grids */
+  .card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    margin-bottom: 18px;
+  }
+  .card h2 { font-size: 16px; color: #0f172a; margin-bottom: 6px; }
+  .card p.desc { font-size: 13px; color: #475569; margin-bottom: 14px; }
+
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .three-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+
+  /* Kanban columns */
+  .kanban-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+  }
+  .kanban-col {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid #2563eb;
+    border-radius: 6px;
+    padding: 14px;
+  }
+  .kanban-col.now { border-top-color: #dc2626; }
+  .kanban-col.cs3 { border-top-color: #d97706; }
+  .kanban-col.sem2 { border-top-color: #7c3aed; }
+  .kanban-col.career { border-top-color: #10b981; }
+  .kanban-col h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .col-badge {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+    font-weight: 700;
+  }
+
+  /* Checkable cards */
+  .task-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 10px 11px;
+    margin-bottom: 9px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    transition: all 0.15s ease;
+  }
+  .task-item:hover { border-color: #94a3b8; }
+  .task-item.is-done {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    opacity: 0.78;
+  }
+  .task-item.is-done .task-title,
+  .task-item.is-done .task-desc {
+    text-decoration: line-through;
+    color: #64748b;
+  }
+  .task-item.urgent { background: #fef2f2; border-color: #fecaca; }
+  .task-item.urgent.is-done { background: #f0fdf4; border-color: #bbf7d0; }
+  .action-checkbox {
+    margin-top: 2px;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+    accent-color: #2563eb;
+  }
+  .task-body { flex: 1; }
+  .task-title { font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 2px; }
+  .task-desc { font-size: 12px; color: #475569; }
+  .tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-top: 5px;
+    margin-right: 4px;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .tag.red { background: #fee2e2; color: #991b1b; }
+  .tag.blue { background: #dbeafe; color: #1e40af; }
+  .tag.amber { background: #fef3c7; color: #92400e; }
+  .tag.green { background: #dcfce7; color: #166534; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+
+  /* Tables */
+  table.plan-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.plan-table th, table.plan-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  table.plan-table th {
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  table.plan-table tr:hover td { background: #f8fafc; }
+
+  /* Rule boxes */
+  .rule-box {
+    border-radius: 6px;
+    padding: 14px 16px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+  }
+  .rule-box.good { border-left: 4px solid #10b981; background: #f0fdf4; }
+  .rule-box.stop { border-left: 4px solid #dc2626; background: #fef2f2; }
+  .rule-box h3 { font-size: 14px; margin-bottom: 8px; color: #0f172a; }
+  .rule-box ul { padding-left: 18px; font-size: 13px; color: #334155; }
+  .rule-box li { margin-bottom: 6px; }
+
+  /* Filters */
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+  .filter-btn {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    padding: 5px 11px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-btn.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+
+  a.ext-link {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a.ext-link:hover { text-decoration: underline; }
+
+  code {
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-family: "Courier New", Courier, monospace;
+  }
+
+  /* Notes area */
+  textarea.notes-area {
+    width: 100%;
+    min-height: 220px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #1e293b;
+    background: #f8fafc;
+    resize: vertical;
+  }
+  .save-hint { font-size: 12px; color: #64748b; margin-top: 6px; }
+
+  @media print {
+    .topbar, .reset-btn { display: none !important; }
+    body { background: #ffffff; }
+    .container { max-width: 100%; padding: 0; margin: 0; }
+    #tab-overview, #tab-case3, #tab-workflow { display: block !important; margin-bottom: 22px; page-break-inside: avoid; }
+    #tab-skills, #tab-jobs, #tab-notes { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <div class="topbar-title">AANDACHTSPUNTEN &amp; GROEIPLAN DASHBOARD</div>
+    <div class="topbar-sub">Emir Özcan &bull; Fontys HBO-ICT (MA-NCA → Cyber Security → Stage sept 2027) &bull; Richting: Linux / Cloud / Security (zonder M365)</div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="tab-btn active" data-tab="overview">1. Actiebord</button>
+    <button class="tab-btn" data-tab="case3">2. Case 3 Aanpassing</button>
+    <button class="tab-btn" data-tab="workflow">3. Werkwijze &amp; AI</button>
+    <button class="tab-btn" data-tab="skills">4. Kennis &amp; Linux/Puppet</button>
+    <button class="tab-btn" data-tab="jobs">5. Top Vacatures</button>
+    <button class="tab-btn" data-tab="notes">6. Eigen Notities</button>
+    <button class="reset-btn" id="resetProgressBtn" title="Zet alle vinkjes terug">Reset vinkjes</button>
+  </nav>
+</header>
+
+<div class="progress-strip">
+  <div class="progress-label">Totale voortgang aandachtspunten:</div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="globalBar"></div></div>
+  <div class="progress-meta" id="globalMeta">0 / 0 afgerond (0%)</div>
+</div>
+
+<main class="container">
+
+  <!-- TAB 1: ACTIEBORD -->
+  <section class="tab-panel active" id="tab-overview">
+    <div class="kpi-grid">
+      <div class="kpi-card red">
+        <div class="kpi-label">Eerstvolgende Deadlines</div>
+        <div class="kpi-value">7 dec &amp; 11 dec 2026</div>
+        <div class="kpi-sub">Resilience workshop (7 dec) &bull; Portfolio #3 (11 dec) &bull; Demo (4–10 jan) &bull; Portfolio #4 (15 jan)</div>
+      </div>
+      <div class="kpi-card warn">
+        <div class="kpi-label">School Aandachtspunt</div>
+        <div class="kpi-value">Interoperability &amp; Manage &amp; Control</div>
+        <div class="kpi-sub">Vorige periode op Beginning blijven steken; nu aantoonbaar naar Main/Proficient tillen</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Werkwijze &amp; AI-regel</div>
+        <div class="kpi-value">Eerst zelf, dan AI-review</div>
+        <div class="kpi-sub">Short bursts (45–50 min) &bull; Min. 1–2 uur/week debuggen zonder AI</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Doelrichting &amp; Stage</div>
+        <div class="kpi-value">Linux / Cloud / Security</div>
+        <div class="kpi-sub">Geen Windows/M365 &bull; Stage solliciteren starten in maart–april 2027 (voor sept 2027)</div>
+      </div>
+    </div>
+
+    <div class="kanban-grid">
+
+      <!-- KOLOM 1 -->
+      <div class="kanban-col now">
+        <h3><span>Nu / Week 13 (30 nov – 6 dec)</span><span class="col-badge" data-col-count="col1">0/0</span></h3>
+
+        <label class="task-item urgent">
+          <input type="checkbox" class="action-checkbox" data-id="t_ansible_k3s">
+          <div class="task-body">
+            <div class="task-title">Linux + K3s uitrollen via Ansible playbook</div>
+            <div class="task-desc">Niet handmatig klikken/typen: schrijf een idempotent Ansible playbook voor OS-hardening (SSH, firewall), packages en K3s installatie.</div>
+            <span class="tag red">Prioriteit</span><span class="tag blue">Linux / Ansible</span>
+          </div>
+        </label>
+
+        <label class="task-item urgent">
+          <input type="checkbox" class="action-checkbox" data-id="t_secrets_clean">
+          <div class="task-body">
+            <div class="task-title">Gevoelige bestanden uit werkmappen halen</div>
+            <div class="task-desc">Verplaats persoonlijke recovery-bestanden en API-tokens uit werkmappen naar een versleutelde kluis en zet <code>.gitignore</code> strak.</div>
+            <span class="tag red">Security</span>
+          </div>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="action-checkbox" data-id="t_git_commits">
+          <div class="task-body">
+            <div class="task-title">Strakke Git-commits &amp; CI-linters aanzetten</div>
+            <div class="task-desc">Geen commits als <code>Hank</code> of vage teksten meer. Gebruik <code>feat(...)</code> / <code>fix(...)</code> en voeg <code>yamllint</code> / <code>ansible-lint</code> / <code>ruff</code> toe aan GitHub Actions.</div>
+            <span class="tag amber">Git-hygiëne</span>
+          </div>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="action-checkbox" data-id="t_no_ai_w13">
+          <div class="task-body">
+            <div class="task-title">1–2 uur zonder AI debuggen (Week 13)</div>
+            <div class="task-desc">Test PostgreSQL PVC + Keycloak + <code>KeycloakIdP</code> zelf met <code>kubectl logs</code>, <code>journalctl</code> en <code>curl</code>.</div>
+            <span class="tag purple">Zelfstandigheid</span>
+          </div>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="action-checkbox" data-id="t_lu_check">
+          <div class="task-body">
+            <div class="task-title">Check bij docent: Main-niveau vs Beginning</div>
+            <div class="task-desc">Vraag gericht feedback of je bewijs voor <em>Interoperability</em> en <em>Manage &amp; Control</em> nu boven Beginning zit.</div>
+            <span class="tag amber">School</span>
+          </div>
+        </label>
+      </div>
+
+      <!-- KOLOM 2 -->
+      <div class="kanban-col cs3">
+        <h3><span>Case 3 afronden (Week 14–17)</span><span class="col-badge" data-col-count="col2">0/0</span></h3>
+
+        <label class="task-item urgent">
+          <input type="checkbox" class="action-checkbox" data-id="t_portfolio3">
+          <div class="task-body">
+            <div class="task-title">Deadline 11 dec: Portfolio #3 inleveren</div>
+            <div class="task-desc">Inclusief <code>lifecycle.py</code> CronJob, simpele Portaal MVP, TLS + geteste NetworkPolicies en tussentijdse reflectie.</div>
+            <span class="tag red">Deadline 11 dec</span>
+          </div>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="action-checkbox" data-id="t_nul_test">
+          <div class="task-body">
+            <div class="task-title">"Nul-test" uitvoeren (Rebuild vanaf README)</div>
+            <div class="task-desc">Sloop je hele test-omgeving één keer en bouw alles vanaf nul opnieuw op met alleen je README + Ansible + K3s manifests.</div>
+            <span class="tag blue">Bedrijfsstandaard</span>
+          </div>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="action-checkbox" data-id="t_scope_guard">
+          <div class="task-body">
+            <div class="task-title">Scope bewaken (Portaal &amp; Swarm klein houden)</div>
+            <div class="task-desc">Maak K3s + Linux + Ansible + Keycloak rotsvast. Houd Portaal minimaal en Docker Swarm een gerichte vergelijking, geen tweede megaproject.</div>
+            <span class="tag amber">Scope</span>
+          </div>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="action-checkbox" data-id="t_troubleshoot_log">
+          <div class="task-body">
+            <div class="task-title">Troubleshooting Log bijhouden (zoals Case 2)</div>
+            <div class="task-desc">Noteer 3 echte technische fouten die je zelf hebt opgelost (oorzaak, logs, fix). Sterkste bewijs voor Demo (week 16) en sollicitaties.</div>
+            <span class="tag green">Bewijslast</span>
+          </div>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="action-checkbox" data-id="t_demo_prep">
+          <div class="task-body">
+            <div class="task-title">Demo Week 16 + Portfolio #4 (15 jan)</div>
+            <div class="task-desc">Elke keuze in Case 2, Case 3 en Proftaak mondeling kunnen uitleggen zonder op AI-teksten te leunen.</div>
+            <span class="tag red">15 jan</span>
+          </div>
+        </label>
+      </div>
+
+      <!-- KOLOM 3 -->
+      <div class="kanban-col sem2">
+        <h3><span>2e Main: Cyber Security (feb–jul 2027)</span><span class="col-badge" data-col-count="col3">0/0</span></h3>
+
+        <label class="task-item">
+          <input type="checkbox" class="action-checkbox" data-id="t_linux_hardening">
+          <div class="task-body">
+            <div class="task-title">Focus op Linux Hardening + Ansible</div>
+            <div class="task-desc">CIS-benchmarks, SELinux/AppArmor, <code>nftables</code>, SSH-hardening automatiseren met Ansible. Dit verbindt sem 1 + sem 2 direct.</div>
+            <span class="tag purple">Cyber + Linux</span>
+          </div>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="action-checkbox" data-id="t_siem_iam">
+          <div class="task-body">
+            <div class="task-title">Logging/SIEM &amp; IAM/PKI verdiepen</div>
+            <div class="task-desc">Doorpakken op Grafana Loki richting Wazuh/Suricata, plus Keycloak OIDC/OAuth2 en TLS-certificatenbeheer.</div>
+            <span class="tag purple">Blue Team</span>
+          </div>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="action-checkbox" data-id="t_bandit_thm">
+          <div class="task-body">
+            <div class="task-title">Wekelijks OverTheWire Bandit / TryHackMe</div>
+            <div class="task-desc">Pure Bash/Linux en Blue Team oefenen zónder AI-hulp, zodat terminal-zekerheid een reflex wordt.</div>
+            <span class="tag blue">Hands-on</span>
+          </div>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="action-checkbox" data-id="t_portflow_weekly">
+          <div class="task-body">
+            <div class="task-title">Portflow wekelijks bijwerken (5 regels/week)</div>
+            <div class="task-desc">Niet meer opsparen tot de laatste week: elke vrijdag kort vastleggen wat je gebouwd en getest hebt.</div>
+            <span class="tag amber">Ritme</span>
+          </div>
+        </label>
+      </div>
+
+      <!-- KOLOM 4 -->
+      <div class="kanban-col career">
+        <h3><span>Carrière, Linux Skills &amp; Stage (2027)</span><span class="col-badge" data-col-count="col4">0/0</span></h3>
+
+        <label class="task-item">
+          <input type="checkbox" class="action-checkbox" data-id="t_rhel_puppet">
+          <div class="task-body">
+            <div class="task-title">RHEL/AlmaLinux + klein Puppet-labje doen</div>
+            <div class="task-desc">Leer <code>dnf</code>, <code>SELinux</code> en bouw 1 klein lab met <code>puppet apply</code> zodat je push (Ansible) vs pull (Puppet) kent voor Linux-vacatures.</div>
+            <span class="tag green">Linux Engineer</span>
+          </div>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="action-checkbox" data-id="t_bash_vmware">
+          <div class="task-body">
+            <div class="task-title">Bash-scripting &amp; VMware-basis bijspijkeren</div>
+            <div class="task-desc">Oefen <code>set -euo pipefail</code>, <code>awk/sed/grep</code> en lees vSphere/ESXi-begrippen (snapshots, datastores, vSwitch) door.</div>
+            <span class="tag green">Infra Basis</span>
+          </div>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="action-checkbox" data-id="t_github_showcase">
+          <div class="task-body">
+            <div class="task-title">2–3 schone publieke GitHub showcase-repo's</div>
+            <div class="task-desc">Case 2 (OpenTofu + SOAR) en Case 3 (Ansible + K3s + Keycloak) met nette README, diagrammen en schone historie.</div>
+            <span class="tag blue">Portfolio</span>
+          </div>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="action-checkbox" data-id="t_cert">
+          <div class="task-body">
+            <div class="task-title">1 instapcertificaat afronden</div>
+            <div class="task-desc">Kies er één: Linux Essentials / AWS Cloud Practitioner (nu/voorjaar) of ISC2 CC / Security+ (eind sem 2).</div>
+            <span class="tag blue">Certificaat</span>
+          </div>
+        </label>
+
+        <label class="task-item urgent">
+          <input type="checkbox" class="action-checkbox" data-id="t_stage_maart">
+          <div class="task-body">
+            <div class="task-title">Maart–april 2027: 3e-jaars stage solliciteren</div>
+            <div class="task-desc">Start halverwege sem 2 voor stage sept 2027 bij Linux/Cloud/Security bedrijven. Bij een stage verwachten ze juist dat je groen bent!</div>
+            <span class="tag red">Stage Sept 2027</span>
+          </div>
+        </label>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TAB 2: CASE 3 AANPASSING -->
+  <section class="tab-panel" id="tab-case3">
+    <div class="card">
+      <h2>Bijgestelde Case 3 Planning (zodat dit beter aansluit bij Linux/Cloud-bedrijven)</h2>
+      <p class="desc">Gebaseerd op <code>Case3_PPDIOO_Planning.canvas</code>, aangepast vanaf Week 13 (maandag 30 nov) om meer herhaalbaarheid, security en diepgang te krijgen in plaats van te veel parallelle ballen hoog te houden.</p>
+      <table class="plan-table">
+        <thead>
+          <tr>
+            <th style="width:14%">Week / Periode</th>
+            <th style="width:28%">Oorspronkelijk plan</th>
+            <th style="width:36%">Wat je aanpast (beter voor bedrijven)</th>
+            <th style="width:22%">Bewijs / Output</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Week 13</strong><br>30 nov – 6 dec</td>
+            <td>K3s cluster op Linux zetten, PostgreSQL PVC, Keycloak + <code>KeycloakIdP</code>, Prometheus/Grafana, Logverzameling.</td>
+            <td><strong>Zet Linux + K3s op met Ansible</strong> (roles, SSH-hardening, firewall, K3s install). Secrets via <code>ansible-vault</code> / K8s Secrets. Plan 1–2u debuggen <strong>zonder AI</strong>.</td>
+            <td>Ansible repo + nette commits + werkend K3s + Keycloak + Grafana.</td>
+          </tr>
+          <tr>
+            <td><strong>Week 14</strong><br>7 – 13 dec<br><span class="tag red">11 dec Portfolio #3</span></td>
+            <td>3-tier Portaal MVP, Ingress + TLS + NetworkPolicies, cgroups, CronJob, failover tests, CI tests.</td>
+            <td>Houd Portaal superklein (geen webdev-tijdverspilling). Test <code>NetworkPolicies</code> echt met <code>curl</code>/<code>nc</code>. Doe <strong>1× de Nul-test</strong>: alles slopen en vanaf README heropbouwen.</td>
+            <td>Portfolio #3 + herbuild-bewijs + NetworkPolicy testresultaten + CI linters.</td>
+          </tr>
+          <tr>
+            <td><strong>Week 15</strong><br>14 – 20 dec</td>
+            <td>K6 loadtests (150 users), bottleneck-analyse, volledige parallelle Docker Swarm stack + vergelijking.</td>
+            <td>Focus eerst op strakke <strong>K6 + cgroups bottleneck-analyse</strong> op K3s. Beperk Docker Swarm tot een kleine, gerichte vergelijking als je tijd krap is (kwaliteit &gt; kwantiteit).</td>
+            <td>K6-grafieken + echte bottleneck-verklaring + korte vergelijking.</td>
+          </tr>
+          <tr>
+            <td><strong>Kerst + Week 16</strong><br>21 dec – 10 jan</td>
+            <td>Buffer voor documenten, runbooks, FinOps, Demo CS#3 in week 16.</td>
+            <td>Werk een compact <strong>Troubleshooting Log</strong> uit (net als <code>charon</code> in Case 2). Oefen je demo zodat je élke stap zonder AI-tekst kunt uitleggen.</td>
+            <td>Live demo + Troubleshooting Log + overdraagbare Runbooks.</td>
+          </tr>
+          <tr>
+            <td><strong>Week 17</strong><br>11 – 15 jan<br><span class="tag red">15 jan Portfolio #4</span></td>
+            <td>Feedback verwerken, definitief adviesrapport, FinOps, Portfolio #4 + Proftaak.</td>
+            <td>Laatste check op leeswijzer: bewijs expliciet <em>Interoperability</em> en <em>Manage &amp; Control</em> op <strong>Main-niveau</strong> (niet blijven hangen op Beginning).</td>
+            <td>Compleet ingeleverd dossier + schone publieke GitHub showcase.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3: WERKWIJZE & AI -->
+  <section class="tab-panel" id="tab-workflow">
+    <div class="two-col">
+      <div class="rule-box stop">
+        <h3>Wat moet stoppen / anders (valkuilen)</h3>
+        <ul>
+          <li><strong>AI als ghostwriter gebruiken:</strong> Hele documenten (<code>Gemaakt door AI/</code>) of playbooks genereren zonder zelf eerst de opzet te maken. Op een technisch gesprek of bij een storing val je dan stil.</li>
+          <li><strong>Slordige Git-historie:</strong> Commits zoals <code>Hank</code> of <code>korte beschrijving van wat je hebt aangepast</code> naast strakke AI-commits vallen meteen op bij tech-reviewers.</li>
+          <li><strong>Te veel tegelijk bouwen in short bursts:</strong> Eerst te groot tekenen/bouwen (zoals feedback docent Marc bij Proftaak) en daarna in tijdnood afraffelen.</li>
+          <li><strong>Gevoelige data in werkmappen:</strong> Persoonlijke recovery-bestanden, wachtwoorden en API-tokens horen nooit in project- of Git-mappen te staan (gebruik K8s Secrets / Ansible Vault).</li>
+        </ul>
+      </div>
+      <div class="rule-box good">
+        <h3>Nieuwe werkwijze (werkt met jouw stijl)</h3>
+        <ul>
+          <li><strong>Omgekeerde AI-volgorde:</strong> Eerst zelf 25 min de eerste versie van een script/playbook/ontwerp schrijven; daarna pas AI laten reviewen op fouten, security en edge-cases.</li>
+          <li><strong>De "Uitleg-regel":</strong> Neem géén command of YAML-regel over als je niet uit je hoofd kunt uitleggen wat elke vlag doet.</li>
+          <li><strong>2× per week 1 uur zonder AI:</strong> Oefen op een kale Linux VM met alleen <code>man</code>-pages en officiële docs. Dit bouwt de zekerheid op die je miste bij het opzetten van netwerken/systemen.</li>
+          <li><strong>Short bursts met structuur:</strong> Werk in blokken van 45–50 min focus (zonder telefoon), 10 min pauze. Plan elke week 1 vaste 15-min check met docent/teamgenoot over je architectuur &amp; planning.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: KENNIS & LINUX/PUPPET -->
+  <section class="tab-panel" id="tab-skills">
+    <div class="card">
+      <h2>Technische Aandachtspunten voor Linux / Cloud / Security (zonder Microsoft/M365)</h2>
+      <p class="desc">Vink af wat je al praktisch hebt geoefend op een kale VM of in je projecten (dus niet alleen over gelezen).</p>
+      <div class="three-col">
+        <div>
+          <h3 style="font-size:14px;margin-bottom:8px;color:#0f172a;">1. Linux Internals (Ubuntu + RHEL/Alma)</h3>
+          <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_rhel"><div class="task-body"><div class="task-title">RHEL/AlmaLinux basis (<code>dnf</code>, <code>SELinux</code>)</div><div class="task-desc">SELinux-status checken (<code>getenforce</code>, <code>ausearch</code>) i.p.v. uitzetten.</div></div></label>
+          <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_systemd"><div class="task-body"><div class="task-title"><code>systemd</code> &amp; <code>journalctl</code></div><div class="task-desc">Eigen unit/timer schrijven en service-crashes uitlezen in logs.</div></div></label>
+          <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_netdbg"><div class="task-body"><div class="task-title">Netwerk debugging (<code>ip</code>, <code>ss</code>, <code>tcpdump</code>)</div><div class="task-desc">Poorten, routes, DNS en firewalldrops zelf kunnen opsporen.</div></div></label>
+          <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_lvm"><div class="task-body"><div class="task-title">Diskbeheer &amp; LVM basis</div><div class="task-desc">Partities, mountpoints, <code>df -h</code>, <code>lsblk</code>, permissions/ACL.</div></div></label>
+        </div>
+        <div>
+          <h3 style="font-size:14px;margin-bottom:8px;color:#0f172a;">2. Automation, Ansible, Puppet &amp; Bash</h3>
+          <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_ansible_roles"><div class="task-body"><div class="task-title">Ansible roles + <code>group_vars</code> + <code>ansible-vault</code></div><div class="task-desc">Idempotent playbook voor een complete Linux/K3s server.</div></div></label>
+          <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_puppet_lab"><div class="task-body"><div class="task-title">Puppet basis-lab (<code>puppet apply</code>)</div><div class="task-desc">Simpele manifest draaien &amp; push (Ansible) vs pull/state (Puppet) snappen.</div></div></label>
+          <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_bash"><div class="task-body"><div class="task-title">Strakke Bash-scripts</div><div class="task-desc"><code>set -euo pipefail</code>, <code>awk/sed/grep</code>, exit codes en cron/timers.</div></div></label>
+          <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_vmware"><div class="task-body"><div class="task-title">VMware vSphere/ESXi begrippen</div><div class="task-desc">Snapshots, datastores, vSwitches (naast je KVM-kennis).</div></div></label>
+        </div>
+        <div>
+          <h3 style="font-size:14px;margin-bottom:8px;color:#0f172a;">3. Cyber Security (Sem 2 voorbereiding)</h3>
+          <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_cis"><div class="task-body"><div class="task-title">Linux Hardening (SSH, <code>nftables</code>, CIS)</div><div class="task-desc">Non-root, key-only SSH, fail2ban/iptables en minimale poorten.</div></div></label>
+          <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_siem"><div class="task-body"><div class="task-title">Security monitoring (Loki / Wazuh / Suricata)</div><div class="task-desc">Logs centraliseren en alerts bouwen op afwijkend gedrag.</div></div></label>
+          <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_iam_pki"><div class="task-body"><div class="task-title">IAM &amp; PKI/TLS (Keycloak, OIDC, certs)</div><div class="task-desc">RBAC, tokenflows en TLS-certificaten vernieuwen/troubleshooten.</div></div></label>
+          <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_k8s_sec"><div class="task-body"><div class="task-title">Container security (K3s)</div><div class="task-desc">Non-root <code>securityContext</code>, Secrets en <code>NetworkPolicies</code>.</div></div></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: TOP VACATURES -->
+  <section class="tab-panel" id="tab-jobs">
+    <div class="card">
+      <h2>Top Vacatures &amp; Richtingen (Zonder Windows/M365 — Groen Welkom)</h2>
+      <p class="desc">Selectie uit de gevonden vacatures die aansluiten op jouw stack (Linux, Ansible, AWS, OpenTofu/Terraform, Netwerken, Security) — ook heel bruikbaar als doellijst voor je <strong>3e-jaars stage in 2027</strong>.</p>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-jfilter="all">Alles</button>
+        <button class="filter-btn" data-jfilter="linux">Linux / Cloud / DevOps</button>
+        <button class="filter-btn" data-jfilter="netsec">Netwerk &amp; Security</button>
+        <button class="filter-btn" data-jfilter="trainee">Traineeships / Starters</button>
+      </div>
+      <table class="plan-table" id="jobsTable">
+        <thead>
+          <tr>
+            <th>Functie</th>
+            <th>Bedrijf &amp; Regio</th>
+            <th>Waarom past dit (stack &amp; "groen" bewijs)</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-jcat="linux">
+            <td><strong>Linux Engineer (Ansible / Puppet)</strong></td>
+            <td>True Legends (Breda)</td>
+            <td>Linux/Ansible/Puppet/Bash/Python/VMware; <em>"Of je nu net begint of al een paar jaar ervaring hebt"</em> (0–5 jr).</td>
+            <td><a class="ext-link" href="https://magnet.me/nl-NL/vacature/1113587/linux-engineer--ansible---puppet-" target="_blank" rel="noopener">Magnet.me</a></td>
+          </tr>
+          <tr data-jcat="linux">
+            <td><strong>(Junior/Medior) Azure Cloud Engineer</strong></td>
+            <td>IJK (Helmond)</td>
+            <td>Noemt expliciet <strong>OpenTofu</strong> + IaC + IAM/Security; <em>"Je hoeft dus niet alles al te weten"</em>.</td>
+            <td><a class="ext-link" href="https://www.adzuna.nl/details/5852126911" target="_blank" rel="noopener">Adzuna</a></td>
+          </tr>
+          <tr data-jcat="linux">
+            <td><strong>DevOps Engineer (AWS)</strong></td>
+            <td>Social Deal ('s-Hertogenbosch)</td>
+            <td>AWS, Terraform, Docker, security; <em>"veel Terraform maar beperkte AWS? solliciteer!"</em> + hackathons.</td>
+            <td><a class="ext-link" href="https://www.adzuna.nl/details/5967509043" target="_blank" rel="noopener">Adzuna</a></td>
+          </tr>
+          <tr data-jcat="linux">
+            <td><strong>Cloud &amp; Platform Engineer (AWS)</strong></td>
+            <td>XiltriX (Rosmalen)</td>
+            <td>AWS, Terraform, Linux, VPN/TLS, Git; <em>"keen to learn"</em>, certs niet vereist, opleidingsbudget.</td>
+            <td><a class="ext-link" href="https://tweakers.net/carriere/it-banen/zoeken/#query=Cloud&amp;sort=relevance&amp;location=Tilburg&amp;distance=40&amp;jobId=4459ca52-5940-4b6c-840b-a7f6f7ca341c" target="_blank" rel="noopener">Tweakers</a></td>
+          </tr>
+          <tr data-jcat="linux">
+            <td><strong>DevOps Engineer</strong></td>
+            <td>ilionx (Amersfoort, hybride)</td>
+            <td>OpenShift, Ansible, Linux, netwerken; <em>"solliciteer óók als je niet aan alle eisen voldoet"</em> + coaching.</td>
+            <td><a class="ext-link" href="https://magnet.me/nl-NL/vacature/1038336/devops-engineer" target="_blank" rel="noopener">Magnet.me</a></td>
+          </tr>
+          <tr data-jcat="linux">
+            <td><strong>Google Cloud Engineer (Junior)</strong></td>
+            <td>NextNovate (Zoetermeer)</td>
+            <td>GCP, Terraform/IaC, security; <em>"learning-by-doing role, mentored by the best"</em>.</td>
+            <td><a class="ext-link" href="https://magnet.me/nl-NL/vacature/1118494/google-cloud-engineer--junior-" target="_blank" rel="noopener">Magnet.me</a></td>
+          </tr>
+          <tr data-jcat="linux">
+            <td><strong>Cloud Network Engineer</strong></td>
+            <td>Portbase (Rotterdam)</td>
+            <td>AWS, VPC, Terraform, Cloudflare; <em>"affiniteit belangrijker dan vooropleiding"</em>.</td>
+            <td><a class="ext-link" href="https://magnet.me/nl-NL/vacature/829217/cloud-network-engineer" target="_blank" rel="noopener">Magnet.me</a></td>
+          </tr>
+          <tr data-jcat="netsec">
+            <td><strong>Network Engineer</strong></td>
+            <td>Simac QuadCore (Veldhoven)</td>
+            <td>Routing/switching, Fortinet/Palo Alto, automation; <em>"ook als je niet aan alle eisen voldoet"</em> + opleiding.</td>
+            <td><a class="ext-link" href="https://werkenbij.simac.com/jobs/8094920-network-engineer" target="_blank" rel="noopener">Simac</a></td>
+          </tr>
+          <tr data-jcat="netsec">
+            <td><strong>Netwerk Engineer Automation</strong></td>
+            <td>Eminent Groep (Breda)</td>
+            <td>Enterprise networking, automation, APIs, monitoring; ruimte om te experimenteren, geen min. jaren.</td>
+            <td><a class="ext-link" href="https://www.adzuna.nl/details/5913221798" target="_blank" rel="noopener">Adzuna</a></td>
+          </tr>
+          <tr data-jcat="netsec">
+            <td><strong>Junior Information Security Officer</strong></td>
+            <td>True Legends (Breda / Eindhoven)</td>
+            <td>ISO27001/NIS2/AVG; <em>"0-2 jr ervaring (stages tellen mee), vak in de praktijk leren"</em>.</td>
+            <td><a class="ext-link" href="https://magnet.me/nl-NL/vacature/1113582/junior-information-security-officer" target="_blank" rel="noopener">Magnet.me</a></td>
+          </tr>
+          <tr data-jcat="netsec">
+            <td><strong>OT Engineer Cyber Security</strong></td>
+            <td>ICT Group (Breda)</td>
+            <td>IT/OT security, netwerksegmentatie; HBO IT + affiniteit security, geen min. jaren vereist.</td>
+            <td><a class="ext-link" href="https://www.adzuna.nl/details/5938537310" target="_blank" rel="noopener">Adzuna</a></td>
+          </tr>
+          <tr data-jcat="netsec">
+            <td><strong>Junior Info Systems Security Engineer</strong></td>
+            <td>Ministerie van Defensie (Volkel)</td>
+            <td>Hardening, compliance, WAN/LAN; 0–3 jr, sterke persoonlijke groei &amp; studiefaciliteiten.</td>
+            <td><a class="ext-link" href="https://magnet.me/nl-NL/vacature/1109441/junior-information-systems-security-engineer" target="_blank" rel="noopener">Magnet.me</a></td>
+          </tr>
+          <tr data-jcat="netsec">
+            <td><strong>Junior Netwerk Engineer</strong></td>
+            <td>Kennisnet (Zoetermeer, hybride)</td>
+            <td>Fortinet firewalls/netwerken; 0–3 jr, ruimte om je te certificeren.</td>
+            <td><a class="ext-link" href="https://magnet.me/nl-NL/vacature/1045360/junior-netwerk-engineer" target="_blank" rel="noopener">Magnet.me</a></td>
+          </tr>
+          <tr data-jcat="trainee">
+            <td><strong>IT Traineeship Cyber Security</strong></td>
+            <td>Createment (Eindhoven / Zuid-NL)</td>
+            <td>Netwerken &amp; aanvallen weren; 14 mnd betaald traineeship ongeacht werkervaring.</td>
+            <td><a class="ext-link" href="https://www.createment.com/nl/it-traineeship/cyber-security" target="_blank" rel="noopener">Createment</a></td>
+          </tr>
+          <tr data-jcat="trainee">
+            <td><strong>Young Professional Track Cloud</strong></td>
+            <td>Capgemini / Sogeti (Utrecht, hybride)</td>
+            <td>Cloud &amp; automation; start in klas met andere starters + Talentmanager &amp; certificaten.</td>
+            <td><a class="ext-link" href="https://www.capgemini.com/nl-nl/jobs/209728-nl_NL+sap_btp/" target="_blank" rel="noopener">Capgemini</a></td>
+          </tr>
+          <tr data-jcat="trainee">
+            <td><strong>Start als DevOps Engineer</strong></td>
+            <td>YoungCapital NEXT (Landelijk)</td>
+            <td>DevOps/CI-CD; betaalde certificaten + begeleiding on-the-job door senior IT-professional.</td>
+            <td><a class="ext-link" href="https://next.youngcapital.nl/vacature/1909561-start-als-devops-engineer-bij-jou-in-de-buurt" target="_blank" rel="noopener">YC NEXT</a></td>
+          </tr>
+          <tr data-jcat="trainee">
+            <td><strong>IT-traineeship DevOps Workplace / Security</strong></td>
+            <td>IVO Rechtspraak (Utrecht, hybride)</td>
+            <td>CI/CD, security, digitale soevereiniteit; buddy + leren vanaf dag 1 (0–2 jr).</td>
+            <td><a class="ext-link" href="https://magnet.me/nl-NL/vacature/1112086/it-traineeship-devops-workplace-engineer" target="_blank" rel="noopener">Magnet.me</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 6: EIGEN NOTITIES -->
+  <section class="tab-panel" id="tab-notes">
+    <div class="card">
+      <h2>Eigen Notities &amp; Troubleshooting Log</h2>
+      <p class="desc">Wordt automatisch opgeslagen in je browser (<code>localStorage</code>). Handig voor open vragen aan je docent, fouten die je zelf hebt opgelost of stagebedrijven die je wilt benaderen.</p>
+      <textarea class="notes-area" id="personalNotes" placeholder="Voorbeeld:&#10;- Vraag aan docent (maandag): Zit mijn Case 3 bewijs voor Interoperability en Manage & Control op Main-niveau?&#10;- Troubleshooting zonder AI: ...&#10;- Stage shortlist (maart 2027): True Legends, Simac, XiltriX, Social Deal, IJK..."></textarea>
+      <div class="save-hint" id="saveStatus">Automatisch opgeslagen in deze browser.</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const STORAGE_KEY = "schoolbrain_aandachtspunten_v1";
+  const NOTES_KEY = "schoolbrain_aandachtspunten_notes_v1";
+
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // Job filters
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filter = btn.dataset.jfilter;
+      document.querySelectorAll("#jobsTable tbody tr").forEach(row => {
+        row.style.display = (filter === "all" || row.dataset.jcat === filter) ? "" : "none";
+      });
+    });
+  });
+
+  // Checkboxes + localStorage
+  function loadState() {
+    const defaults = {
+      t_secrets_clean: true,
+      t_git_commits: true,
+      t_no_ai_w13: true,
+      t_troubleshoot_log: true,
+      t_scope_guard: true
+    };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : defaults;
+    } catch { return defaults; }
+  }
+  function saveState(state) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function updateProgress() {
+    const boxes = Array.from(document.querySelectorAll(".action-checkbox"));
+    let done = 0;
+    boxes.forEach(cb => {
+      const card = cb.closest(".task-item");
+      if (cb.checked) {
+        done++;
+        card.classList.add("is-done");
+      } else {
+        card.classList.remove("is-done");
+      }
+    });
+    const total = boxes.length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById("globalBar").style.width = pct + "%";
+    document.getElementById("globalMeta").textContent = `${done} / ${total} afgerond (${pct}%)`;
+
+    // Per Kanban column count
+    document.querySelectorAll(".kanban-col").forEach(col => {
+      const badge = col.querySelector("[data-col-count]");
+      if (!badge) return;
+      const colBoxes = Array.from(col.querySelectorAll(".action-checkbox"));
+      const colDone = colBoxes.filter(b => b.checked).length;
+      badge.textContent = `${colDone}/${colBoxes.length}`;
+    });
+  }
+
+  const state = loadState();
+  document.querySelectorAll(".action-checkbox").forEach(cb => {
+    const id = cb.dataset.id;
+    if (state[id]) cb.checked = true;
+    cb.addEventListener("change", () => {
+      const s = loadState();
+      s[id] = cb.checked;
+      saveState(s);
+      updateProgress();
+    });
+  });
+  updateProgress();
+
+  // Reset
+  document.getElementById("resetProgressBtn").addEventListener("click", () => {
+    if (!confirm("Alle vinkjes in dit dashboard terugzetten naar leeg?")) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll(".action-checkbox").forEach(cb => cb.checked = false);
+    updateProgress();
+  });
+
+  // Notes
+  const notesEl = document.getElementById("personalNotes");
+  const statusEl = document.getElementById("saveStatus");
+  notesEl.value = localStorage.getItem(NOTES_KEY) || "";
+  notesEl.addEventListener("input", () => {
+    localStorage.setItem(NOTES_KEY, notesEl.value);
+    const now = new Date().toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit" });
+    statusEl.textContent = `Opgeslagen om ${now} in deze browser.`;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planning Dashboard - Case Study 3 - Bergman Clinics B.V.</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.45;
+  }
+  /* Top Navigation Bar */
+  .topbar {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #1e3a8a;
+  }
+  .topbar-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .topbar-sub {
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .tab-btn {
+    background-color: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover {
+    background-color: #334155;
+    color: #ffffff;
+  }
+  .tab-btn.active {
+    background-color: #2563eb;
+    color: #ffffff;
+    border-color: #3b82f6;
+  }
+  .reset-btn {
+    background-color: #7f1d1d;
+    color: #fecaca;
+    border: 1px solid #991b1b;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 8px;
+  }
+  .reset-btn:hover {
+    background-color: #991b1b;
+    color: #ffffff;
+  }
+
+  /* Main Container */
+  .main-wrap {
+    max-width: 1320px;
+    margin: 24px auto;
+    padding: 0 20px 40px;
+  }
+  .tab-panel {
+    display: none;
+  }
+  .tab-panel.active {
+    display: block;
+  }
+
+  /* Editable visual cues */
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 3px;
+    transition: background-color 0.15s ease;
+  }
+  [contenteditable="true"]:hover {
+    background-color: #f8fafc;
+  }
+  [contenteditable="true"]:focus {
+    background-color: #eff6ff;
+    box-shadow: 0 0 0 1.5px #3b82f6;
+    padding: 1px 4px;
+  }
+
+  /* Add / Delete Controls */
+  .item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .item-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1;
+  }
+  .del-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .del-btn:hover {
+    color: #dc2626;
+  }
+  .add-btn {
+    background-color: #f1f5f9;
+    color: #1e3a8a;
+    border: 1px dashed #94a3b8;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+    display: inline-block;
+  }
+  .add-btn:hover {
+    background-color: #e2e8f0;
+    border-color: #1e3a8a;
+  }
+
+  /* --- TAB 1: PROJECT CANVAS --- */
+  .canvas-container {
+    background: #ffffff;
+    border: 1.5px solid #4c1d95;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    overflow: hidden;
+  }
+  .canvas-header {
+    text-align: center;
+    padding: 20px 24px 14px;
+    border-bottom: 1.5px solid #eab308;
+  }
+  .canvas-header h1 {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #0f172a;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .canvas-header .subtitle {
+    font-size: 13px;
+    color: #475569;
+  }
+  .buffer-bar {
+    background-color: #fefce8;
+    padding: 10px 24px;
+    font-size: 13px;
+    color: #713f12;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  .row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  .cell {
+    padding: 18px 22px;
+    border-right: 1px solid #cbd5e1;
+  }
+  .cell:last-child {
+    border-right: none;
+  }
+  .cell h2 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #1e3a8a;
+    text-transform: uppercase;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    border-bottom: 1.5px solid #1e3a8a;
+  }
+  .clean-list {
+    list-style: none;
+    margin-left: 0;
+    font-size: 13px;
+  }
+  .symbol-check { color: #15803d; font-weight: bold; flex-shrink: 0; }
+  .symbol-warn { color: #b45309; font-weight: bold; flex-shrink: 0; }
+  .symbol-bullet { color: #1e3a8a; font-weight: bold; flex-shrink: 0; }
+  .sub-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    margin-top: 10px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .out-of-scope {
+    font-size: 12.5px;
+    color: #475569;
+    font-style: italic;
+    margin-top: 4px;
+  }
+  .canvas-footer {
+    background-color: #f8fafc;
+    padding: 14px 24px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 12.5px;
+    color: #334155;
+    line-height: 1.6;
+  }
+  .action-checkbox {
+    margin-top: 3px;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .completed-text {
+    text-decoration: line-through;
+    color: #94a3b8;
+  }
+
+  /* --- TAB 2: GANTT CHART --- */
+  .card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .card h2 {
+    font-size: 16px;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+  .card p.desc {
+    font-size: 13px;
+    color: #475569;
+    margin-bottom: 16px;
+  }
+  .gantt-img-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+  }
+  .gantt-img-wrap img {
+    width: 100%;
+    min-width: 900px;
+    display: block;
+  }
+
+  /* --- TAB 3: PPDIOO KANBAN BORD --- */
+  .kanban-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    overflow-x: auto;
+  }
+  .kanban-col {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid #1e3a8a;
+    border-radius: 6px;
+    padding: 14px;
+    min-width: 220px;
+  }
+  .kanban-col.done { border-top-color: #10b981; }
+  .kanban-col.imp1 { border-top-color: #d97706; }
+  .kanban-col.op { border-top-color: #7c3aed; }
+  .kanban-col.opt { border-top-color: #0284c7; }
+  .kanban-col.hand { border-top-color: #dc2626; }
+  .kanban-col h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .k-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    position: relative;
+  }
+  .k-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+    gap: 6px;
+  }
+  .k-card-title {
+    font-weight: 700;
+    font-size: 12px;
+    color: #1e3a8a;
+    flex: 1;
+  }
+  .k-card.is-done {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    opacity: 0.75;
+  }
+  .k-card.is-done .k-card-body {
+    text-decoration: line-through;
+    color: #64748b;
+  }
+  .k-card.deadline {
+    background: #fef2f2;
+    border-color: #fca5a5;
+  }
+  .k-card.deadline .k-card-title {
+    color: #991b1b;
+  }
+
+  /* --- TAB 4: WEEKPLANNING & WORKSHOPS --- */
+  table.plan-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 10px;
+  }
+  table.plan-table th {
+    background-color: #1f4e79;
+    color: #ffffff;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+  }
+  table.plan-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  table.plan-table tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+  select.status-select {
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+  }
+  .st-Afgerond { background: #dcfce7; color: #166534; }
+  .st-Bezig { background: #fef9c3; color: #854d0e; }
+  .st-Gepland { background: #dbeafe; color: #1e40af; }
+  .st-Deadline { background: #fee2e2; color: #991b1b; }
+
+  .save-indicator {
+    font-size: 11.5px;
+    color: #4ade80;
+    margin-right: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .save-indicator.visible {
+    opacity: 1;
+  }
+
+  @media (max-width: 900px) {
+    .row-2, .row-3 { grid-template-columns: 1fr; }
+    .cell { border-right: none; border-bottom: 1px solid #cbd5e1; }
+    .kanban-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .topbar, .add-btn, .del-btn { display: none !important; }
+    body { background: #ffffff; }
+    .main-wrap { margin: 0; padding: 0; }
+    .tab-panel { display: block !important; margin-bottom: 30px; page-break-after: always; }
+  }
+
+    .canvas-nav {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .canvas-nav-title {
+      font-weight: 700;
+      color: #1e293b;
+      font-size: 13px;
+      margin-right: 6px;
+    }
+    .canvas-nav-link {
+      display: inline-block;
+      padding: 4px 10px;
+      background: #f1f5f9;
+      color: #0284c7;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .canvas-nav-link:hover {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .back-to-nav {
+      display: block;
+      margin-top: 10px;
+      font-size: 11px;
+      color: #0284c7;
+      text-decoration: underline;
+      font-weight: 500;
+    }
+
+    /* Timeline Styling */
+    .timeline-container {
+      position: relative;
+      margin: 20px 0 10px 14px;
+      padding-left: 26px;
+      border-left: 3px solid #cbd5e1;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 18px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -34px;
+      top: 16px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px #0284c7;
+    }
+    .timeline-item.is-zip::before { background: #7c3aed; box-shadow: 0 0 0 2px #7c3aed; }
+    .timeline-item.is-diag::before { background: #059669; box-shadow: 0 0 0 2px #059669; }
+    .timeline-date {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .timeline-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .timeline-badge.concept { background: #fef9c3; color: #854d0e; }
+    .timeline-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 2px 0 4px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .timeline-desc {
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.45;
+      margin: 0;
+    }
+    
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <div class="topbar-title">CASE STUDY 3 PLANNING DASHBOARD &mdash; BERGMAN CLINICS B.V.</div>
+    <div class="topbar-sub">Klik op tekst om te bewerken. Wijzigingen worden automatisch lokaal opgeslagen in je browser.</div>
+  </div>
+  <div class="nav-tabs">
+    <span id="save-badge" class="save-indicator">Opgeslagen</span>
+    <button class="tab-btn active" onclick="openTab('tab-canvas', this)">1. Project Canvas</button>
+    <button class="tab-btn" onclick="openTab('tab-gantt', this)">2. Gantt Chart</button>
+    <button class="tab-btn" onclick="openTab('tab-kanban', this)">3. PPDIOO Bord</button>
+    <button class="tab-btn" onclick="openTab('tab-table', this)">4. Weekplanning &amp; Workshops</button>
+    <button class="tab-btn" onclick="openTab('tab-timeline', this)">5. Producten Timeline</button>
+    <button class="reset-btn" onclick="resetAll()">Reset naar standaard</button>
+  </div>
+</div>
+
+<div class="main-wrap">
+
+  <div id="sec-nav" class="canvas-nav">
+    <span class="canvas-nav-title">Snelle Canvas Navigatie:</span>
+    <a class="canvas-nav-link" href="#sec-doel">1. Doel</a>
+    <a class="canvas-nav-link" href="#sec-scope">2. Scope</a>
+    <a class="canvas-nav-link" href="#sec-rand">3. Randvoorwaarden</a>
+    <a class="canvas-nav-link" href="#sec-aannames">4. Aannames</a>
+    <a class="canvas-nav-link" href="#sec-risicos">5. Top Risico's</a>
+    <a class="canvas-nav-link" href="#sec-afspraken">6. Werkafspraken</a>
+    <a class="canvas-nav-link" href="#sec-acties">7. Acties &amp; Deadlines</a>
+    <a class="canvas-nav-link" href="#sec-gantt">8. Gantt Chart</a>
+    <a class="canvas-nav-link" href="#sec-bord">9. PPDIOO Projectbord</a>
+    <a class="canvas-nav-link" href="#sec-kalender">10. Canvas Kalender</a>
+    <a class="canvas-nav-link" href="#sec-timeline">11. Producten Timeline</a>
+  </div>
+
+
+  <!-- TAB 1: PROJECT CANVAS -->
+  <div id="tab-canvas" class="tab-panel active">
+    <div class="canvas-container">
+      <div class="canvas-header">
+        <h1 contenteditable="true" id="canvas-title">PROJECT CANVAS &mdash; CASE STUDY 3 &mdash; WEEK 12 T/M 17</h1>
+        <div class="subtitle" contenteditable="true" id="canvas-sub">
+          Bergman Clinics B.V. (Flavor A: Infrastructure Performance Engineer) &middot; 25 nov 2026 &ndash; 15 jan 2027 &middot; Focus: K3s, Identity Lifecycle, Zero Trust &amp; K6 Loadtesting
+        </div>
+      </div>
+
+      <div class="buffer-bar" contenteditable="true" id="canvas-buffer">
+        <strong>Buffer &amp; Kerstvakantie (21 dec &ndash; 3 jan):</strong> Laatste herstelmoment voor documentatie, runbooks en FinOps-rapportage voor de live demo op 4 januari.
+      </div>
+
+      <div class="row-2">
+        <div class="cell">
+          <h2 id="sec-doel">DOEL</h2>
+          <ul class="clean-list" id="list-doel"></ul>
+          <button class="add-btn" onclick="addListItem('list-doel', 'bullet', 'Nieuw doel...')">+ Toevoegen</button>
+        </div>
+        <div class="cell">
+          <h2 id="sec-scope">SCOPE</h2>
+          <div class="sub-label">IN:</div>
+          <ul class="clean-list" id="list-scope-in"></ul>
+          <button class="add-btn" onclick="addListItem('list-scope-in', 'num', 'Nieuw scope item...')">+ Toevoegen</button>
+          <div class="sub-label">UIT:</div>
+          <div class="out-of-scope" contenteditable="true" id="canvas-scope-out">
+            Sollicitatieprocessen, juridische contractvorming en integratie met externe bezorg- of derde-partijplatformen.
+          </div>
+        </div>
+      </div>
+
+      <div class="row-3">
+        <div class="cell">
+          <h2 id="sec-rand">RANDVOORWAARDEN</h2>
+          <ul class="clean-list" id="list-rand"></ul>
+          <button class="add-btn" onclick="addListItem('list-rand', 'bullet', 'Nieuwe randvoorwaarde...')">+ Toevoegen</button>
+        </div>
+        <div class="cell">
+          <h2 id="sec-aannames">AANNAMES</h2>
+          <ul class="clean-list" id="list-aannames"></ul>
+          <button class="add-btn" onclick="addListItem('list-aannames', 'check', 'Nieuwe aanname...')">+ Toevoegen</button>
+        </div>
+        <div class="cell">
+          <h2 id="sec-risicos">TOP RISICO'S + MAATREGELEN</h2>
+          <ul class="clean-list" id="list-risicos"></ul>
+          <button class="add-btn" onclick="addListItem('list-risicos', 'warn', 'Nieuw risico + maatregel...')">+ Toevoegen</button>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="cell">
+          <h2 id="sec-afspraken">WERKAFSPRAKEN (PPDIOO)</h2>
+          <ul class="clean-list" id="list-afspraken"></ul>
+          <button class="add-btn" onclick="addListItem('list-afspraken', 'bullet', 'Nieuwe afspraak...')">+ Toevoegen</button>
+        </div>
+        <div class="cell">
+          <h2 id="sec-acties">ACTIES TOT 7 DECEMBER &amp; 11 JANUARI</h2>
+          <ul class="clean-list" id="list-acties"></ul>
+          <button class="add-btn" onclick="addActionItem('Nieuwe taak of actie...')">+ Actie toevoegen</button>
+        </div>
+      </div>
+
+      <div class="canvas-footer" contenteditable="true" id="canvas-footer">
+        <div><strong>Wk 12-17</strong> &nbsp; Workshops: 30/11 (Stateful) &middot; 2/12 (Observability) &middot; 7/12 (Resilience) &middot; 9/12 (Zero Trust)</div>
+        <div><strong>Deliverables:</strong> Analysis &amp; Design Docs &middot; K3s + PostgreSQL + Keycloak &middot; KeycloakIdP &middot; K6 &amp; Swarm Rapport &middot; FinOps</div>
+        <div><strong>Deadlines:</strong> Portfolio #3 (11 dec 2026) &middot; Demo CS3 (4 jan 2027) &middot; Portfolio #4 &amp; Proftaak (15 jan 2027)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: GANTT CHART -->
+  <div id="tab-gantt" class="tab-panel">
+    <div class="card">
+      <h2 id="sec-gantt">Gantt Chart (Strookplanning Case Study 3)</h2>
+      <p class="desc">Overzicht van lesweek 12 tot en met lesweek 17 volgens PPDIOO, inclusief workshops en inleverdeadlines.</p>
+      <div class="gantt-img-wrap">
+        <img src="diagrams/03_Gantt_Chart_PPDIOO_Case3.png" alt="Gantt Chart PPDIOO Case Study 3">
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: PPDIOO BORD -->
+  <div id="tab-kanban" class="tab-panel">
+    <div class="card">
+      <h2 id="sec-bord">PPDIOO Projectbord</h2>
+      <p class="desc">Vink kaarten af, bewerk tekst of voeg nieuwe taken per fase toe.</p>
+      <div class="kanban-grid" id="kanban-board"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: WEEKPLANNING & WORKSHOPS -->
+  <div id="tab-table" class="tab-panel">
+    <div class="card">
+      <h2 id="sec-kalender">Weekplanning &amp; Workshops (Canvas Kalender)</h2>
+      <p class="desc">Pas datums, taken of de status rechtstreeks in de tabel aan.</p>
+      <table class="plan-table">
+        <thead>
+          <tr>
+            <th>Datum / Lesweek</th>
+            <th>PPDIOO-Fase</th>
+            <th>Workshop / Mijlpaal</th>
+            <th>Specifieke Werkzaamheden</th>
+            <th>Deliverable</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+      <button class="add-btn" onclick="addTableRow()" style="margin-top: 12px;">+ Rij toevoegen</button>
+    </div>
+  </div>
+
+  <!-- TAB 5: PRODUCTEN TIMELINE (ALLEEN INLEVEREN MAPJE) -->
+  <div id="tab-timeline" class="tab-panel">
+    <div class="card">
+      <h2 id="sec-timeline">Producten Timeline &mdash; Mapje Inleveren (Case Study 3)</h2>
+      <p class="desc">Chronologisch overzicht van uitsluitend de opgeleverde eindproducten in <code>INLEVEREN producten/04_CASE_3_Bergman_Clinics_Identity_Lifecycle/</code>.</p>
+      <div class="timeline-container">
+
+        <div class="timeline-item">
+          <span class="timeline-date">18 nov 2026</span>
+          <span class="timeline-badge concept">Concept (Initi&euml;le versie)</span>
+          <div class="timeline-title">01_Business_Analyse_en_Architectuur_CS3.pdf</div>
+          <p class="timeline-desc">Eerste business analyse, probleemstelling rond handmatige onboarding/offboarding en initi&euml;le 3-tier systeemarchitectuur.</p>
+        </div>
+
+        <div class="timeline-item is-diag">
+          <span class="timeline-date">19 &ndash; 25 nov 2026</span>
+          <span class="timeline-badge">Visuele Bewijzen (4 diagrammen)</span>
+          <div class="timeline-title">Diagrammen/</div>
+          <p class="timeline-desc">Map met visuele architectuur- en procesbestanden: <code>01_Netwerktekening_Oude_Situatie_AsIs</code> (.html/.png/.svg), <code>02_Swimlane_AsIs_Bergman_Clinics.png</code>, <code>03_Gantt_Chart_PPDIOO_Case3.png</code> en <code>04_Project_Canvas_Case3.png</code>.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">23 nov 2026</span>
+          <span class="timeline-badge">Definitief &amp; Links bijgewerkt</span>
+          <div class="timeline-title">02_Context_Analyse_en_Personas_Bergman_Clinics.pdf</div>
+          <p class="timeline-desc">Vastlegging van referentiebedrijf Bergman Clinics B.V. (5 kernregels), Context Canvas, As-Is procesknelpunten, 10 onderbouwde aannames en keuze voor Flavor A.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">23 nov 2026</span>
+          <span class="timeline-badge">Definitief &amp; Links bijgewerkt</span>
+          <div class="timeline-title">03_Kick_Off_Ontleding_en_Feitelijkheidsprotocol_CS3.pdf</div>
+          <p class="timeline-desc">Ontleding van de 13 offici&euml;le requirements in 3 clusters, tijdlijn van 21 deliverables over 4 fasen en feitelijkheids-verificatieprotocol.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">25 nov 2026</span>
+          <span class="timeline-badge">Definitief &amp; Links bijgewerkt</span>
+          <div class="timeline-title">04_Workshop_Identity_Lifecycle_Management_en_Rollenmatrix.pdf</div>
+          <p class="timeline-desc">Uitwerking Workshop 1: Joiner/Mover/Leaver-logica in <code>lifecycle.py</code>, afweging Keycloak op K3s vs. AWS IAM Identity Center (SCP), en 5-rollenmatrix voor Bergman Clinics.</p>
+        </div>
+
+        <div class="timeline-item is-zip">
+          <span class="timeline-date">25 nov 2026</span>
+          <span class="timeline-badge">Code &amp; Data Pakket</span>
+          <div class="timeline-title">CODE_Case3_Identity_Lifecycle_Script_en_Data.zip</div>
+          <p class="timeline-desc">Broncode en testdata van het Identity Lifecycle-script (<code>lifecycle.py</code>, lokale IdP-simulatie en SQLite-testdataset behorend bij tag <code>kit-v2.1</code>).</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">25 &ndash; 29 nov 2026</span>
+          <span class="timeline-badge">Definitief &amp; Links bijgewerkt</span>
+          <div class="timeline-title">06_Project_Canvas_Scope_en_Risicos_CS3.pdf</div>
+          <p class="timeline-desc">Project Canvas met Doel, Scope In/Uit, Randvoorwaarden, Aannames, Top-3 Risico's + Maatregelen, Werkafspraken, Acties, Gantt Chart, PPDIOO-bord en Producten Timeline.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">27 nov &ndash; 1 dec 2026</span>
+          <span class="timeline-badge">Definitief (Alle 6 keuzes uitgewerkt)</span>
+          <div class="timeline-title">07_Technische_Analyse_en_Architectuurkeuzes_Case3.pdf</div>
+          <p class="timeline-desc">Technische keuzematrix op FinOps, Data-soevereiniteit (AVG/NEN 7510) en Open Source: Europese IaaS Cloud, K3s (vs. Docker Swarm), Keycloak, PostgreSQL (PVC), PLG-stack en Grafana k6.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">29 nov 2026</span>
+          <span class="timeline-badge">Definitief &amp; Links bijgewerkt</span>
+          <div class="timeline-title">05_Semesterplanning_PPDIOO_en_Gantt_Chart_CS3.pdf</div>
+          <p class="timeline-desc">Complete PPDIOO-semesterplanning van lesweek 12 t/m 17 (mijlpalen 7 dec 2026 en 11/15 jan 2027) inclusief Gantt Chart en workshopkalender.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">7 dec 2026</span>
+          <span class="timeline-badge">Nieuw &amp; Live Geverifieerd (Week 13)</span>
+          <div class="timeline-title">08_Realisatie_Week13_K3s_Keycloak_Observability_en_IAM.pdf</div>
+          <p class="timeline-desc">Volledig realisatierapport van Week 13 met codevoorbeelden: Ansible hardening, K3s (`bergman-cs3`), PostgreSQL (PVC), Keycloak (`bergman-clinics`), `KeycloakIdP` + PostgreSQL koppeling in `lifecycle.py`, Prometheus/Loki/Promtail/Grafana stack en CI-linters (`ruff`, `yamllint`, `ansible-lint`).</p>
+        </div>
+
+      </div>
+      <a class="back-to-nav" href="#sec-nav">&uarr; Terug naar navigatie</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'cs3_interactive_planning_v6';
+
+  const defaultState = {
+    lists: {
+      'list-doel': [
+        { type: 'bullet', text: 'Realiseren van geautomatiseerde onboarding/offboarding via Ansible + K3s + PostgreSQL + Keycloak + lifecycle.py.' },
+        { type: 'bullet', text: 'Aantonen van schaalbaarheid, Linux-hardening en breekpunten (K6 150 users, < 300 ms) met beheerste scope (Flavor A) en zelfstandig bewijs op Main-niveau.' }
+      ],
+      'list-scope-in': [
+        { type: 'num', text: 'Linux-hosts & K3s uitrollen via Ansible playbook (SSH/firewall hardening), PostgreSQL (PVC) en Keycloak (Week 13).' },
+        { type: 'num', text: 'Klasse KeycloakIdP in lifecycle.py, CronJob, CI-linters (yamllint/ansible-lint/ruff) en 1-2u/wk debuggen zonder AI (Week 13-14).' },
+        { type: 'num', text: 'NetworkPolicies (getest met curl/nc), non-root securityContext, minimaal Portaal MVP & Nul-test (herbouw vanaf README) (Week 14).' },
+        { type: 'num', text: 'K6 loadtests, gerichte Docker Swarm vergelijking, Troubleshooting Log en FinOps kostenrapport (Week 15-17).' }
+      ],
+      'list-rand': [
+        { type: 'bullet', text: 'Kit ongewijzigd als eerste commit met tag kit-v2.1 in Git; daarna strakke conventional commits (geen vage/losse commits).' },
+        { type: 'bullet', text: 'Geen wachtwoorden, tokens of recovery-bestanden in Git of werkmappen (gebruik K8s Secrets / ansible-vault).' },
+        { type: 'bullet', text: 'AWS IAM Identity Center is geblokkeerd door Fontys SCP; Keycloak is verplicht.' },
+        { type: 'bullet', text: 'Deadlines: Portfolio #3 (11 dec), Demo CS3 (4 jan), Portfolio #4 (15 jan). Bewijs Interoperability & Manage/Control op Main-niveau!' }
+      ],
+      'list-aannames': [
+        { type: 'check', text: 'Referentiebedrijf Bergman Clinics (850 FTE) past binnen alle 13 requirements.' },
+        { type: 'check', text: 'Piekbelasting bedraagt 150 gelijktijdige gebruikers tijdens ploegwissels.' },
+        { type: 'check', text: 'Leaver-toegang wordt binnen 5 minuten ingetrokken conform NEN 7510.' }
+      ],
+      'list-risicos': [
+        { type: 'warn', text: 'Te brede scope / half werk in short bursts — Maatregel: Portaal MVP minimaal houden en Docker Swarm beperken tot gerichte vergelijking.' },
+        { type: 'warn', text: 'Te veel leunen op AI bij code/docs — Maatregel: Eerst zelf schrijven, dan AI-review + wekelijks 1-2u zonder AI debuggen + Troubleshooting Log.' },
+        { type: 'warn', text: 'K3s of database faalt bij piekbelasting/herinstallatie — Maatregel: Ansible playbook + cgroups + 1x Nul-test (slopen & herbouwen vanaf README) in week 14.' }
+      ],
+      'list-afspraken': [
+        { type: 'bullet', text: 'Elke wijziging aan lifecycle.py, Ansible of manifests met nette commit + CI-linter checken.' },
+        { type: 'check', text: 'Short-burst ritme (45-50 min focus) + wekelijks 15-min architectuurcheck met docent/coach.' },
+        { type: 'bullet', text: 'Kerstvakantie enkel gebruiken voor Troubleshooting Log, Runbooks, FinOps en demo-oefening zonder AI.' }
+      ]
+    },
+    acties: [
+      { done: true, text: 'Context Analyse, Kick-off, Workshop 1, Business Analyse & Technische Analyse Docs afronden (t/m 29 nov).' },
+      { done: true, text: 'Linux + K3s uitrollen met Ansible playbook (hardening), PostgreSQL (PVC) en Keycloak deployen op K3s (Week 13).' },
+      { done: true, text: 'Zelfstandig K3s/Keycloak/PVC debuggen & documenteren (OPDRACHT_DEBUGGEN.md + RAPPORT_K3S_KEYCLOAK.md).' },
+      { done: true, text: 'KeycloakIdP klasse in lifecycle.py + PostgreSQL koppeling + Prometheus/Loki/Grafana dashboard & CI linters (Week 13).' },
+      { done: true, text: 'LU1/LU3/LU4/LU6 bijgewerkt (8-9 dec): As-Built = Code (0 drift), K3s CronJob + 3-job GitHub CI groen, 9s Postgres RTO-test & AI-transparantie.' },
+      { done: false, text: 'Portaal MVP (klein), NetworkPolicies testen (curl/nc), cgroups, CronJob & 1x Nul-test vanaf README (Week 14).' },
+      { done: false, text: 'Medium-stake Portfolio #3 inleveren (vrijdag 11 dec) met Troubleshooting Log & tussentijdse reflectie.' },
+      { done: false, text: 'K6 stresstests + beperkte Swarm-vergelijking (wk 15) -> Demo zonder spiekbrief (4 jan) -> Portfolio #4 (15 jan).' }
+    ],
+    kanban: [
+      {
+        id: 'col1', title: '1. PREPARE & PLAN (Wk 12)', cls: 'done',
+        cards: [
+          { title: 'Workshops (Afgerond)', body: '18/11: Kick-Off CS3 [✓]\n23/11: Context Analyse [✓]\n25/11: Identity Lifecycle [✓]', done: true, deadline: false },
+          { title: 'Deliverables (Gereed)', body: 'Git repo (tag kit-v2.1 + CI) [✓]\nContext Analyse & Persona\'s [✓]\nRollenmatrix Bergman Clinics [✓]', done: true, deadline: false },
+          { title: 'Actie t/m 29 nov (Gereed)', body: 'Business & Tech Analyse Docs [✓]\nProject Canvas & Planning [✓]', done: true, deadline: false }
+        ]
+      },
+      {
+        id: 'col2', title: '2. IMPLEMENT 1 (Wk 13)', cls: 'imp1',
+        cards: [
+          { title: 'Workshops Week 13', body: 'Ma 30/11: Stateful Workloads op K8s [✓]\nK8s Observability (VERPLAATST -> Wk 14)', done: false, deadline: false },
+          { title: 'K3s + Ansible + DB + Keycloak (Gereed)', body: 'Ansible playbook geschreven & gelint in CI; lokaal getest op k3d [✓]\nPostgreSQL met PVC (1Gi) + Secrets/Vault [✓]\nKeycloak + bergman-clinics realm draaiend [✓]', done: true, deadline: false },
+          { title: 'Zelfstandig Debuggen (Gereed)', body: 'kubectl logs/describe/pvc/port-forward [✓]\nOPDRACHT_DEBUGGEN.md + RAPPORT_K3S_KEYCLOAK.md [✓]', done: true, deadline: false },
+          { title: 'Week 13 Restant (Gereed)', body: 'KeycloakIdP in lifecycle.py + PostgreSQL [✓]\nPrometheus, Loki & Grafana dashboard (UP) [✓]\nCI linters (ruff, yamllint, ansible-lint) [✓]\nWeek 13 Rapport + 5 Keycloak screenshots [✓]', done: true, deadline: false }
+        ]
+      },
+      {
+        id: 'col3', title: '3. OPERATE (Wk 14 | 7 dec - NU)', cls: 'op',
+        cards: [
+          { title: 'LU3/LU4/LU6 -> Beginning (Succescriteria)', body: 'LU3: Zelf lifecycle.py + GitHub CI groen + Ansible tonen\nLU4: Analyse/ontwerp + Grafana (UP) + cgroups/Nul-test\nLU6: Zelf testen/screenshotten + AI-transparantie + 1 feedbackvraag\nPortflow: Evidence description per LO invullen', done: false, deadline: true },
+          { title: 'Workshops Week 14', body: 'Ma 7/12: Resilience Engineering (VANDAAG)\nWo 9/12 of Vr 11/12: Zero Trust & RBAC', done: false, deadline: false },
+          { title: 'Zero Trust, Scope & Nul-test', body: 'Minimaal Portaal MVP + non-root K3s\nNetworkPolicies testen met curl/nc\ncgroups + CronJob + 1x Nul-test (README)', done: false, deadline: false },
+          { title: 'DEADLINE: VR 11 DEC', body: 'Medium-stake Portfolio #3\nTroubleshooting Log + reflectie', done: false, deadline: true }
+        ]
+      },
+      {
+        id: 'col4', title: '4. OPTIMIZE (Wk 15-16)', cls: 'opt',
+        cards: [
+          { title: 'Week 15: Flavor A Kern', body: 'K6 loadtests (150 users, <300ms)\nBottleneck-analyse (cgroups)\nBeperkte Docker Swarm vergelijking', done: false, deadline: false },
+          { title: 'Kerst (21 dec - 3 jan)', body: 'Troubleshooting Log uitwerken\nRunbooks & FinOps kostenrapport', done: false, deadline: false },
+          { title: 'WEEK 16 (4 JAN): DEMO', body: 'Live Demo CS#3 (alles zelf uitleggen)\nAnsible, K3s, RBAC, Zero Trust, K6', done: false, deadline: true }
+        ]
+      },
+      {
+        id: 'col5', title: '5. HANDOVER (Wk 17 | 11 jan)', cls: 'hand',
+        cards: [
+          { title: 'Week 17 (vanaf 11 jan)', body: 'Verwerken feedback uit Demo\nDefinitief Adviesrapport Flavor A\nMain-niveau check LU1 & LU4\nSchone publieke GitHub showcase', done: false, deadline: false },
+          { title: 'DEADLINE: VR 15 JAN', body: 'Medium-stake Portfolio #4\nOplevering Proftaak\n(Wk 19: Eindbeoordeling)', done: false, deadline: true }
+        ]
+      }
+    ],
+    tableRows: [
+      { datum: 't/m 25 nov (Wk 12)', fase: 'Prepare & Plan', workshop: '18/11 Kick-off CS3, 23/11 Context, 25/11 ILM', werk: 'Referentiebedrijf Bergman Clinics, persona\'s, 10 aannames, rollenmatrix, Git repo (kit-v2.1) en CI pipeline.', deliv: 'Context Analyse, Kick-off Doc, Workshop 1 Doc, Git CI', status: 'Afgerond' },
+      { datum: '26 - 29 nov (Wk 12)', fase: 'Design', workshop: '-', werk: '13 requirements en architectuurkeuzes verwerken. K3s + Ansible + Zero Trust architectuur ontwerpen.', deliv: 'Business Analyse Doc, Tech Analyse Doc, Project Canvas', status: 'Afgerond' },
+      { datum: '30 nov - 3 dec (Wk 13)', fase: 'Implement', workshop: 'Ma 30/11: Stateful Workloads op Kubernetes', werk: 'Linux-hosts + K3s opzetten via Ansible playbook (SSH/UFW/Fail2ban). PostgreSQL (PVC) & Keycloak met bergman-clinics realm + zelfstandig debuggen.', deliv: 'Ansible Playbook, K3s + Keycloak + Postgres, Debug Rapport', status: 'Afgerond' },
+      { datum: '4 - 7 dec (Wk 13-14)', fase: 'Implement', workshop: 'K8s Observability (afgerond)', werk: 'KeycloakIdP gebouwd, SQLite->PostgreSQL, Prometheus/Loki/Grafana dashboard & CI-linters (ruff/yamllint/ansible-lint) opgeleverd.', deliv: 'KeycloakIdP code, Grafana Dashboard, Week 13 Rapport', status: 'Afgerond' },
+      { datum: '7 dec (Wk 14)', fase: 'Operate', workshop: 'Ma 7/12 (Ochtend): Resilience Engineering', werk: 'Linux cgroups limieten (CPU/RAM) instellen. Design-for-failure tests + 1x Nul-test (slopen en vanaf README heropbouwen).', deliv: 'Device Baseline, Nul-test & Resilience Bewijs', status: 'Bezig' },
+      { datum: '9 - 11 dec (Wk 14)', fase: 'Implement & Operate', workshop: 'Wo 9/12 of Vr 11/12: Zero Trust & RBAC', werk: 'Minimaal 3-tier portaal MVP, non-root K3s, TLS, NetworkPolicies testen met curl/nc, CronJob & CI-tests afronden.', deliv: 'Medium-stake Portfolio #3 (vr 11 dec), Reflectie', status: 'Deadline' },
+      { datum: '14 - 20 dec (Wk 15)', fase: 'Optimize (Flavor A)', workshop: '-', werk: 'K6 load- en stresstests (150 concurrent users, < 300 ms) + bottleneck-analyse. Gerichte/beperkte Docker Swarm vergelijking.', deliv: 'Load Test Results, K3s vs Docker Swarm Vergelijking', status: 'Gepland' },
+      { datum: '21 dec - 3 jan', fase: 'Buffer', workshop: 'Kerstvakantie', werk: 'Troubleshooting Log, FinOps kostenrapport en operationele runbooks aanvullen met meetdata (geen nieuwe features).', deliv: 'Troubleshooting Log, Runbooks & Kostenoverzicht', status: 'Gepland' },
+      { datum: '4 - 10 jan (Wk 16)', fase: 'Operate (Demo)', workshop: 'Demo\'s Case Study #3', werk: 'Live demonstreren en alles zelfstandig uitleggen: Ansible/K3s, onboarding, RBAC, NetworkPolicies, Grafana en K6.', deliv: 'Demo Case Study #3', status: 'Deadline' },
+      { datum: '11 - 15 jan (Wk 17)', fase: 'Handover', workshop: 'Oplevering Portfolio #4 & Proftaak', werk: 'Feedback verwerken, definitief adviesrapport Flavor A, Main-niveau check LU1 & LU4 en publieke GitHub showcase opschonen.', deliv: 'Medium-stake Portfolio #4 (vr 15 jan) & Proftaak', status: 'Deadline' }
+    ],
+    staticTexts: {}
+  };
+
+  let appState = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    const badge = document.getElementById('save-badge');
+    badge.classList.add('visible');
+    clearTimeout(window._saveTimer);
+    window._saveTimer = setTimeout(() => badge.classList.remove('visible'), 1500);
+  }
+
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function getSymbolHtml(type, idx) {
+    if (type === 'check') return '<span class="symbol-check">&#10003;</span>';
+    if (type === 'warn') return '<span class="symbol-warn">&#9650;</span>';
+    if (type === 'num') return `<span class="symbol-bullet">${idx + 1}.</span>`;
+    return '<span class="symbol-bullet">&bull;</span>';
+  }
+
+  function renderLists() {
+    Object.keys(appState.lists).forEach(listId => {
+      const ul = document.getElementById(listId);
+      ul.innerHTML = '';
+      appState.lists[listId].forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.className = 'item-row';
+        li.innerHTML = `
+          <div class="item-content">
+            ${getSymbolHtml(item.type, idx)}
+            <span contenteditable="true" style="flex:1;">${escapeHtml(item.text)}</span>
+          </div>
+          <button class="del-btn" title="Verwijder">&times;</button>
+        `;
+        const span = li.querySelector('span[contenteditable]');
+        span.addEventListener('input', () => {
+          appState.lists[listId][idx].text = span.innerText;
+          saveState();
+        });
+        li.querySelector('.del-btn').addEventListener('click', () => {
+          appState.lists[listId].splice(idx, 1);
+          saveState();
+          renderLists();
+        });
+        ul.appendChild(li);
+      });
+    });
+  }
+
+  function addListItem(listId, type, placeholder) {
+    appState.lists[listId].push({ type, text: placeholder });
+    saveState();
+    renderLists();
+  }
+
+  function renderActies() {
+    const ul = document.getElementById('list-acties');
+    ul.innerHTML = '';
+    appState.acties.forEach((act, idx) => {
+      const li = document.createElement('li');
+      li.className = 'item-row';
+      li.innerHTML = `
+        <div class="item-content">
+          <input type="checkbox" class="action-checkbox" ${act.done ? 'checked' : ''}>
+          <span contenteditable="true" class="${act.done ? 'completed-text' : ''}" style="flex:1;">${escapeHtml(act.text)}</span>
+        </div>
+        <button class="del-btn" title="Verwijder">&times;</button>
+      `;
+      const cb = li.querySelector('input[type="checkbox"]');
+      const span = li.querySelector('span[contenteditable]');
+      cb.addEventListener('change', () => {
+        appState.acties[idx].done = cb.checked;
+        span.className = cb.checked ? 'completed-text' : '';
+        saveState();
+      });
+      span.addEventListener('input', () => {
+        appState.acties[idx].text = span.innerText;
+        saveState();
+      });
+      li.querySelector('.del-btn').addEventListener('click', () => {
+        appState.acties.splice(idx, 1);
+        saveState();
+        renderActies();
+      });
+      ul.appendChild(li);
+    });
+  }
+
+  function addActionItem(placeholder) {
+    appState.acties.push({ done: false, text: placeholder });
+    saveState();
+    renderActies();
+  }
+
+  function renderKanban() {
+    const board = document.getElementById('kanban-board');
+    board.innerHTML = '';
+    appState.kanban.forEach((col, colIdx) => {
+      const colDiv = document.createElement('div');
+      colDiv.className = `kanban-col ${col.cls}`;
+      colDiv.innerHTML = `<h3>${escapeHtml(col.title)}</h3>`;
+      
+      col.cards.forEach((card, cardIdx) => {
+        const cardDiv = document.createElement('div');
+        cardDiv.className = `k-card ${card.done ? 'is-done' : ''} ${card.deadline ? 'deadline' : ''}`;
+        cardDiv.innerHTML = `
+          <div class="k-card-head">
+            <input type="checkbox" ${card.done ? 'checked' : ''} title="Afronden">
+            <span class="k-card-title" contenteditable="true">${escapeHtml(card.title)}</span>
+            <button class="del-btn" title="Verwijder kaart">&times;</button>
+          </div>
+          <div class="k-card-body" contenteditable="true" style="white-space: pre-line;">${escapeHtml(card.body)}</div>
+        `;
+        const cb = cardDiv.querySelector('input[type="checkbox"]');
+        const titleEl = cardDiv.querySelector('.k-card-title');
+        const bodyEl = cardDiv.querySelector('.k-card-body');
+        cb.addEventListener('change', () => {
+          appState.kanban[colIdx].cards[cardIdx].done = cb.checked;
+          saveState();
+          renderKanban();
+        });
+        titleEl.addEventListener('input', () => {
+          appState.kanban[colIdx].cards[cardIdx].title = titleEl.innerText;
+          saveState();
+        });
+        bodyEl.addEventListener('input', () => {
+          appState.kanban[colIdx].cards[cardIdx].body = bodyEl.innerText;
+          saveState();
+        });
+        cardDiv.querySelector('.del-btn').addEventListener('click', () => {
+          appState.kanban[colIdx].cards.splice(cardIdx, 1);
+          saveState();
+          renderKanban();
+        });
+        colDiv.appendChild(cardDiv);
+      });
+
+      const addBtn = document.createElement('button');
+      addBtn.className = 'add-btn';
+      addBtn.textContent = '+ Kaart';
+      addBtn.onclick = () => {
+        appState.kanban[colIdx].cards.push({ title: 'Nieuwe taak', body: 'Omschrijving...', done: false, deadline: false });
+        saveState();
+        renderKanban();
+      };
+      colDiv.appendChild(addBtn);
+      board.appendChild(colDiv);
+    });
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('table-body');
+    tbody.innerHTML = '';
+    appState.tableRows.forEach((row, idx) => {
+      const tr = document.createElement('tr');
+      const fields = ['datum', 'fase', 'workshop', 'werk', 'deliv'];
+      fields.forEach(f => {
+        const td = document.createElement('td');
+        td.contentEditable = 'true';
+        td.innerText = row[f];
+        td.addEventListener('input', () => {
+          appState.tableRows[idx][f] = td.innerText;
+          saveState();
+        });
+        tr.appendChild(td);
+      });
+
+      const tdStatus = document.createElement('td');
+      const sel = document.createElement('select');
+      sel.className = `status-select st-${row.status}`;
+      ['Afgerond', 'Bezig', 'Gepland', 'Deadline'].forEach(opt => {
+        const o = document.createElement('option');
+        o.value = opt;
+        o.textContent = opt;
+        if (row.status === opt) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', () => {
+        appState.tableRows[idx].status = sel.value;
+        sel.className = `status-select st-${sel.value}`;
+        saveState();
+      });
+      tdStatus.appendChild(sel);
+      tr.appendChild(tdStatus);
+
+      const tdDel = document.createElement('td');
+      const btn = document.createElement('button');
+      btn.className = 'del-btn';
+      btn.innerHTML = '&times;';
+      btn.onclick = () => {
+        appState.tableRows.splice(idx, 1);
+        saveState();
+        renderTable();
+      };
+      tdDel.appendChild(btn);
+      tr.appendChild(tdDel);
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  function addTableRow() {
+    appState.tableRows.push({ datum: 'Nieuwe datum', fase: 'Fase', workshop: '-', werk: 'Taak omschrijving...', deliv: 'Deliverable', status: 'Gepland' });
+    saveState();
+    renderTable();
+  }
+
+  function bindStaticEditable() {
+    const ids = ['canvas-title', 'canvas-sub', 'canvas-buffer', 'canvas-scope-out', 'canvas-footer'];
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (appState.staticTexts && appState.staticTexts[id]) {
+        el.innerHTML = appState.staticTexts[id];
+      }
+      el.addEventListener('input', () => {
+        if (!appState.staticTexts) appState.staticTexts = {};
+        appState.staticTexts[id] = el.innerHTML;
+        saveState();
+      });
+    });
+  }
+
+  function resetAll() {
+    if (confirm('Weet je zeker dat je alles wilt terugzetten naar de standaardwaarden?')) {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  // Initial render
+  bindStaticEditable();
+  renderLists();
+  renderActies();
+  renderKanban();
+  renderTable();
+</script>
+
+</body>
+</html>

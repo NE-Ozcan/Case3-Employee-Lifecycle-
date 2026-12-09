@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Dashboards — Emir Özcan (Case Study 3 · Bergman Clinics)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #0f172a; padding: 40px 24px; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header { background: #0f172a; color: #fff; padding: 26px 30px; border-radius: 14px; margin-bottom: 24px; border-bottom: 4px solid #2563eb; }
+  header h1 { font-size: 22px; margin-bottom: 6px; }
+  header p { font-size: 14px; color: #cbd5e1; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+  .card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 8px rgba(15,23,42,.05); }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; margin-bottom: 10px; align-self: flex-start; }
+  .card h2 { font-size: 17px; margin-bottom: 8px; }
+  .card p { font-size: 13.5px; color: #475569; line-height: 1.45; margin-bottom: 18px; }
+  a.btn { display: inline-block; text-align: center; background: #2563eb; color: #fff; text-decoration: none; font-weight: 700; font-size: 13.5px; padding: 10px 16px; border-radius: 8px; }
+  a.btn:hover { background: #1d4ed8; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Case Study 3 — Bergman Clinics B.V. (Interactieve Planning &amp; Groeidashboards)</h1>
+      <p>Emir Özcan &bull; Fontys HBO-ICT (MA-NCA) &bull; Live bewijs voor LU5 (Professional Standard) &amp; LU6 (Personal Leadership)</p>
+    </header>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="badge">LU 5 &amp; LU 6 &bull; Actieve PPDIOO Planning</span>
+          <h2>1. Project Canvas, Gantt &amp; PPDIOO Kanban</h2>
+          <p>Interactief Project Canvas (#sec-aannames, scope, top-3 risico's), Gantt-strookplanning, PPDIOO-takenbord en producten-tijdlijn voor Case Study 3.</p>
+        </div>
+        <a class="btn" href="dashboards/Project_Canvas_Case3.html#sec-aannames">Open Project Canvas Dashboard &rarr;</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="badge">LU 6 &bull; Personal Leadership &amp; AI-Regie</span>
+          <h2>2. Aandachtspunten &amp; Persoonlijk Groeiplan</h2>
+          <p>Persoonlijk actiebord op basis van docentenfeedback: sterke punten vs. valkuilen, nieuwe AI-werkwijze (short bursts &amp; debuggen zonder AI) en groeipad richting Cyber Security &amp; stage.</p>
+        </div>
+        <a class="btn" href="dashboards/Aandachtspunten_Dashboard.html">Open Groeiplan Dashboard &rarr;</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="badge">LU 1 &amp; LU 2 &bull; Architectuur &amp; RBAC</span>
+          <h2>3. As-Built vs. To-Be &amp; RBAC Architectuurplaat</h2>
+          <p>Volledige vergelijking tussen het huidige draaiende K3s-cluster op de laptop, de geharde Ubuntu-doelarchitectuur en de NEN 7510 rechtenmatrix.</p>
+        </div>
+        <a class="btn" href="dashboards/diagrams/09b_AsBuilt_vs_ToBe_en_RBAC_Architectuur.png">Bekijk Architectuurtekening &rarr;</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
