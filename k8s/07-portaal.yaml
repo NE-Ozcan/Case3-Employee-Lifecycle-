@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bergman-portaal
+  namespace: bergman-iam
+  labels:
+    app: bergman-portaal
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bergman-portaal
+  template:
+    metadata:
+      labels:
+        app: bergman-portaal
+    spec:
+      containers:
+        - name: portaal
+          image: bergman-portaal:1.0
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10002
+            allowPrivilegeEscalation: false
+          ports:
+            - containerPort: 8000
+          env:
+            - name: KC_INTERNAL_URL
+              value: "http://keycloak:8080"
+            - name: KC_PUBLIC_URL
+              value: "http://localhost:8081"
+            - name: KC_REALM
+              value: "bergman-clinics"
+            - name: OIDC_CLIENT_ID
+              value: "bergman-portaal"
+            - name: OIDC_REDIRECT_URI
+              value: "http://localhost:8000/callback"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bergman-portaal
+  namespace: bergman-iam
+spec:
+  selector:
+    app: bergman-portaal
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000

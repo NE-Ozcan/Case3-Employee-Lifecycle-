@@ -1,0 +1,8 @@
+FROM alpine:3.20
+RUN apk add --no-cache python3 py3-flask && \
+    adduser -D -u 10002 portaaluser
+WORKDIR /app
+COPY portaal/app.py /app/app.py
+USER 10002
+EXPOSE 8000
+CMD ["python3", "/app/app.py"]

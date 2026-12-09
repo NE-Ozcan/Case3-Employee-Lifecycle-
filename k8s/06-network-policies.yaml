@@ -1,0 +1,25 @@
+# Zero-Trust NetworkPolicies voor namespace bergman-iam (LU2: Enhanced Securing)
+# Alleen Keycloak en de Lifecycle Sync CronJob mogen op TCP 5432 bij PostgreSQL.
+# Alle andere pods (zoals het webportaal of een testpod) worden op netwerkniveau geblokkeerd.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: postgres-only-iam-access
+  namespace: bergman-iam
+spec:
+  podSelector:
+    matchLabels:
+      app: postgres-db
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: keycloak
+        - podSelector:
+            matchLabels:
+              app: lifecycle-sync
+      ports:
+        - protocol: TCP
+          port: 5432
