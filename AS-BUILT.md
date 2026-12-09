@@ -9,11 +9,18 @@ python3 scripts/asbuilt_diagram.py      # -> docs/AS-BUILT_Topologie.png
 
 ![As-built topologie](docs/AS-BUILT_Topologie.png)
 
-## 0. Vergelijking: Huidige Situatie (As-Built) vs. Eindproduct (To-Be) & RBAC-Rechtenmatrix
+## 0. Architectuur in 3 Aparte Scopes (As-Built · To-Be · RBAC-Rechtenmatrix)
 
-Onderstaand overzicht zet de huidige draaiende omgeving op de laptop naast de geharde doelarchitectuur (Week 15–17) en de volledige NEN 7510 rechtenmatrix uit `rollen.json`:
+Om het overzicht per onderwerp rustig en leesbaar te houden, is de architectuur opgedeeld in drie losse scope-tekeningen:
 
-![As-Built vs To-Be en RBAC Architectuur](docs/screenshots/12_AsBuilt_vs_ToBe_en_RBAC_Architectuur.png)
+### Scope 1 — Huidige Situatie op Laptop (As-Built · Week 13/14)
+![Scope 1: Huidige Situatie As-Built](docs/screenshots/09b_Scope1_AsBuilt_Huidige_Situatie.png)
+
+### Scope 2 — Eindproduct / Doelarchitectuur op Geharde Ubuntu Server VM (To-Be · Week 15–17)
+![Scope 2: Eindproduct To-Be Doelarchitectuur](docs/screenshots/09c_Scope2_ToBe_Doelarchitectuur.png)
+
+### Scope 3 — RBAC & Zero-Trust Rechtenmatrix ("Wie mag waar bij?" uit `rollen.json`)
+![Scope 3: RBAC en Zero-Trust Rechtenmatrix](docs/screenshots/09d_Scope3_RBAC_en_ZeroTrust_Rechtenmatrix.png)
 
 ## 1. Wat draait er echt (gemeten met kubectl / docker / Keycloak API)
 
