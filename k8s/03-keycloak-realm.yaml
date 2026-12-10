@@ -62,11 +62,13 @@ data:
           "directAccessGrantsEnabled": false,
           "redirectUris": [
             "http://localhost:8000/*",
-            "http://localhost:8080/*"
+            "http://localhost:8080/*",
+            "http://portaal.bergman.local/*"
           ],
           "webOrigins": [
             "http://localhost:8000",
-            "http://localhost:8080"
+            "http://localhost:8080",
+            "http://portaal.bergman.local"
           ]
         },
         {

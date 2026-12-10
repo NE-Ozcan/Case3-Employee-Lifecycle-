@@ -29,13 +29,13 @@ spec:
             - name: KC_INTERNAL_URL
               value: "http://keycloak:8080"
             - name: KC_PUBLIC_URL
-              value: "http://localhost:8081"
+              value: "http://auth.bergman.local"
             - name: KC_REALM
               value: "bergman-clinics"
             - name: OIDC_CLIENT_ID
               value: "bergman-portaal"
             - name: OIDC_REDIRECT_URI
-              value: "http://localhost:8000/callback"
+              value: "http://portaal.bergman.local/callback"
           resources:
             requests:
               cpu: "50m"
