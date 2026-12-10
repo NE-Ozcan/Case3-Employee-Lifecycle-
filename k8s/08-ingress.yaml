@@ -1,0 +1,28 @@
+# Traefik Reverse Proxy Ingress (poort 80 -> interne services zonder losse NodePorts in UFW)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: bergman-ingress
+  namespace: bergman-iam
+spec:
+  rules:
+    - host: portaal.bergman.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: bergman-portaal
+                port:
+                  number: 8000
+    - host: auth.bergman.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: keycloak
+                port:
+                  number: 8080

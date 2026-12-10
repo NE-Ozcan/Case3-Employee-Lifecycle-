@@ -49,6 +49,14 @@
         - "443"
         - "6443"
 
+    - name: Sta intern K3s pod- en service-verkeer toe in UFW
+      community.general.ufw:
+        rule: allow
+        src: "{{ item }}"
+      loop:
+        - "10.42.0.0/16"
+        - "10.43.0.0/16"
+
     - name: Schakel UFW firewall in
       community.general.ufw:
         state: enabled
@@ -132,7 +140,7 @@
       no_log: true
       when: vault_postgres_password is defined
 
-    - name: Kopieer K3s manifests (Namespace, PostgreSQL PVC, Keycloak + Realm)
+    - name: Kopieer K3s manifests (Namespace, DB, Keycloak, Observability, CronJob, NetPol, Portaal, Ingress)
       ansible.builtin.copy:
         src: "../k8s/{{ item }}"
         dest: "{{ k3s_manifests_dir }}/{{ item }}"
@@ -142,6 +150,11 @@
         - 02-postgres.yaml
         - 03-keycloak-realm.yaml
         - 03-keycloak.yaml
+        - 04-observability.yaml
+        - 05-lifecycle-cronjob.yaml
+        - 06-network-policies.yaml
+        - 07-portaal.yaml
+        - 08-ingress.yaml
 
     - name: Pas alle manifests toe op het K3s-cluster
       ansible.builtin.command: "k3s kubectl apply -f {{ k3s_manifests_dir }}/"
