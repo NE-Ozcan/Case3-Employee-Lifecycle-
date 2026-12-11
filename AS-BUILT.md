@@ -69,3 +69,10 @@ export KC_ADMIN_PASSWORD=$(kubectl get secret iam-db-secret -n bergman-iam -o js
 python3 lifecycle.py --provider keycloak joiner 1004   # Daan opnieuw, nu @bergmanclinics.example
 python3 scripts/asbuilt_diagram.py      # diagram toont nu groen: "geen drift"
 ```
+
+---
+
+## 5. Transparantie over AI-gebruik (LU2 / LU6)
+
+- **Wat met AI is opgezet:** De Python- en HTML-structuur van `scripts/asbuilt_diagram.py` en het eerste opschoonscript (`scripts/opruimen_ino.sh`).
+- **Wat ik zelf heb gecontroleerd en uitgevoerd:** Alle `ino-*` resten uit de live Keycloak-realm verwijderd, de drie scope-diagrammen (`09b`, `09c`, `09d`) apart laten uitwerken om overlap te voorkomen, en handmatig gecontroleerd of elke groep in `rollen.json` 1-op-1 overeenkomt met Keycloak en K3s.

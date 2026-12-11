@@ -1,0 +1,157 @@
+{
+    "metrics": {
+        "http_req_duration": {
+            "max": 227.302872,
+            "avg": 227.302872,
+            "med": 227.302872,
+            "p(90)": 227.302872,
+            "p(95)": 227.302872,
+            "p(99)": 227.302872
+        },
+        "http_req_duration{endpoint:token}": {
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0,
+            "avg": 0,
+            "thresholds": {
+                "p(95)<3000": false
+            }
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 0
+        },
+        "http_req_sending": {
+            "avg": 0.065531,
+            "med": 0.065531,
+            "p(90)": 0.065531,
+            "p(95)": 0.065531,
+            "p(99)": 0.065531,
+            "max": 0.065531
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(99)": 227.302872,
+            "max": 227.302872,
+            "avg": 227.302872,
+            "med": 227.302872,
+            "p(90)": 227.302872,
+            "p(95)": 227.302872
+        },
+        "http_reqs": {
+            "count": 1,
+            "rate": 0.03306239617261576
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 1,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "vus": {
+            "value": 0,
+            "min": 0,
+            "max": 0
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0,
+            "avg": 0,
+            "med": 0
+        },
+        "http_req_duration{endpoint:portal}": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0,
+            "avg": 0,
+            "med": 0,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_req_duration{endpoint:discovery}": {
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0,
+            "avg": 0,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "http_req_duration{endpoint:login_page}": {
+            "max": 0,
+            "avg": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "thresholds": {
+                "p(95)<1500": false
+            }
+        },
+        "http_req_waiting": {
+            "med": 225.413464,
+            "p(90)": 225.413464,
+            "p(95)": 225.413464,
+            "p(99)": 225.413464,
+            "max": 225.413464,
+            "avg": 225.413464
+        },
+        "data_received": {
+            "count": 6860,
+            "rate": 226.80803774414414
+        },
+        "data_sent": {
+            "count": 129,
+            "rate": 4.265049106267433
+        },
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "http_req_receiving": {
+            "avg": 1.823877,
+            "med": 1.823877,
+            "p(90)": 1.823877,
+            "p(95)": 1.823877,
+            "p(99)": 1.823877,
+            "max": 1.823877
+        },
+        "http_req_blocked": {
+            "p(95)": 16.81197,
+            "p(99)": 16.81197,
+            "max": 16.81197,
+            "avg": 16.81197,
+            "med": 16.81197,
+            "p(90)": 16.81197
+        },
+        "http_req_connecting": {
+            "avg": 16.653636,
+            "med": 16.653636,
+            "p(90)": 16.653636,
+            "p(95)": 16.653636,
+            "p(99)": 16.653636,
+            "max": 16.653636
+        }
+    },
+    "root_group": {
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {},
+        "name": ""
+    }
+}

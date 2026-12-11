@@ -1,0 +1,12 @@
+POD                                CPU_REQ   CPU_LIM   MEM_REQ   MEM_LIM
+bergman-portaal-84f55897d6-tqpg4   50m       200m      64Mi      128Mi
+grafana-8ffbc9cf4-6kkbn            100m      300m      128Mi     256Mi
+keycloak-5bf547dcd4-5tmqg          200m      1         256Mi     1536Mi
+lifecycle-sync-29949785-wmll7      50m       300m      64Mi      256Mi
+lifecycle-sync-29949790-7qjjc      50m       300m      64Mi      256Mi
+lifecycle-sync-29949795-9hgf2      50m       300m      64Mi      256Mi
+loki-57466c6bc9-dvms8              100m      300m      128Mi     384Mi
+node-exporter-647449bc54-lh6dl     50m       100m      32Mi      64Mi
+postgres-db-68cb949468-gzxbg       100m      500m      128Mi     512Mi
+prometheus-797cff94d6-vc7jn        100m      300m      128Mi     384Mi
+promtail-nrrbh                     50m       150m      64Mi      128Mi

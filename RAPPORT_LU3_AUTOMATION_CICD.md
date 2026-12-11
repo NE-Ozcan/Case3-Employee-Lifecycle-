@@ -80,3 +80,10 @@ Tijdens het uitbreiden van de workflow faalde run **#8** op GitHub Actions met `
 ![Bewijs 3a: GitHub Actions commit- en foutopsporingshistorie (Rood naar Groen)](docs/screenshots/16_LU3_GitHub_Actions_Historie_Rood_naar_Groen.jpg)
 
 ![Bewijs 3b: Alle 3 CI/CD jobs groen inclusief validate-k3s-deploy](docs/screenshots/17_LU3_GitHub_Actions_3Jobs_K3s_Deploy_Groen.jpg)
+
+---
+
+## 5. Transparantie over AI-gebruik (LU2 / LU6)
+
+- **Wat met AI is opgezet:** De YAML-opzet van `k8s/05-lifecycle-cronjob.yaml`, `Dockerfile.lifecycle` en de derde job (`validate-k3s-deploy`) in `.github/workflows/ci.yml`.
+- **Wat ik zelf heb gecontroleerd en uitgevoerd:** Alle commando's en screenshots zelf in mijn terminal uitgevoerd (inclusief het aanpassen van Eva's status in PostgreSQL), en na de rode GitHub Actions-run (`#8`) zelf de oorzaak op regel 28 bekeken en de fix naar groen (`#9`) gepushed.

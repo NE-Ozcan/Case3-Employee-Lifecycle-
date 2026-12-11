@@ -1,0 +1,75 @@
+LAST SEEN   TYPE     REASON             OBJECT                              MESSAGE
+46m         Normal   Scheduled          pod/lifecycle-sync-29949755-4kglm   Successfully assigned bergman-iam/lifecycle-sync-29949755-4kglm to hoster
+26m         Normal   Scheduled          pod/lifecycle-sync-29949775-l2xxb   Successfully assigned bergman-iam/lifecycle-sync-29949775-l2xxb to hoster
+36m         Normal   Scheduled          pod/lifecycle-sync-29949765-bp8xt   Successfully assigned bergman-iam/lifecycle-sync-29949765-bp8xt to hoster
+31m         Normal   Scheduled          pod/lifecycle-sync-29949770-xmfs8   Successfully assigned bergman-iam/lifecycle-sync-29949770-xmfs8 to hoster
+56m         Normal   Scheduled          pod/lifecycle-sync-29949745-n9g57   Successfully assigned bergman-iam/lifecycle-sync-29949745-n9g57 to hoster
+21m         Normal   Scheduled          pod/lifecycle-sync-29949780-fcqsf   Successfully assigned bergman-iam/lifecycle-sync-29949780-fcqsf to hoster
+51m         Normal   Scheduled          pod/lifecycle-sync-29949750-b6l5p   Successfully assigned bergman-iam/lifecycle-sync-29949750-b6l5p to hoster
+16m         Normal   Scheduled          pod/lifecycle-sync-29949785-wmll7   Successfully assigned bergman-iam/lifecycle-sync-29949785-wmll7 to hoster
+41m         Normal   Scheduled          pod/lifecycle-sync-29949760-kvqf9   Successfully assigned bergman-iam/lifecycle-sync-29949760-kvqf9 to hoster
+6m33s       Normal   Scheduled          pod/lifecycle-sync-29949795-9hgf2   Successfully assigned bergman-iam/lifecycle-sync-29949795-9hgf2 to hoster
+11m         Normal   Scheduled          pod/lifecycle-sync-29949790-7qjjc   Successfully assigned bergman-iam/lifecycle-sync-29949790-7qjjc to hoster
+93s         Normal   Scheduled          pod/lifecycle-sync-29949800-pdk5d   Successfully assigned bergman-iam/lifecycle-sync-29949800-pdk5d to hoster
+56m         Normal   SuccessfulCreate   job/lifecycle-sync-29949745         Created pod: lifecycle-sync-29949745-n9g57
+56m         Normal   Pulled             pod/lifecycle-sync-29949745-n9g57   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+56m         Normal   Started            pod/lifecycle-sync-29949745-n9g57   Container started
+56m         Normal   Created            pod/lifecycle-sync-29949745-n9g57   Container created
+56m         Normal   Completed          job/lifecycle-sync-29949745         Job completed
+51m         Normal   SuccessfulCreate   job/lifecycle-sync-29949750         Created pod: lifecycle-sync-29949750-b6l5p
+51m         Normal   Pulled             pod/lifecycle-sync-29949750-b6l5p   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+51m         Normal   Started            pod/lifecycle-sync-29949750-b6l5p   Container started
+51m         Normal   Created            pod/lifecycle-sync-29949750-b6l5p   Container created
+51m         Normal   Completed          job/lifecycle-sync-29949750         Job completed
+46m         Normal   SuccessfulCreate   job/lifecycle-sync-29949755         Created pod: lifecycle-sync-29949755-4kglm
+46m         Normal   Created            pod/lifecycle-sync-29949755-4kglm   Container created
+46m         Normal   Started            pod/lifecycle-sync-29949755-4kglm   Container started
+46m         Normal   Pulled             pod/lifecycle-sync-29949755-4kglm   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+46m         Normal   Completed          job/lifecycle-sync-29949755         Job completed
+41m         Normal   SuccessfulCreate   job/lifecycle-sync-29949760         Created pod: lifecycle-sync-29949760-kvqf9
+41m         Normal   Started            pod/lifecycle-sync-29949760-kvqf9   Container started
+41m         Normal   Created            pod/lifecycle-sync-29949760-kvqf9   Container created
+41m         Normal   Pulled             pod/lifecycle-sync-29949760-kvqf9   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+41m         Normal   Completed          job/lifecycle-sync-29949760         Job completed
+36m         Normal   SuccessfulCreate   job/lifecycle-sync-29949765         Created pod: lifecycle-sync-29949765-bp8xt
+36m         Normal   Started            pod/lifecycle-sync-29949765-bp8xt   Container started
+36m         Normal   Created            pod/lifecycle-sync-29949765-bp8xt   Container created
+36m         Normal   Pulled             pod/lifecycle-sync-29949765-bp8xt   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+36m         Normal   Completed          job/lifecycle-sync-29949765         Job completed
+31m         Normal   SuccessfulCreate   job/lifecycle-sync-29949770         Created pod: lifecycle-sync-29949770-xmfs8
+31m         Normal   Started            pod/lifecycle-sync-29949770-xmfs8   Container started
+31m         Normal   Created            pod/lifecycle-sync-29949770-xmfs8   Container created
+31m         Normal   Pulled             pod/lifecycle-sync-29949770-xmfs8   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+31m         Normal   Completed          job/lifecycle-sync-29949770         Job completed
+26m         Normal   SuccessfulCreate   job/lifecycle-sync-29949775         Created pod: lifecycle-sync-29949775-l2xxb
+26m         Normal   Started            pod/lifecycle-sync-29949775-l2xxb   Container started
+26m         Normal   Pulled             pod/lifecycle-sync-29949775-l2xxb   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+26m         Normal   Created            pod/lifecycle-sync-29949775-l2xxb   Container created
+26m         Normal   Completed          job/lifecycle-sync-29949775         Job completed
+21m         Normal   SuccessfulCreate   job/lifecycle-sync-29949780         Created pod: lifecycle-sync-29949780-fcqsf
+21m         Normal   Pulled             pod/lifecycle-sync-29949780-fcqsf   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+21m         Normal   Created            pod/lifecycle-sync-29949780-fcqsf   Container created
+21m         Normal   Started            pod/lifecycle-sync-29949780-fcqsf   Container started
+21m         Normal   Completed          job/lifecycle-sync-29949780         Job completed
+16m         Normal   SuccessfulCreate   job/lifecycle-sync-29949785         Created pod: lifecycle-sync-29949785-wmll7
+16m         Normal   Created            pod/lifecycle-sync-29949785-wmll7   Container created
+16m         Normal   Started            pod/lifecycle-sync-29949785-wmll7   Container started
+16m         Normal   Pulled             pod/lifecycle-sync-29949785-wmll7   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+16m         Normal   Completed          job/lifecycle-sync-29949785         Job completed
+11m         Normal   SuccessfulCreate   job/lifecycle-sync-29949790         Created pod: lifecycle-sync-29949790-7qjjc
+11m         Normal   Pulled             pod/lifecycle-sync-29949790-7qjjc   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+11m         Normal   Created            pod/lifecycle-sync-29949790-7qjjc   Container created
+11m         Normal   Started            pod/lifecycle-sync-29949790-7qjjc   Container started
+11m         Normal   Completed          job/lifecycle-sync-29949790         Job completed
+6m33s       Normal   SuccessfulCreate   job/lifecycle-sync-29949795         Created pod: lifecycle-sync-29949795-9hgf2
+6m33s       Normal   SuccessfulCreate   cronjob/lifecycle-sync              (combined from similar events): Created job lifecycle-sync-29949795
+6m32s       Normal   Started            pod/lifecycle-sync-29949795-9hgf2   Container started
+6m32s       Normal   Created            pod/lifecycle-sync-29949795-9hgf2   Container created
+6m32s       Normal   Pulled             pod/lifecycle-sync-29949795-9hgf2   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+6m23s       Normal   Completed          job/lifecycle-sync-29949795         Job completed
+93s         Normal   SuccessfulCreate   job/lifecycle-sync-29949800         Created pod: lifecycle-sync-29949800-pdk5d
+92s         Normal   Pulled             pod/lifecycle-sync-29949800-pdk5d   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+92s         Normal   Created            pod/lifecycle-sync-29949800-pdk5d   Container created
+92s         Normal   Started            pod/lifecycle-sync-29949800-pdk5d   Container started
+83s         Normal   Completed          job/lifecycle-sync-29949800         Job completed
+83s         Normal   SuccessfulDelete   cronjob/lifecycle-sync              (combined from similar events): Deleted job lifecycle-sync-29949785

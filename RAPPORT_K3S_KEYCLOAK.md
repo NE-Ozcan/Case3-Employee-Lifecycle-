@@ -87,3 +87,10 @@ curl -sf http://127.0.0.1:18080/realms/bergman-clinics/.well-known/openid-config
 python3 -c "..."   # Controle van alle YAML-bestanden en realm JSON
 git status -s
 ```
+
+---
+
+## Transparantie over AI-gebruik (LU2 / LU6)
+
+- **Wat met AI is opgezet:** De basisstructuur van de Kubernetes-manifests (`02-postgres.yaml`, `03-keycloak.yaml`) en het eerste Ansible-playbook.
+- **Wat ik zelf heb gecontroleerd en opgelost:** Zelf met `kubectl logs`, `kubectl describe` en `kubectl port-forward` achterhaald dat `KC_DB_URL` naar de verkeerde hostnaam (`postgres-service` i.p.v. `postgres-db`) en de Service naar een verkeerde poort (`9999` i.p.v. `8080`) wees, en dit handmatig hersteld zonder wachtwoorden in Git te zetten.
