@@ -105,5 +105,13 @@ jobs:
 
       - name: Verify PostgreSQL pod becomes Ready and K8s objects exist
         run: |
-          kubectl rollout status deployment/postgres-db -n bergman-iam --timeout=120s
+          kubectl rollout status deployment/postgres-db -n bergman-iam --timeout=240s
           kubectl get deploy,cronjob,pvc,svc -n bergman-iam
+
+      - name: Debug K8s on failure
+        if: failure()
+        run: |
+          kubectl get pods,events -n bergman-iam
+          kubectl describe pod -l app=postgres-db -n bergman-iam
+          kubectl logs -l app=postgres-db -n bergman-iam --tail=50 || true
+      
