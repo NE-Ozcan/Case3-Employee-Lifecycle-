@@ -23,6 +23,10 @@ spec:
           env:
             - name: KC_METRICS_ENABLED
               value: "true"
+            - name: KC_PROXY_HEADERS
+              value: "xforwarded"
+            - name: KC_HOSTNAME
+              value: "https://auth.bergman.local"
             - name: KC_DB
               value: "postgres"
             - name: KC_DB_URL
