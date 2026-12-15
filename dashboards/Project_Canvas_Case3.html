@@ -797,9 +797,10 @@
       { done: true, text: 'Zelfstandig K3s/Keycloak/PVC debuggen & documenteren (OPDRACHT_DEBUGGEN.md + RAPPORT_K3S_KEYCLOAK.md).' },
       { done: true, text: 'KeycloakIdP klasse in lifecycle.py + PostgreSQL koppeling + Prometheus/Loki/Grafana dashboard & CI linters (Week 13).' },
       { done: true, text: 'LU1/LU3/LU4/LU6 bijgewerkt (8-9 dec): As-Built = Code (0 drift), K3s CronJob + 3-job GitHub CI groen, 9s Postgres RTO-test & AI-transparantie.' },
-      { done: false, text: 'Portaal MVP (klein), NetworkPolicies testen (curl/nc), cgroups, CronJob & 1x Nul-test vanaf README (Week 14).' },
-      { done: false, text: 'Medium-stake Portfolio #3 inleveren (vrijdag 11 dec) met Troubleshooting Log & tussentijdse reflectie.' },
-      { done: false, text: 'K6 stresstests + beperkte Swarm-vergelijking (wk 15) -> Demo zonder spiekbrief (4 jan) -> Portfolio #4 (15 jan).' }
+      { done: true, text: 'Portaal MVP (klein), NetworkPolicies testen (poort 5432), 2e machine (hoster) + HTTPS/TLS SAN-certificaat (14 dec).' },
+      { done: true, text: 'Medium-stake Portfolio #3 ingeleverd (11 dec) + Troubleshooting Log & Document 14.' },
+      { done: false, text: 'Ansible Vault (secrets versleutelen) + k6 piektest + code-theorie instuderen (voor Demo 4 jan).' },
+      { done: false, text: 'Adviesrapport opschalen (SPOF -> HA K3s/DB) + Demo zonder spiekbrief (4 jan) -> Portfolio #4 (15 jan).' }
     ],
     kanban: [
       {
@@ -820,20 +821,20 @@
         ]
       },
       {
-        id: 'col3', title: '3. OPERATE (Wk 14 | 7 dec - NU)', cls: 'op',
+        id: 'col3', title: '3. OPERATE (Wk 14 | 7-14 dec)', cls: 'op',
         cards: [
-          { title: 'LU3/LU4/LU6 -> Beginning (Succescriteria)', body: 'LU3: Zelf lifecycle.py + GitHub CI groen + Ansible tonen\nLU4: Analyse/ontwerp + Grafana (UP) + cgroups/Nul-test\nLU6: Zelf testen/screenshotten + AI-transparantie + 1 feedbackvraag\nPortflow: Evidence description per LO invullen', done: false, deadline: true },
-          { title: 'Workshops Week 14', body: 'Ma 7/12: Resilience Engineering (VANDAAG)\nWo 9/12 of Vr 11/12: Zero Trust & RBAC', done: false, deadline: false },
-          { title: 'Zero Trust, Scope & Nul-test', body: 'Minimaal Portaal MVP + non-root K3s\nNetworkPolicies testen met curl/nc\ncgroups + CronJob + 1x Nul-test (README)', done: false, deadline: false },
-          { title: 'DEADLINE: VR 11 DEC', body: 'Medium-stake Portfolio #3\nTroubleshooting Log + reflectie', done: false, deadline: true }
+          { title: 'LU3/LU4/LU6 -> Beginning (Afgerond)', body: 'LU3: lifecycle.py + GitHub CI + Ansible op Dell [✓]\nLU4: Analyse/ontwerp + Grafana + 9s RTO-test [✓]\nLU6: Zelf testen/screenshotten + AI-transparantie [✓]\nPortflow: Evidence description per LO invullen', done: true, deadline: false },
+          { title: 'Workshops Week 14 (Afgerond)', body: 'Ma 7/12: Resilience Engineering [✓]\nWo 9/12 & Vr 11/12: Zero Trust & RBAC [✓]', done: true, deadline: false },
+          { title: 'Zero Trust, HTTPS & 2e Machine (Gereed)', body: 'Minimaal Portaal MVP + non-root K3s [✓]\nNetworkPolicy poort 5432 (labels) getest [✓]\nHTTPS/TLS SAN-certificaat (14 dec) [✓]', done: true, deadline: false },
+          { title: 'DEADLINE: VR 11 DEC (Gereed)', body: 'Medium-stake Portfolio #3 [✓]\nDoc 14 + Troubleshooting Log [✓]', done: true, deadline: true }
         ]
       },
       {
-        id: 'col4', title: '4. OPTIMIZE (Wk 15-16)', cls: 'opt',
+        id: 'col4', title: '4. OPTIMIZE (Wk 15-16 | NU)', cls: 'opt',
         cards: [
-          { title: 'Week 15: Flavor A Kern', body: 'K6 loadtests (150 users, <300ms)\nBottleneck-analyse (cgroups)\nBeperkte Docker Swarm vergelijking', done: false, deadline: false },
-          { title: 'Kerst (21 dec - 3 jan)', body: 'Troubleshooting Log uitwerken\nRunbooks & FinOps kostenrapport', done: false, deadline: false },
-          { title: 'WEEK 16 (4 JAN): DEMO', body: 'Live Demo CS#3 (alles zelf uitleggen)\nAnsible, K3s, RBAC, Zero Trust, K6', done: false, deadline: true }
+          { title: 'Week 15: Security & Loadtest (NU)', body: 'Ansible Vault (secrets versleutelen)\nk6 piektest (RAM/swap op 3,3 GiB)\nCode-theorie & YAML/Python instuderen', done: false, deadline: false },
+          { title: 'Kerst (21 dec - 3 jan)', body: 'Code-theorie & foutopsporing oefenen\nOpschalingsadvies (SPOF -> HA) & FinOps', done: false, deadline: false },
+          { title: 'WEEK 16 (4 JAN): DEMO', body: 'Live Demo CS#3 (alles zelf uitleggen)\nAnsible, K3s, RBAC, NetworkPolicies, K6', done: false, deadline: true }
         ]
       },
       {
@@ -851,8 +852,8 @@
       { datum: '4 - 7 dec (Wk 13-14)', fase: 'Implement', workshop: 'K8s Observability (afgerond)', werk: 'KeycloakIdP gebouwd, SQLite->PostgreSQL, Prometheus/Loki/Grafana dashboard & CI-linters (ruff/yamllint/ansible-lint) opgeleverd.', deliv: 'KeycloakIdP code, Grafana Dashboard, Week 13 Rapport', status: 'Afgerond' },
       { datum: '7 dec (Wk 14)', fase: 'Operate', workshop: 'Ma 7/12 (Ochtend): Resilience Engineering', werk: 'Linux cgroups limieten (CPU/RAM) instellen. Design-for-failure tests (9s Postgres RTO-test) & Keycloak limiet naar 1536Mi op fysieke server.', deliv: 'Resilience Bewijs (Doc 10 & Doc 14)', status: 'Afgerond' },
       { datum: '9 - 11 dec (Wk 14)', fase: 'Implement & Operate', workshop: 'Wo 9/12 & Vr 11/12: Zero Trust & 2e Machine', werk: '3-tier OIDC portaal MVP, non-root K3s, NetworkPolicy op poort 5432 getest, Ansible uitrol op fysieke Ubuntu-server (hoster) & CronJob/CI.', deliv: 'Medium-stake Portfolio #3 (vr 11 dec), Reflectie, Doc 14', status: 'Afgerond' },
-      { datum: '14 - 20 dec (Wk 15)', fase: 'Optimize (Flavor A)', workshop: '-', werk: 'K6 smoke-test gedraaid (11 dec, 60/60 checks). Nu peak-test + endpoint baseline-rapport afronden.', deliv: 'k6 Load Test Results & Endpoint Baseline', status: 'Bezig' },
-      { datum: '21 dec - 3 jan', fase: 'Buffer', workshop: 'Kerstvakantie', werk: 'Troubleshooting Log, FinOps kostenrapport en operationele runbooks aanvullen met meetdata (geen nieuwe features).', deliv: 'Troubleshooting Log, Runbooks & Kostenoverzicht', status: 'Gepland' },
+      { datum: '14 - 20 dec (Wk 15)', fase: 'Optimize (Flavor A)', workshop: '-', werk: 'HTTPS/TLS SAN-certificaat afgerond (14 dec). Nu Ansible Vault, k6 piektest + endpoint baseline en code-theorie instuderen.', deliv: 'Ansible Vault, k6 Peak Results & Theorie-voorbereiding', status: 'Bezig' },
+      { datum: '21 dec - 3 jan', fase: 'Buffer', workshop: 'Kerstvakantie', werk: 'Code-theorie & YAML/Python uit het hoofd leren, opschalingsadvies (SPOF -> HA) en Troubleshooting Log/FinOps afronden.', deliv: 'Troubleshooting Log, Opschalingsadvies & Kostenoverzicht', status: 'Gepland' },
       { datum: '4 - 10 jan (Wk 16)', fase: 'Operate (Demo)', workshop: 'Demo\'s Case Study #3', werk: 'Live demonstreren en alles zelfstandig uitleggen: Ansible/K3s, onboarding, RBAC, NetworkPolicies, Grafana en K6.', deliv: 'Demo Case Study #3', status: 'Deadline' },
       { datum: '11 - 15 jan (Wk 17)', fase: 'Handover', workshop: 'Oplevering Portfolio #4 & Proftaak', werk: 'Feedback verwerken, definitief adviesrapport Flavor A, Main-niveau check LU1 & LU4 en publieke GitHub showcase opschonen.', deliv: 'Medium-stake Portfolio #4 (vr 15 jan) & Proftaak', status: 'Deadline' }
     ],
