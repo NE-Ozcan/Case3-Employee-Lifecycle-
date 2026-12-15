@@ -35,6 +35,16 @@ spec:
         fsGroup: 70
         appArmorProfile:
           type: Unconfined
+      initContainers:
+        - name: fix-postgres-perms
+          image: postgres:16-alpine
+          command: ["sh", "-c", "chown -R 70:70 /var/lib/postgresql/data"]
+          securityContext:
+            runAsNonRoot: false
+            runAsUser: 0
+          volumeMounts:
+            - name: postgres-storage
+              mountPath: /var/lib/postgresql/data
       containers:
         - name: postgres
           image: postgres:16-alpine
