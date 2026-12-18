@@ -568,7 +568,7 @@
           <tr>
             <td><strong>Week 13</strong><br>30 nov – 6 dec</td>
             <td>K3s cluster op Linux zetten, PostgreSQL PVC, Keycloak + <code>KeycloakIdP</code>, Prometheus/Grafana, Logverzameling.</td>
-            <td><strong>Zet Linux + K3s op met Ansible</strong> (roles, SSH-hardening, firewall, K3s install). Secrets via <code>ansible-vault</code> / K8s Secrets. Plan 1–2u debuggen <strong>zonder AI</strong>.</td>
+            <td><strong>Zet Linux + K3s op met Ansible</strong> (roles, SSH-hardening, firewall, K3s install). Secrets via <code>ansible-vault</code> / K3s Secrets. Plan 1–2u debuggen <strong>zonder AI</strong>.</td>
             <td>Ansible repo + nette commits + werkend K3s + Keycloak + Grafana.</td>
           </tr>
           <tr>
@@ -609,7 +609,7 @@
           <li><strong>AI als ghostwriter gebruiken:</strong> Hele documenten (<code>Gemaakt door AI/</code>) of playbooks genereren zonder zelf eerst de opzet te maken. Op een technisch gesprek of bij een storing val je dan stil.</li>
           <li><strong>Slordige Git-historie:</strong> Commits zoals <code>Hank</code> of <code>korte beschrijving van wat je hebt aangepast</code> naast strakke AI-commits vallen meteen op bij tech-reviewers.</li>
           <li><strong>Te veel tegelijk bouwen in short bursts:</strong> Eerst te groot tekenen/bouwen (zoals feedback docent Marc bij Proftaak) en daarna in tijdnood afraffelen.</li>
-          <li><strong>Gevoelige data in werkmappen:</strong> Persoonlijke recovery-bestanden, wachtwoorden en API-tokens horen nooit in project- of Git-mappen te staan (gebruik K8s Secrets / Ansible Vault).</li>
+          <li><strong>Gevoelige data in werkmappen:</strong> Persoonlijke recovery-bestanden, wachtwoorden en API-tokens horen nooit in project- of Git-mappen te staan (gebruik K3s Secrets / Ansible Vault).</li>
         </ul>
       </div>
       <div class="rule-box good">
@@ -649,7 +649,7 @@
           <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_cis"><div class="task-body"><div class="task-title">Linux Hardening (SSH, <code>nftables</code>, CIS)</div><div class="task-desc">Non-root, key-only SSH, fail2ban/iptables en minimale poorten.</div></div></label>
           <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_siem"><div class="task-body"><div class="task-title">Security monitoring (Loki / Wazuh / Suricata)</div><div class="task-desc">Logs centraliseren en alerts bouwen op afwijkend gedrag.</div></div></label>
           <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_iam_pki"><div class="task-body"><div class="task-title">IAM &amp; PKI/TLS (Keycloak, OIDC, certs)</div><div class="task-desc">RBAC, tokenflows en TLS-certificaten vernieuwen/troubleshooten.</div></div></label>
-          <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_k8s_sec"><div class="task-body"><div class="task-title">Container security (K3s)</div><div class="task-desc">Non-root <code>securityContext</code>, Secrets en <code>NetworkPolicies</code>.</div></div></label>
+          <label class="task-item"><input type="checkbox" class="action-checkbox" data-id="s_k3s_sec"><div class="task-body"><div class="task-title">Container security (K3s)</div><div class="task-desc">Non-root <code>securityContext</code>, Secrets en <code>NetworkPolicies</code>.</div></div></label>
         </div>
       </div>
     </div>

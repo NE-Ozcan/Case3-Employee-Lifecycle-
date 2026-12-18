@@ -2,7 +2,7 @@
 
 **Project:** Case Study 3 — Bergman Clinics B.V. (850 FTE, NEN 7510 / AVG)  
 **Leeruitkomst:** LU4 — *Manage & Control Enhanced*  
-**Koppeling met As-Built:** Alle getallen en limieten in dit document komen 1-op-1 uit `k8s/02-postgres.yaml`, `k8s/03-keycloak.yaml`, `k8s/04-observability.yaml` en live `kubectl top pods` metingen op het `bergman-cs3` K3s-cluster.
+**Koppeling met As-Built:** Alle getallen en limieten in dit document komen 1-op-1 uit `k3s/02-postgres.yaml`, `k3s/03-keycloak.yaml`, `k3s/04-observability.yaml` en live `kubectl top pods` metingen op het `bergman-cs3` K3s-cluster.
 
 ---
 
@@ -10,12 +10,12 @@
 
 Bij 850 zorgmedewerkers (ploegwisselpiek: 150 gelijktijdige logins) zijn er vier directe beheerrisico's. Onderstaande tabel koppelt elk risico aan een concrete technische maatregel en drempelwaarde in het cluster.
 
-| # | Operationeel Risico | Gekozen Beheermaatregel (Ontwerp) | Waar in Code (`k8s/`) | Meetpunt / Drempelwaarde |
+| # | Operationeel Risico | Gekozen Beheermaatregel (Ontwerp) | Waar in Code (`k3s/`) | Meetpunt / Drempelwaarde |
 |---|---|---|---|---|
 | **R1** | **Geheugen-uitputting (Noisy Neighbor):** Java/Keycloak gebruikt veel RAM en kan PostgreSQL of K3s verdringen tijdens piekbelasting. | Harde Linux **cgroups limieten** (`resources.requests` & `limits`) op alle 7 pods; OOM-killer stopt alleen de overtredende container. | `02-postgres.yaml` (r. 57–63)<br>`03-keycloak.yaml` (r. 57–63)<br>`04-observability.yaml` | Live gemeten: Keycloak gebruikt **704Mi van 1Gi limiet** (70%); overige 6 pods samen **267Mi**. |
 | **R2** | **Uitval & Dataverlies bij Pod-crash:** Als PostgreSQL of Keycloak crasht tijdens een dienst, mogen accounts/rollen niet verdwijnen en moet verkeer pas binnenkomen als de pod echt klaar is. | 1) **PersistentVolumeClaim (`1Gi`, `local-path`)** voor `/var/lib/postgresql/data`.<br>2) **ReadinessProbes** houden verkeer tegen tijdens opstart. | `02-postgres.yaml` (`pg_isready`, elke 5s)<br>`03-keycloak.yaml` (`HTTP /realms/bergman-clinics`, elke 10s) | Pod herstart automatisch via K3s Deployment-controller; data op PVC blijft `Bound` (RPO = 0, RTO < 45s). |
 | **R3** | **Blinde vlek bij storingen & NEN 7510-audits:** Zonder centrale metrics en logs ziet IT niet waarom logins falen of wie een leaver-account heeft ingetrokken. | **PLG-Observability Stack:** Prometheus (pull `/metrics` elke 15s), `node-exporter` (host CPU/RAM), Promtail -> Loki (pod-logs) + `audit.log` (JSON). | `04-observability.yaml`<br>`lifecycle.py` (`Audit`-klasse) | 3 Prometheus scrape-targets `UP` (`keycloak:9000`, `node-exporter:9100`, `prometheus:9090`) + live Loki logstream in Grafana (`:3000`). |
-| **R4** | **Onbeheerste licentie- & cloudkosten (FinOps):** Commerciële IAM-licenties voor 850 medewerkers lopen snel in de tienduizenden euro's per jaar. | 100% open-source stack (**Keycloak + K3s + PostgreSQL + PLG**) op een compacte Linux-VM i.p.v. SaaS per-user licenties of zware managed Kubernetes. | Volledige `k8s/` + `ansible/` stack | **€ 0 licentiekosten** + ~**971Mi totaal gemeten RAM** voor alle 7 pods samen (past op 1 lichte 4GB/8GB VM). |
+| **R4** | **Onbeheerste licentie- & cloudkosten (FinOps):** Commerciële IAM-licenties voor 850 medewerkers lopen snel in de tienduizenden euro's per jaar. | 100% open-source stack (**Keycloak + K3s + PostgreSQL + PLG**) op een compacte Linux-VM i.p.v. SaaS per-user licenties of zware managed Kubernetes. | Volledige `k3s/` + `ansible/` stack | **€ 0 licentiekosten** + ~**971Mi totaal gemeten RAM** voor alle 7 pods samen (past op 1 lichte 4GB/8GB VM). |
 
 ---
 

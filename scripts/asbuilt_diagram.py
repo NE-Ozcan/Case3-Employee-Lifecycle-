@@ -166,7 +166,7 @@ def render(d):
           <div class="cols">
             <div class="left-col">
               {card('lifecycle', 'python', 'lifecycle.py', 'Joiner / Mover / Leaver<br>+ rollen.json &amp; medewerkers.db')}
-              {card('browser', 'kubernetes', 'Beheer (Browser / CLI)', f'Keycloak :{d["kc_port"]} &middot; Grafana :{d["gf_port"]}<br>kubectl apply -f k8s/')}
+              {card('browser', 'kubernetes', 'Beheer (Browser / CLI)', f'Keycloak :{d["kc_port"]} &middot; Grafana :{d["gf_port"]}<br>kubectl apply -f k3s/')}
             </div>
 
             <div class="zone" id="k3s">

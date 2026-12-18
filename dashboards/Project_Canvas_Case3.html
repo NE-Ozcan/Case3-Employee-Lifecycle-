@@ -771,7 +771,7 @@
       ],
       'list-rand': [
         { type: 'bullet', text: 'Kit ongewijzigd als eerste commit met tag kit-v2.1 in Git; daarna strakke conventional commits (geen vage/losse commits).' },
-        { type: 'bullet', text: 'Geen wachtwoorden, tokens of recovery-bestanden in Git of werkmappen (gebruik K8s Secrets / ansible-vault).' },
+        { type: 'bullet', text: 'Geen wachtwoorden, tokens of recovery-bestanden in Git of werkmappen (gebruik K3s Secrets / ansible-vault).' },
         { type: 'bullet', text: 'AWS IAM Identity Center is geblokkeerd door Fontys SCP; Keycloak is verplicht.' },
         { type: 'bullet', text: 'Deadlines: Portfolio #3 (11 dec), Demo CS3 (4 jan), Portfolio #4 (15 jan). Bewijs Interoperability & Manage/Control op Main-niveau!' }
       ],
@@ -815,7 +815,7 @@
       {
         id: 'col2', title: '2. IMPLEMENT 1 (Wk 13)', cls: 'imp1',
         cards: [
-          { title: 'Workshops Week 13', body: 'Ma 30/11: Stateful Workloads op K8s [✓]\nK8s Observability (VERPLAATST -> Wk 14)', done: false, deadline: false },
+          { title: 'Workshops Week 13', body: 'Ma 30/11: Stateful Workloads op K3s [✓]\nK3s Observability (VERPLAATST -> Wk 14)', done: false, deadline: false },
           { title: 'K3s + Ansible + DB + Keycloak (Gereed)', body: 'Ansible playbook geschreven & gelint in CI; lokaal getest op k3d [✓]\nPostgreSQL met PVC (1Gi) + Secrets/Vault [✓]\nKeycloak + bergman-clinics realm draaiend [✓]', done: true, deadline: false },
           { title: 'Zelfstandig Debuggen (Gereed)', body: 'kubectl logs/describe/pvc/port-forward [✓]\nOPDRACHT_DEBUGGEN.md + RAPPORT_K3S_KEYCLOAK.md [✓]', done: true, deadline: false },
           { title: 'Week 13 Restant (Gereed)', body: 'KeycloakIdP in lifecycle.py + PostgreSQL [✓]\nPrometheus, Loki & Grafana dashboard (UP) [✓]\nCI linters (ruff, yamllint, ansible-lint) [✓]\nWeek 13 Rapport + 5 Keycloak screenshots [✓]', done: true, deadline: false }
@@ -851,7 +851,7 @@
       { datum: 't/m 25 nov (Wk 12)', fase: 'Prepare & Plan', workshop: '18/11 Kick-off CS3, 23/11 Context, 25/11 ILM', werk: 'Referentiebedrijf Bergman Clinics, persona\'s, 10 aannames, rollenmatrix, Git repo (kit-v2.1) en CI pipeline.', deliv: 'Context Analyse, Kick-off Doc, Workshop 1 Doc, Git CI', status: 'Afgerond' },
       { datum: '26 - 29 nov (Wk 12)', fase: 'Design', workshop: '-', werk: '13 requirements en architectuurkeuzes verwerken. K3s + Ansible + Zero Trust architectuur ontwerpen.', deliv: 'Business Analyse Doc, Tech Analyse Doc, Project Canvas', status: 'Afgerond' },
       { datum: '30 nov - 3 dec (Wk 13)', fase: 'Implement', workshop: 'Ma 30/11: Stateful Workloads op Kubernetes', werk: 'Linux-hosts + K3s opzetten via Ansible playbook (SSH/UFW/Fail2ban). PostgreSQL (PVC) & Keycloak met bergman-clinics realm + zelfstandig debuggen.', deliv: 'Ansible Playbook, K3s + Keycloak + Postgres, Debug Rapport', status: 'Afgerond' },
-      { datum: '4 - 7 dec (Wk 13-14)', fase: 'Implement', workshop: 'K8s Observability (afgerond)', werk: 'KeycloakIdP gebouwd, SQLite->PostgreSQL, Prometheus/Loki/Grafana dashboard & CI-linters (ruff/yamllint/ansible-lint) opgeleverd.', deliv: 'KeycloakIdP code, Grafana Dashboard, Week 13 Rapport', status: 'Afgerond' },
+      { datum: '4 - 7 dec (Wk 13-14)', fase: 'Implement', workshop: 'K3s Observability (afgerond)', werk: 'KeycloakIdP gebouwd, SQLite->PostgreSQL, Prometheus/Loki/Grafana dashboard & CI-linters (ruff/yamllint/ansible-lint) opgeleverd.', deliv: 'KeycloakIdP code, Grafana Dashboard, Week 13 Rapport', status: 'Afgerond' },
       { datum: '7 dec (Wk 14)', fase: 'Operate', workshop: 'Ma 7/12 (Ochtend): Resilience Engineering', werk: 'Linux cgroups limieten (CPU/RAM) instellen. Design-for-failure tests (9s Postgres RTO-test) & Keycloak limiet naar 1536Mi op fysieke server.', deliv: 'Resilience Bewijs (Doc 10 & Doc 14)', status: 'Afgerond' },
       { datum: '9 - 11 dec (Wk 14)', fase: 'Implement & Operate', workshop: 'Wo 9/12 & Vr 11/12: Zero Trust & 2e Machine', werk: '3-tier OIDC portaal MVP, non-root K3s, NetworkPolicy op poort 5432 getest, Ansible uitrol op fysieke Ubuntu-server (hoster) & CronJob/CI.', deliv: 'Medium-stake Portfolio #3 (vr 11 dec), Reflectie, Doc 14', status: 'Afgerond' },
       { datum: '14 - 20 dec (Wk 15)', fase: 'Optimize (Flavor A)', workshop: '-', werk: 'HTTPS/TLS (14 dec) & Ansible Vault (15 dec) afgerond. Nu k6 piektest, code-theorie en MS3-feedback (VRAAKKT, LU1/LU4/LU5) verwerken.', deliv: 'Ansible Vault [✓], k6 Peak Results & MS3 Feedback', status: 'Bezig' },

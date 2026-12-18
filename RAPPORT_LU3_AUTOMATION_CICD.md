@@ -14,7 +14,7 @@ Bij Case Study 2 gaven de docenten deze concrete ontwikkelpunten op **LU3 (`Orie
 
 In Case Study 3 zijn al deze punten omgezet naar **echte, gecontroleerde automatisering**:
 1. **Echte 3-traps CI/CD-validatiepipeline in GitHub Actions (`.github/workflows/ci.yml`):** Elke `git push` controleert niet alleen Python-, YAML- en Ansible-code, maar spint nu ook **automatisch een tijdelijk K3s-cluster (`ci-bergman`) op in GitHub Actions** en rolt alle Kubernetes-manifests + CronJob echt uit (`validate-k3s-deploy`).
-2. **In-cluster automatisering (`k8s/05-lifecycle-cronjob.yaml` + `Dockerfile.lifecycle`):** `lifecycle.py` hoeft niet meer handmatig op een laptop te worden gestart, maar draait elke 5 minuten zelfstandig als non-root container (`UID 10001`) ín K3s tegen de echte PostgreSQL-database (`bergman_hr`) en Keycloak REST API.
+2. **In-cluster automatisering (`k3s/05-lifecycle-cronjob.yaml` + `Dockerfile.lifecycle`):** `lifecycle.py` hoeft niet meer handmatig op een laptop te worden gestart, maar draait elke 5 minuten zelfstandig als non-root container (`UID 10001`) ín K3s tegen de echte PostgreSQL-database (`bergman_hr`) en Keycloak REST API.
 3. **Serverinrichting als code (`ansible/playbook.yml`):** Linux OS-hardening (UFW, SSH key-only, Fail2ban, sysctl), K3s-installatie en Ansible Vault secret-injectie zijn vastgelegd in versiebeheer en worden bij elke commit automatisch gelint.
 4. **Zichtbaar versiebeheer & CI-foutopsporing:** Kleine, frequente *conventional commits* (`feat`, `refactor`, `fix`, `docs`), waarbij een falende GitHub Actions run (`#8`) direct is opgespoord, gerepareerd (`ce903b2`) en groen geverifieerd (`#9`).
 
@@ -27,7 +27,7 @@ In Case Study 3 zijn al deze punten omgezet naar **echte, gecontroleerde automat
 | **Hardware (Server)** | **Echte fysieke machine** (ASUS Vivobook met Ubuntu Linux), geen gehuurde externe datacenter-VM. | Echte Linux-kernel, cgroups en netwerkstack voor € 0 kosten. |
 | **Kubernetes (`k3d` / K3s)** | **Echte K3s v1.35.5** in Docker. | Echte Kubernetes API, echte Pods, echte `1Gi PVC` en echte CronJob-controller. |
 | **Keycloak & PostgreSQL** | **100% Echt** (`Keycloak 26.0.0` + `PostgreSQL 16`). | Echte OIDC/REST API tokens en echte SQL-tabellen (`bergman_hr`). De JSON-mock (`lokaal-idp.json`) dient enkel nog als snelle unit-test in CI. |
-| **Lifecycle Sync CronJob** | **100% Echt** (`k8s/05-lifecycle-cronjob.yaml`). | Draait elke 5 minuten als non-root pod (`UID 10001`) in K3s en synchroniseert joiners/movers/leavers automatisch. |
+| **Lifecycle Sync CronJob** | **100% Echt** (`k3s/05-lifecycle-cronjob.yaml`). | Draait elke 5 minuten als non-root pod (`UID 10001`) in K3s en synchroniseert joiners/movers/leavers automatisch. |
 | **GitHub Actions Pipeline** | **100% Echt** (`.github/workflows/ci.yml`). | Start bij elke push op GitHub een Ubuntu-runner + echt K3s-cluster (`ci-bergman`) en verifieert `kubectl rollout status`. |
 | **Ansible OS-Hardening** | **Code echt + gelint in CI**, nog niet op aparte VM gedraaid. | Eerlijk benoemd: UFW/SSH-hardening pas je toe op een aparte doel-VM, niet op het host-OS van je eigen laptop. |
 
@@ -36,10 +36,10 @@ In Case Study 3 zijn al deze punten omgezet naar **echte, gecontroleerde automat
 ## 3. Uitleg van de Gebouwde Automatiseringscomponenten
 
 1. **`Dockerfile.lifecycle` (Non-root Runner Image):** Bouwt een compacte Alpine 3.20 container met `python3`, `py3-psycopg2` en `py3-requests` onder gebruiker `ilmrunner` (`UID 10001`, `runAsNonRoot: true`).
-2. **`k8s/05-lifecycle-cronjob.yaml` (5-minuten Sync in K3s):** Draait op schema `*/5 * * * *` (haalt de NEN 7510 Leaver-SLA < 5 min), leest credentials uit K8s Secret `iam-db-secret` en logt elke mutatie als `AUDIT_JSON` naar `stdout` voor Promtail/Loki.
+2. **`k3s/05-lifecycle-cronjob.yaml` (5-minuten Sync in K3s):** Draait op schema `*/5 * * * *` (haalt de NEN 7510 Leaver-SLA < 5 min), leest credentials uit K3s Secret `iam-db-secret` en logt elke mutatie als `AUDIT_JSON` naar `stdout` voor Promtail/Loki.
 3. **`scripts/deploy_cronjob.sh` (Idempotent Uitrolscript):** Bouwt de runner-image, importeert deze in K3s (`k3d`), bundelt `lifecycle.py` + `rollen.json` in ConfigMap `lifecycle-code` en past het CronJob-manifest toe.
 4. **`.github/workflows/ci.yml` (3-Job Pipeline):**
-   - **Job 1 (`lint`):** `ruff`, `yamllint` (op `k8s/`, `ansible/` én `.github/`) en `ansible-lint`.
+   - **Job 1 (`lint`):** `ruff`, `yamllint` (op `k3s/`, `ansible/` én `.github/`) en `ansible-lint`.
    - **Job 2 (`test-lifecycle`):** Unit- en idempotentietests op joiner, mover, leaver en dry-run.
    - **Job 3 (`validate-k3s-deploy`):** Maakt met `k3d` een schoon K3s-cluster aan in GitHub Actions, rolt alle manifests (`00` t/m `05`) uit en controleert of `postgres-db` `Ready` wordt.
 
@@ -85,5 +85,5 @@ Tijdens het uitbreiden van de workflow faalde run **#8** op GitHub Actions met `
 
 ## 5. Transparantie over AI-gebruik (LU2 / LU6)
 
-- **Wat met AI is opgezet:** De YAML-opzet van `k8s/05-lifecycle-cronjob.yaml`, `Dockerfile.lifecycle` en de derde job (`validate-k3s-deploy`) in `.github/workflows/ci.yml`.
+- **Wat met AI is opgezet:** De YAML-opzet van `k3s/05-lifecycle-cronjob.yaml`, `Dockerfile.lifecycle` en de derde job (`validate-k3s-deploy`) in `.github/workflows/ci.yml`.
 - **Wat ik zelf heb gecontroleerd en uitgevoerd:** Alle commando's en screenshots zelf in mijn terminal uitgevoerd (inclusief het aanpassen van Eva's status in PostgreSQL), en na de rode GitHub Actions-run (`#8`) zelf de oorzaak op regel 28 bekeken en de fix naar groen (`#9`) gepushed.

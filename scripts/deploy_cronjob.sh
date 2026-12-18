@@ -16,5 +16,5 @@ kubectl create configmap lifecycle-code \
   --from-file=rollen.json=rollen.json \
   --dry-run=client -o yaml | kubectl apply -f -
 
-kubectl apply -f k8s/05-lifecycle-cronjob.yaml
+kubectl apply -f k3s/05-lifecycle-cronjob.yaml
 echo "✔ ConfigMap lifecycle-code + CronJob lifecycle-sync actief in bergman-iam"

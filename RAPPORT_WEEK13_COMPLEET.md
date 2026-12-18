@@ -11,10 +11,10 @@
 In week 13 is de hele basisomgeving gebouwd en getest op één lokaal K3s-cluster (`bergman-cs3`) in de namespace `bergman-iam`:
 
 1. **Serverinrichting en hardening (Ansible):** `ansible/playbook.yml` zet de firewall (UFW), SSH-beveiliging, Fail2ban en K3s klaar zonder wachtwoorden in Git.
-2. **Database met vaste opslag (PostgreSQL + PVC):** `k8s/02-postgres.yaml` draait PostgreSQL 16 met een `PersistentVolumeClaim` (`postgres-pvc`, 1Gi). Data blijft bewaard als de pod opnieuw start.
-3. **Inlogsysteem (Keycloak):** `k8s/03-keycloak.yaml` en `k8s/03-keycloak-realm.yaml` starten Keycloak 26 gekoppeld aan PostgreSQL, met de realm `bergman-clinics` en alle rollen.
+2. **Database met vaste opslag (PostgreSQL + PVC):** `k3s/02-postgres.yaml` draait PostgreSQL 16 met een `PersistentVolumeClaim` (`postgres-pvc`, 1Gi). Data blijft bewaard als de pod opnieuw start.
+3. **Inlogsysteem (Keycloak):** `k3s/03-keycloak.yaml` en `k3s/03-keycloak-realm.yaml` starten Keycloak 26 gekoppeld aan PostgreSQL, met de realm `bergman-clinics` en alle rollen.
 4. **Automatisering (`lifecycle.py`):** De nieuwe klasse `KeycloakIdP` en PostgreSQL-koppeling (`ILM_PG_DSN`) lezen medewerkers uit PostgreSQL en voeren joiner-, mover- en leaver-acties direct uit via de Keycloak-API.
-5. **Observability (Prometheus, Loki, Promtail en Grafana):** `k8s/04-observability.yaml` verzamelt metrics (CPU, geheugen, endpoints) en pod-logs in één Grafana-omgeving.
+5. **Observability (Prometheus, Loki, Promtail en Grafana):** `k3s/04-observability.yaml` verzamelt metrics (CPU, geheugen, endpoints) en pod-logs in één Grafana-omgeving.
 6. **Automatische codecontroles (CI):** `.github/workflows/ci.yml` draait bij elke push `ruff` (Python), `yamllint` (YAML), `ansible-lint` en alle functionele tests op `lifecycle.py`.
 
 ---
@@ -37,7 +37,7 @@ stringData:
 
 ---
 
-### 2.2 PostgreSQL met vaste opslag (`k8s/02-postgres.yaml`)
+### 2.2 PostgreSQL met vaste opslag (`k3s/02-postgres.yaml`)
 Een container is tijdelijk: als een pod opnieuw start, is de interne schijf leeg. Daarom koppelt `02-postgres.yaml` een `PersistentVolumeClaim` (`postgres-pvc`) aan `/var/lib/postgresql/data`.
 
 ```yaml
@@ -96,7 +96,7 @@ def db():
 
 ---
 
-### 2.4 Observability: Prometheus, Loki, Promtail en Grafana (`k8s/04-observability.yaml`)
+### 2.4 Observability: Prometheus, Loki, Promtail en Grafana (`k3s/04-observability.yaml`)
 In plaats van losse logbestanden op servers te lezen, draait de PLG-stack in `bergman-iam`:
 - **Prometheus (poort 9090):** Haalt elke 15 seconden metrics op van Keycloak (`/metrics`) en PostgreSQL.
 - **Promtail (DaemonSet):** Leest alle pod-logs uit `/var/log/pods/bergman-iam_*` en stuurt ze door.

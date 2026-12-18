@@ -29,11 +29,11 @@ Om het overzicht per onderwerp rustig en leesbaar te houden, is de architectuur 
 | Host | ASUS Vivobook `EmirOzcan-Vivobook`, Ubuntu, wlp2s0 192.168.2.8 | `hostname`, `ip addr` |
 | Container-runtime | Docker Engine | `docker ps` |
 | Kubernetes | **k3d** cluster `bergman-cs3` = K3s v1.35.5 (image `rancher/k3s`) in één container, node-IP 172.18.0.2 | `k3d cluster list` |
-| Toegang vanaf laptop | serverlb: `:8081→30081` Keycloak, `:3000→30030` Grafana, `:41215→6443` K8s API | `docker port k3d-bergman-cs3-serverlb` |
-| Namespace | `bergman-iam` | `k8s/00-namespace.yaml` |
-| IdP | Keycloak 26.0.0, realm `bergman-clinics`, clients `bergman-portaal` + `lifecycle-automation` | `k8s/03-keycloak*.yaml` |
-| Database | PostgreSQL 16-alpine, db's `keycloak` + `bergman_hr`, PVC `postgres-pvc` 1Gi (local-path) | `k8s/02-postgres.yaml` |
-| Observability | Prometheus 2.55.1 (scrapet keycloak:9000, node-exporter:9100), Grafana 11.3.0, Loki 3.2.1, Promtail 3.2.1 | `k8s/04-observability.yaml` |
+| Toegang vanaf laptop | serverlb: `:8081→30081` Keycloak, `:3000→30030` Grafana, `:41215→6443` K3s API | `docker port k3d-bergman-cs3-serverlb` |
+| Namespace | `bergman-iam` | `k3s/00-namespace.yaml` |
+| IdP | Keycloak 26.0.0, realm `bergman-clinics`, clients `bergman-portaal` + `lifecycle-automation` | `k3s/03-keycloak*.yaml` |
+| Database | PostgreSQL 16-alpine, db's `keycloak` + `bergman_hr`, PVC `postgres-pvc` 1Gi (local-path) | `k3s/02-postgres.yaml` |
+| Observability | Prometheus 2.55.1 (scrapet keycloak:9000, node-exporter:9100), Grafana 11.3.0, Loki 3.2.1, Promtail 3.2.1 | `k3s/04-observability.yaml` |
 | Lifecycle | `lifecycle.py` op de laptop, `--provider keycloak`, `KC_URL=http://localhost:8081` | `lifecycle.py` |
 | CI | GitHub Actions: ruff, yamllint, ansible-lint + lifecycle-tests (provider lokaal) | `.github/workflows/ci.yml` |
 
@@ -54,7 +54,7 @@ E-maildomein: `bergmanclinics.example`. `ino-*` en `innovatech.example` komen ui
 
 | Ontwerp | Realisatie | Waarom / vervolg |
 |---|---|---|
-| Ansible playbook installeert native K3s + hardening | **Niet uitgevoerd.** Cluster is gemaakt met `k3d cluster create` + `kubectl apply -f k8s/`. Ansible staat niet op de laptop; playbook wordt alleen gelint in CI | Laptop niet hardenen (UFW/SSH op eigen machine). Vervolg: playbook draaien op een VM in `inventory.ini` |
+| Ansible playbook installeert native K3s + hardening | **Niet uitgevoerd.** Cluster is gemaakt met `k3d cluster create` + `kubectl apply -f k3s/`. Ansible staat niet op de laptop; playbook wordt alleen gelint in CI | Laptop niet hardenen (UFW/SSH op eigen machine). Vervolg: playbook draaien op een VM in `inventory.ini` |
 | Realm-rollen `chirurg`, `kliniekadministratie`, ... | Bestaan in de realm, maar `lifecycle.py` kent alleen **groepen** toe | Rechten hangen aan groepen; realm-rollen nog niet aan groepen gekoppeld |
 | Week-13 run in `RAPPORT_WEEK13_COMPLEET.md` | Gedraaid vóór de rename, liet `ino-*` groepen + `daan.bakker@innovatech.example` achter in de live realm | Opruimen met stap 4 hieronder; uitvoer in rapport bewust niet aangepast |
 

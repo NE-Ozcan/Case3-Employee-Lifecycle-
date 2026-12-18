@@ -142,7 +142,7 @@
 
     - name: Kopieer K3s manifests (Namespace, DB, Keycloak, Observability, CronJob, NetPol, Portaal, Ingress)
       ansible.builtin.copy:
-        src: "../k8s/{{ item }}"
+        src: "../k3s/{{ item }}"
         dest: "{{ k3s_manifests_dir }}/{{ item }}"
         mode: "0644"
       loop:

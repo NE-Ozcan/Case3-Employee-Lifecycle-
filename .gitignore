@@ -6,6 +6,6 @@ __pycache__/
 # Nooit credentials of secrets committen (gebruik Ansible Vault / .example templates)
 .env
 *.pem
-k8s/01-secrets.yaml
+k3s/01-secrets.yaml
 ansible/group_vars/all/vault.yml
 .vault_pass

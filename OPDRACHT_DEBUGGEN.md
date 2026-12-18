@@ -2,7 +2,7 @@
 
 Deze opdracht traint het zelfstandig opsporen en oplossen van fouten zonder hulp van AI (doel uit je Groei Dashboard: 1-2 uur zelf debuggen + Troubleshooting Log vullen).
 
-In de map `k8s/` staan de manifests voor de namespace, secrets, PostgreSQL (met PVC) en Keycloak. **Er zitten drie bewuste configuratiefouten in verstopt.**
+In de map `k3s/` staan de manifests voor de namespace, secrets, PostgreSQL (met PVC) en Keycloak. **Er zitten drie bewuste configuratiefouten in verstopt.**
 
 ---
 
@@ -18,7 +18,7 @@ kubectl get nodes
 Rol alle manifests uit:
 
 ```bash
-kubectl apply -f k8s/
+kubectl apply -f k3s/
 ```
 
 ---
@@ -52,7 +52,7 @@ curl -I http://localhost:8080
 
 ## Stap 3: Jouw Troubleshooting Log (voor Portfolio & Demo)
 
-Los de drie fouten één voor één op in `k8s/02-postgres.yaml` en `k8s/03-keycloak.yaml`, pas ze opnieuw toe met `kubectl apply -f k8s/` en vul onderstaande tabel in:
+Los de drie fouten één voor één op in `k3s/02-postgres.yaml` en `k3s/03-keycloak.yaml`, pas ze opnieuw toe met `kubectl apply -f k3s/` en vul onderstaande tabel in:
 
 | # | Symptoom (wat zag je?) | Gebruikt debug-commando & logmelding | Oorzaak | Jouw Fix |
 | :- | :--- | :--- | :--- | :--- |
@@ -69,8 +69,8 @@ Los de drie fouten één voor één op in `k8s/02-postgres.yaml` en `k8s/03-keyc
 2. Controleer dat `curl -I http://localhost:8080` antwoord `HTTP/1.1 200 OK` (of `302`) geeft.
 3. Maak een schone commit met Conventionele Commits:
    ```bash
-   git add ansible/ k8s/ OPDRACHT_DEBUGGEN.md
-   git commit -m "feat(k8s): add ansible k3s playbook, postgres pvc and keycloak"
+   git add ansible/ k3s/ OPDRACHT_DEBUGGEN.md
+   git commit -m "feat(k3s): add ansible k3s playbook, postgres pvc and keycloak"
    git push
    ```
 4. Ruim desgewenst op met `k3d cluster delete bergman-cs3` als je klaar bent.

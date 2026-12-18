@@ -15,15 +15,15 @@ Dit rapport beschrijft wat er is gebouwd, wat er fout ging en welke commando's z
   * Zet Fail2ban aan met `ansible/templates/jail.local.j2` (`maxretry = 5`, `bantime = 3600`).
   * Zet `net.ipv4.ip_forward = 1` en `net.ipv4.conf.all.rp_filter = 1` aan.
   * Installeert K3s en wacht tot de node op `Ready` staat.
-  * Zet secrets uit `ansible/templates/01-secrets.yaml.j2` en de `k8s/` bestanden op het cluster.
+  * Zet secrets uit `ansible/templates/01-secrets.yaml.j2` en de `k3s/` bestanden op het cluster.
 * `ansible/group_vars/all/vault.yml.example`: voorbeeld voor versleutelde wachtwoorden via Ansible Vault.
 
-### Kubernetes (`k8s/`)
-* `k8s/00-namespace.yaml`: maakt namespace `bergman-iam`.
-* `k8s/01-secrets.yaml.example`: voorbeeld voor database- en admin-wachtwoorden. Het echte bestand `k8s/01-secrets.yaml` staat in `.gitignore` en komt niet in Git.
-* `k8s/02-postgres.yaml`: maakt `postgres-pvc` (`1Gi`, `local-path`), Deployment `postgres-db` (`postgres:16-alpine`, `strategy: Recreate`, `pg_isready` check) en Service `postgres-db` (poort `5432`).
-* `k8s/03-keycloak-realm.yaml`: ConfigMap met realm `bergman-clinics`, 5 rollen (`chirurg`, `verpleegkundige`, `kliniekadministratie`, `hr-medewerker`, `it-beheerder`), 6 groepen en 2 clients (`bergman-portaal`, `lifecycle-automation`).
-* `k8s/03-keycloak.yaml`: Deployment `keycloak` (`quay.io/keycloak/keycloak:26.0.0`, `--import-realm`), readinessProbe op `/realms/bergman-clinics` en Service `keycloak` (poort `8080`).
+### Kubernetes (`k3s/`)
+* `k3s/00-namespace.yaml`: maakt namespace `bergman-iam`.
+* `k3s/01-secrets.yaml.example`: voorbeeld voor database- en admin-wachtwoorden. Het echte bestand `k3s/01-secrets.yaml` staat in `.gitignore` en komt niet in Git.
+* `k3s/02-postgres.yaml`: maakt `postgres-pvc` (`1Gi`, `local-path`), Deployment `postgres-db` (`postgres:16-alpine`, `strategy: Recreate`, `pg_isready` check) en Service `postgres-db` (poort `5432`).
+* `k3s/03-keycloak-realm.yaml`: ConfigMap met realm `bergman-clinics`, 5 rollen (`chirurg`, `verpleegkundige`, `kliniekadministratie`, `hr-medewerker`, `it-beheerder`), 6 groepen en 2 clients (`bergman-portaal`, `lifecycle-automation`).
+* `k3s/03-keycloak.yaml`: Deployment `keycloak` (`quay.io/keycloak/keycloak:26.0.0`, `--import-realm`), readinessProbe op `/realms/bergman-clinics` en Service `keycloak` (poort `8080`).
 
 ---
 
@@ -48,9 +48,9 @@ Dit rapport beschrijft wat er is gebouwd, wat er fout ging en welke commando's z
 ```bash
 k3d cluster delete bergman-cs3
 k3d cluster create bergman-cs3
-kubectl apply -f k8s/
+kubectl apply -f k3s/
 kubectl delete pvc postgres-pvc -n bergman-iam --ignore-not-found
-kubectl apply -f k8s/03-keycloak-realm.yaml
+kubectl apply -f k3s/03-keycloak-realm.yaml
 kubectl rollout restart deployment/keycloak -n bergman-iam
 ```
 
