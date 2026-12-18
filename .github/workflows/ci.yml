@@ -22,7 +22,7 @@ jobs:
         run: pip install ruff yamllint ansible-lint
 
       - name: Lint Python with ruff
-        run: ruff check --select E,F,W --ignore E501 lifecycle.py
+        run: ruff check --select E,F,W --ignore E501 lifecycle.py ilm_db.py ilm_providers.py ilm_core.py
 
       - name: Lint YAML with yamllint
         run: |
@@ -47,8 +47,8 @@ jobs:
       - name: Install runtime dependencies
         run: pip install requests psycopg2-binary
 
-      - name: Syntax check lifecycle.py
-        run: python3 -m py_compile lifecycle.py
+      - name: Syntax check lifecycle modules
+        run: python3 -m py_compile lifecycle.py ilm_db.py ilm_providers.py ilm_core.py
 
       - name: Initialize database and groups
         run: |

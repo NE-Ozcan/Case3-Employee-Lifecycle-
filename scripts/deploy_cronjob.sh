@@ -13,6 +13,9 @@ fi
 kubectl create configmap lifecycle-code \
   --namespace=bergman-iam \
   --from-file=lifecycle.py=lifecycle.py \
+  --from-file=ilm_db.py=ilm_db.py \
+  --from-file=ilm_providers.py=ilm_providers.py \
+  --from-file=ilm_core.py=ilm_core.py \
   --from-file=rollen.json=rollen.json \
   --dry-run=client -o yaml | kubectl apply -f -
 
