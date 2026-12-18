@@ -799,8 +799,9 @@
       { done: true, text: 'LU1/LU3/LU4/LU6 bijgewerkt (8-9 dec): As-Built = Code (0 drift), K3s CronJob + 3-job GitHub CI groen, 9s Postgres RTO-test & AI-transparantie.' },
       { done: true, text: 'Portaal MVP (klein), NetworkPolicies testen (poort 5432), 2e machine (hoster) + HTTPS/TLS SAN-certificaat (14 dec).' },
       { done: true, text: 'Medium-stake Portfolio #3 ingeleverd (11 dec) + Troubleshooting Log & Document 14.' },
-      { done: false, text: 'Ansible Vault (secrets versleutelen) + k6 piektest + code-theorie instuderen (voor Demo 4 jan).' },
-      { done: false, text: 'Adviesrapport opschalen (SPOF -> HA K3s/DB) + Demo zonder spiekbrief (4 jan) -> Portfolio #4 (15 jan).' }
+      { done: true, text: 'Ansible Vault (vault.yml AES256 + idempotente playbook-run) afgerond (15 dec).' },
+      { done: false, text: 'k6 piektest (Flavor A) + MS3-feedback (VRAAKKT leeswijzer, LU1 samenhang, LU4 4 monitoring-vragen, LU5 nul-test).' },
+      { done: false, text: 'Code-theorie instuderen + eerder in gesprek met Marc (vóór 4 jan) -> Demo (4 jan) -> Portfolio #4 (15 jan).' }
     ],
     kanban: [
       {
@@ -832,8 +833,9 @@
       {
         id: 'col4', title: '4. OPTIMIZE (Wk 15-16 | NU)', cls: 'opt',
         cards: [
-          { title: 'Week 15: Security & Loadtest (NU)', body: 'Ansible Vault (secrets versleutelen)\nk6 piektest (RAM/swap op 3,3 GiB)\nCode-theorie & YAML/Python instuderen', done: false, deadline: false },
-          { title: 'Kerst (21 dec - 3 jan)', body: 'Code-theorie & foutopsporing oefenen\nOpschalingsadvies (SPOF -> HA) & FinOps', done: false, deadline: false },
+          { title: 'Week 15: Security & Loadtest (NU)', body: 'Ansible Vault (AES256 + playbook) [✓]\nk6 piektest (RAM/swap op 3,3 GiB)\nCode-theorie & YAML/Python instuderen', done: false, deadline: false },
+          { title: 'MS3 Feedback (Marc & LO4) Verwerken', body: 'VRAAKKT: 3-zins leeswijzer + Portflow verhaal\nLU1: InnovaTech -> Bergman + Cloud vs. Laptop\nLU4: 4 monitoring-vragen (CPU/RAM/OOMKilled/Loki)\nLU5: Nul-test bewijs + eerder in gesprek (vóór 4 jan)', done: false, deadline: true },
+          { title: 'Kerst (21 dec - 3 jan)', body: 'Code-theorie & foutopsporing oefenen\nOpschalingsadvies (SPOF -> HA) & FinOps\nRol-runbooks & Apparaatbeheer (fase 2)', done: false, deadline: false },
           { title: 'WEEK 16 (4 JAN): DEMO', body: 'Live Demo CS#3 (alles zelf uitleggen)\nAnsible, K3s, RBAC, NetworkPolicies, K6', done: false, deadline: true }
         ]
       },
@@ -852,8 +854,8 @@
       { datum: '4 - 7 dec (Wk 13-14)', fase: 'Implement', workshop: 'K8s Observability (afgerond)', werk: 'KeycloakIdP gebouwd, SQLite->PostgreSQL, Prometheus/Loki/Grafana dashboard & CI-linters (ruff/yamllint/ansible-lint) opgeleverd.', deliv: 'KeycloakIdP code, Grafana Dashboard, Week 13 Rapport', status: 'Afgerond' },
       { datum: '7 dec (Wk 14)', fase: 'Operate', workshop: 'Ma 7/12 (Ochtend): Resilience Engineering', werk: 'Linux cgroups limieten (CPU/RAM) instellen. Design-for-failure tests (9s Postgres RTO-test) & Keycloak limiet naar 1536Mi op fysieke server.', deliv: 'Resilience Bewijs (Doc 10 & Doc 14)', status: 'Afgerond' },
       { datum: '9 - 11 dec (Wk 14)', fase: 'Implement & Operate', workshop: 'Wo 9/12 & Vr 11/12: Zero Trust & 2e Machine', werk: '3-tier OIDC portaal MVP, non-root K3s, NetworkPolicy op poort 5432 getest, Ansible uitrol op fysieke Ubuntu-server (hoster) & CronJob/CI.', deliv: 'Medium-stake Portfolio #3 (vr 11 dec), Reflectie, Doc 14', status: 'Afgerond' },
-      { datum: '14 - 20 dec (Wk 15)', fase: 'Optimize (Flavor A)', workshop: '-', werk: 'HTTPS/TLS SAN-certificaat afgerond (14 dec). Nu Ansible Vault, k6 piektest + endpoint baseline en code-theorie instuderen.', deliv: 'Ansible Vault, k6 Peak Results & Theorie-voorbereiding', status: 'Bezig' },
-      { datum: '21 dec - 3 jan', fase: 'Buffer', workshop: 'Kerstvakantie', werk: 'Code-theorie & YAML/Python uit het hoofd leren, opschalingsadvies (SPOF -> HA) en Troubleshooting Log/FinOps afronden.', deliv: 'Troubleshooting Log, Opschalingsadvies & Kostenoverzicht', status: 'Gepland' },
+      { datum: '14 - 20 dec (Wk 15)', fase: 'Optimize (Flavor A)', workshop: '-', werk: 'HTTPS/TLS (14 dec) & Ansible Vault (15 dec) afgerond. Nu k6 piektest, code-theorie en MS3-feedback (VRAAKKT, LU1/LU4/LU5) verwerken.', deliv: 'Ansible Vault [✓], k6 Peak Results & MS3 Feedback', status: 'Bezig' },
+      { datum: '21 dec - 3 jan', fase: 'Buffer', workshop: 'Kerstvakantie', werk: 'Code-theorie instuderen, opschalingsadvies (SPOF -> HA), nul-test bewijs, rol-runbooks en gesprek met Marc voorbereiden.', deliv: 'Troubleshooting Log, Opschalingsadvies & Runbooks', status: 'Gepland' },
       { datum: '4 - 10 jan (Wk 16)', fase: 'Operate (Demo)', workshop: 'Demo\'s Case Study #3', werk: 'Live demonstreren en alles zelfstandig uitleggen: Ansible/K3s, onboarding, RBAC, NetworkPolicies, Grafana en K6.', deliv: 'Demo Case Study #3', status: 'Deadline' },
       { datum: '11 - 15 jan (Wk 17)', fase: 'Handover', workshop: 'Oplevering Portfolio #4 & Proftaak', werk: 'Feedback verwerken, definitief adviesrapport Flavor A, Main-niveau check LU1 & LU4 en publieke GitHub showcase opschonen.', deliv: 'Medium-stake Portfolio #4 (vr 15 jan) & Proftaak', status: 'Deadline' }
     ],
