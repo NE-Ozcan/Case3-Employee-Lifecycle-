@@ -90,7 +90,7 @@ jobs:
 
       - name: Start ephemeral K3s cluster via k3d
         run: |
-          curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash
+          curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash
           k3d cluster create ci-bergman --wait
 
       - name: Deploy namespace, secrets, manifests and CronJob to K3s
