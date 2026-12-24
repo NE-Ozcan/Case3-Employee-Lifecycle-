@@ -103,7 +103,23 @@ Doel: Meten wat er gebeurt bij 8 minuten piekbelasting (tot **30 VUs** `browse` 
 **Conclusie uit de piektest:**
 - De Linux **cgroups-limieten** beschermden het cluster: ondanks 40 gelijktijdige gebruikers en 8.907 requests crashte geen enkele pod (0 OOMKills, 0 restarts).
 - De bottleneck is aantoonbaar **CPU-throttling**, niet RAM of de database: zowel `keycloak` (`1001m / 1000m` door PBKDF2-wachtwoordhashing) als `bergman-portaal` (`201m / 200m`) zaten op 100% van hun CPU-limiet, waardoor `portal` op `p(95)=2s` uitkwam en 313 `/token`-requests faalden.
-- **Concrete vervolgacties:** (1) `bergman-portaal` CPU-limiet verhogen (`200m` -> `400m` in `k3s/07-portaal.yaml`), (2) `keycloak` CPU-limiet verhogen (`1000m` -> `1500m`/`2000m` in `k3s/03-keycloak.yaml`), en (3) `directAccessGrantsEnabled` na de test weer op `false` zetten in Keycloak voor productie-hardening.
+**Concrete vervolgacties (uitgevoerd op 24 dec 2026):**
+- `k3s/07-portaal.yaml`: CPU-limiet verhoogd van `200m` -> `400m`.
+- `k3s/03-keycloak.yaml`: CPU-limiet verhoogd van `1000m` -> `2000m`.
+- Uitgerold naar `hoster` (`/var/lib/rancher/k3s/server/manifests/bergman-iam/`) en opnieuw getest (`results/20261224-160440-peak`).
+
+**Voor vs. Na-vergelijking (Hertest met `2000m` / `400m`, 8 min, 40 max VUs):**
+
+| Meetpunt | Voor (`1000m` / `200m`) | Na (`2000m` / `400m`) | Verbetering |
+|---|---|---|---|
+| `portal` `p(95)` | `2.00s` (overschreden) | **`407.57ms`** (< 2000ms) | **~5x sneller** |
+| `login_page` `p(95)` | `789.08ms` | **`167.28ms`** (< 1500ms) | **~4.7x sneller** |
+| `token` `p(95)` | `1.80s` | **`398.66ms`** (< 3000ms) | **~4.5x sneller** |
+| Totaal requests (`8 min`) | `8.907` (`18.5/s`) | **`12.897` (`26.8/s`)** | **+45% capaciteit** |
+| `keycloak` CPU-piek | `1001m` (plafond) | **`1306m`** (van `2000m`) | Geen throttling |
+| `bergman-portaal` CPU-piek | `201m` (plafond) | **`324m`** (van `400m`) | Geen throttling |
+| `http_req_failed` | `3.51%` (`313` fouten) | **`1.51%`** (`196` fouten op `/token`) | Oorzaak in logs: `user_temporarily_disabled` (NEN 7510 brute-force lockout op `daan.bakker`), geen CPU-fout |
+| Pod restarts / OOMKills | `0` / `0` | **`0` / `0`** | Cluster volledig stabiel |
 
 ---
 
