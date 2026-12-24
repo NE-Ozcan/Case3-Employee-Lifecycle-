@@ -630,8 +630,67 @@
   <!-- TAB 2: GANTT CHART -->
   <div id="tab-gantt" class="tab-panel">
     <div class="card">
-      <h2 id="sec-gantt">Gantt Chart (Strookplanning Case Study 3)</h2>
-      <p class="desc">Overzicht van lesweek 12 tot en met lesweek 17 volgens PPDIOO, inclusief workshops en inleverdeadlines.</p>
+      <h2 id="sec-gantt">Gantt Chart (Strookplanning Case Study 3 &mdash; Bijgewerkt 24 dec 2026)</h2>
+      <p class="desc">Actueel overzicht van lesweek 12 t/m lesweek 17 volgens PPDIOO. Vinkjes en balken tonen de live voortgang t/m <strong>24 december 2026</strong>.</p>
+      <div style="overflow-x:auto; margin-bottom:20px;">
+        <table class="plan-table" style="font-size:12.5px;">
+          <thead>
+            <tr>
+              <th style="width:24%;">PPDIOO-Fase &amp; Taak</th>
+              <th style="width:11%;">Wk 12</th>
+              <th style="width:11%;">Wk 13</th>
+              <th style="width:11%;">Wk 14</th>
+              <th style="width:11%;">Wk 15</th>
+              <th style="width:11%;">Kerst (NU)</th>
+              <th style="width:11%;">Wk 16</th>
+              <th style="width:10%;">Wk 17</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Prepare &amp; Design</strong> (Analyse, Canvas, Rollen)</td>
+              <td style="background:#dcfce7;color:#166534;font-weight:700;text-align:center;">&#10003; 100%</td>
+              <td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td><strong>2. Implement 1</strong> (Ansible, K3s, Postgres, Keycloak, PLG)</td>
+              <td></td>
+              <td style="background:#dcfce7;color:#166534;font-weight:700;text-align:center;">&#10003; 100%</td>
+              <td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td><strong>3. Operate</strong> (Portaal, NetworkPolicy, 2e Machine, MS3)</td>
+              <td></td><td></td>
+              <td style="background:#dcfce7;color:#166534;font-weight:700;text-align:center;">&#10003; 100%</td>
+              <td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td><strong>4a. Optimize</strong> (TLS, Vault, <code>lifecycle.py</code> modulair, Runbooks)</td>
+              <td></td><td></td><td></td>
+              <td style="background:#dcfce7;color:#166534;font-weight:700;text-align:center;">&#10003; 100%</td>
+              <td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td><strong>4b. Piektest &amp; LO4</strong> (k6 voor/na <code>2000m/400m</code>, Opschaling)</td>
+              <td></td><td></td><td></td><td></td>
+              <td style="background:#dcfce7;color:#166534;font-weight:700;text-align:center;">&#10003; 24 dec</td>
+              <td></td><td></td>
+            </tr>
+            <tr>
+              <td><strong>4c. Demo-voorbereiding</strong> (MC3 PDF, Direct grants UIT, Oefenen)</td>
+              <td></td><td></td><td></td><td></td>
+              <td style="background:#fef3c7;color:#92400e;font-weight:700;text-align:center;">&#9654; Bezig</td>
+              <td style="background:#fee2e2;color:#991b1b;font-weight:700;text-align:center;">4 jan Demo</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>5. Handover</strong> (Feedback Demo, Portfolio #4 &amp; Proftaak)</td>
+              <td></td><td></td><td></td><td></td><td></td><td></td>
+              <td style="background:#fee2e2;color:#991b1b;font-weight:700;text-align:center;">15 jan</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div class="gantt-img-wrap">
         <img src="diagrams/03_Gantt_Chart_PPDIOO_Case3.png" alt="Gantt Chart PPDIOO Case Study 3">
       </div>
@@ -755,7 +814,7 @@
 </div>
 
 <script>
-  const STORAGE_KEY = 'cs3_interactive_planning_v6';
+  const STORAGE_KEY = 'cs3_interactive_planning_v7';
 
   const defaultState = {
     lists: {
@@ -799,9 +858,9 @@
       { done: true, text: 'LU1/LU3/LU4/LU6 bijgewerkt (8-9 dec): As-Built = Code (0 drift), K3s CronJob + 3-job GitHub CI groen, 9s Postgres RTO-test & AI-transparantie.' },
       { done: true, text: 'Portaal MVP (klein), NetworkPolicies testen (poort 5432), 2e machine (hoster) + HTTPS/TLS SAN-certificaat (14 dec).' },
       { done: true, text: 'Medium-stake Portfolio #3 ingeleverd (11 dec) + Troubleshooting Log & Document 14.' },
-      { done: true, text: 'Ansible Vault (vault.yml AES256 + idempotente playbook-run) afgerond (15 dec).' },
-      { done: false, text: 'k6 piektest (Flavor A) + MS3-feedback (VRAAKKT leeswijzer, LU1 samenhang, LU4 4 monitoring-vragen, LU5 nul-test).' },
-      { done: false, text: 'Code-theorie instuderen + eerder in gesprek met Marc (vóór 4 jan) -> Demo (4 jan) -> Portfolio #4 (15 jan).' }
+      { done: true, text: 'Ansible Vault (vault.yml AES256 + idempotente playbook-run) afgerond (15 dec) + lifecycle.py modulair opgesplitst in 4 bestanden (18 dec).' },
+      { done: true, text: 'MS3-feedback verwerkt: VRAAKKT-teksten, 6 rol-runbooks, LO4 4 vragen + Opschalingsadvies & k6 piektest voor/na (2.00s -> 407.57ms na 2000m/400m op 24 dec).' },
+      { done: false, text: 'Direct access grants UIT in Keycloak + MC3 Demo-runbook PDF inleveren + Code-theorie oefenen -> Demo (4 jan) -> Portfolio #4 (15 jan).' }
     ],
     kanban: [
       {
@@ -831,11 +890,12 @@
         ]
       },
       {
-        id: 'col4', title: '4. OPTIMIZE (Wk 15-16 | NU)', cls: 'opt',
+        id: 'col4', title: '4. OPTIMIZE (Wk 15-16 | NU: 24 dec)', cls: 'opt',
         cards: [
-          { title: 'Week 15: Security & Loadtest (NU)', body: 'Ansible Vault (AES256 + playbook) [✓]\nk6 piektest (RAM/swap op 3,3 GiB)\nCode-theorie & YAML/Python instuderen', done: false, deadline: false },
-          { title: 'MS3 Feedback (Marc & LO4) Verwerken', body: 'VRAAKKT: 3-zins leeswijzer + Portflow verhaal\nLU1: InnovaTech -> Bergman + Cloud vs. Laptop\nLU4: 4 monitoring-vragen (CPU/RAM/OOMKilled/Loki)\nLU5: Nul-test bewijs + eerder in gesprek (vóór 4 jan)', done: false, deadline: true },
-          { title: 'Kerst (21 dec - 3 jan)', body: 'Code-theorie & foutopsporing oefenen\nOpschalingsadvies (SPOF -> HA) & FinOps\nRol-runbooks & Apparaatbeheer (fase 2)', done: false, deadline: false },
+          { title: 'Week 15: Security & Modulariteit (Gereed)', body: 'Ansible Vault (AES256 + playbook) [✓]\nlifecycle.py opgesplitst in 4 modules [✓]\n6 rol-runbooks + Doc 15 [✓]', done: true, deadline: false },
+          { title: 'MS3 Feedback (Marc & LO4) Verwerkt', body: 'VRAAKKT: Portflow_VRAAKKT_Teksten_MS4.md [✓]\nLU1: InnovaTech -> Bergman + Cloud vs. Laptop [✓]\nLU4: RAPPORT_LO4_VRAGEN_EN_OPSCHALINGSADVIES.md [✓]\nLU5: Nul-test + actieve planning (24 dec) [✓]', done: true, deadline: false },
+          { title: 'Kerst Deel 1 (21-24 dec): k6 Piektest (Gereed)', body: 'k6 piektest 40 VUs (8 min) op hoster [✓]\nCPU-limiet 2000m/400m live & hertest [✓]\nportal p95: 2.00s -> 407.57ms (+45% reqs) [✓]', done: true, deadline: false },
+          { title: 'Kerst Deel 2 (25 dec - 3 jan | NU)', body: 'Keycloak: Direct access grants weer UIT\nCanvas MC3: Demo-runbook + traceability PDF\nDemo & code-theorie oefenen zonder AI', done: false, deadline: false },
           { title: 'WEEK 16 (4 JAN): DEMO', body: 'Live Demo CS#3 (alles zelf uitleggen)\nAnsible, K3s, RBAC, NetworkPolicies, K6', done: false, deadline: true }
         ]
       },
@@ -854,8 +914,9 @@
       { datum: '4 - 7 dec (Wk 13-14)', fase: 'Implement', workshop: 'K3s Observability (afgerond)', werk: 'KeycloakIdP gebouwd, SQLite->PostgreSQL, Prometheus/Loki/Grafana dashboard & CI-linters (ruff/yamllint/ansible-lint) opgeleverd.', deliv: 'KeycloakIdP code, Grafana Dashboard, Week 13 Rapport', status: 'Afgerond' },
       { datum: '7 dec (Wk 14)', fase: 'Operate', workshop: 'Ma 7/12 (Ochtend): Resilience Engineering', werk: 'Linux cgroups limieten (CPU/RAM) instellen. Design-for-failure tests (9s Postgres RTO-test) & Keycloak limiet naar 1536Mi op fysieke server.', deliv: 'Resilience Bewijs (Doc 10 & Doc 14)', status: 'Afgerond' },
       { datum: '9 - 11 dec (Wk 14)', fase: 'Implement & Operate', workshop: 'Wo 9/12 & Vr 11/12: Zero Trust & 2e Machine', werk: '3-tier OIDC portaal MVP, non-root K3s, NetworkPolicy op poort 5432 getest, Ansible uitrol op fysieke Ubuntu-server (hoster) & CronJob/CI.', deliv: 'Medium-stake Portfolio #3 (vr 11 dec), Reflectie, Doc 14', status: 'Afgerond' },
-      { datum: '14 - 20 dec (Wk 15)', fase: 'Optimize (Flavor A)', workshop: '-', werk: 'HTTPS/TLS (14 dec) & Ansible Vault (15 dec) afgerond. Nu k6 piektest, code-theorie en MS3-feedback (VRAAKKT, LU1/LU4/LU5) verwerken.', deliv: 'Ansible Vault [✓], k6 Peak Results & MS3 Feedback', status: 'Bezig' },
-      { datum: '21 dec - 3 jan', fase: 'Buffer', workshop: 'Kerstvakantie', werk: 'Code-theorie instuderen, opschalingsadvies (SPOF -> HA), nul-test bewijs, rol-runbooks en gesprek met Marc voorbereiden.', deliv: 'Troubleshooting Log, Opschalingsadvies & Runbooks', status: 'Gepland' },
+      { datum: '14 - 20 dec (Wk 15)', fase: 'Optimize (Flavor A)', workshop: '-', werk: 'HTTPS/TLS (14 dec), Ansible Vault (15 dec), lifecycle.py modulair in 4 bestanden (18 dec), 6 rol-runbooks & VRAAKKT Portflow-teksten afgerond.', deliv: 'Ansible Vault, Modulaire Code, Runbooks & VRAAKKT', status: 'Afgerond' },
+      { datum: '21 - 24 dec (Kerst 1)', fase: 'Optimize (k6 & LO4)', workshop: 'Kerstvakantie', werk: 'k6 piektest voor/na op hoster (2000m/400m -> portal p95 van 2.00s naar 407.57ms), LO4 4 monitoring-vragen + Opschalingsadvies (SPOF -> HA) & Canvas-sync.', deliv: 'k6 Voor/Na Bewijs (LU4) & Opschalingsadvies', status: 'Afgerond' },
+      { datum: '25 dec - 3 jan (Kerst 2)', fase: 'Buffer (Demo-prep)', workshop: 'Kerstvakantie', werk: 'Direct access grants UIT in Keycloak, MC3 Demo-runbook + traceability-tabel bundelen als PDF en live demo + code-theorie oefenen zonder AI.', deliv: 'MC3 Demo-runbook PDF & Demo-voorbereiding', status: 'Bezig' },
       { datum: '4 - 10 jan (Wk 16)', fase: 'Operate (Demo)', workshop: 'Demo\'s Case Study #3', werk: 'Live demonstreren en alles zelfstandig uitleggen: Ansible/K3s, onboarding, RBAC, NetworkPolicies, Grafana en K6.', deliv: 'Demo Case Study #3', status: 'Deadline' },
       { datum: '11 - 15 jan (Wk 17)', fase: 'Handover', workshop: 'Oplevering Portfolio #4 & Proftaak', werk: 'Feedback verwerken, definitief adviesrapport Flavor A, Main-niveau check LU1 & LU4 en publieke GitHub showcase opschonen.', deliv: 'Medium-stake Portfolio #4 (vr 15 jan) & Proftaak', status: 'Deadline' }
     ],
