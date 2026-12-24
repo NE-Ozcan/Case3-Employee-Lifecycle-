@@ -1,0 +1,197 @@
+LAST SEEN   TYPE      REASON              OBJECT                                  MESSAGE
+11m         Normal    Scheduled           pod/bergman-portaal-77d5d7ccd6-ts5g6    Successfully assigned bergman-iam/bergman-portaal-77d5d7ccd6-ts5g6 to hoster
+37m         Normal    Scheduled           pod/lifecycle-sync-29968705-58p54       Successfully assigned bergman-iam/lifecycle-sync-29968705-58p54 to hoster
+11m         Normal    Scheduled           pod/keycloak-7f7d79495d-8gxsj           Successfully assigned bergman-iam/keycloak-7f7d79495d-8gxsj to hoster
+32m         Normal    Scheduled           pod/lifecycle-sync-29968710-cswsd       Successfully assigned bergman-iam/lifecycle-sync-29968710-cswsd to hoster
+10m         Normal    Scheduled           pod/keycloak-7f7d79495d-szvzk           Successfully assigned bergman-iam/keycloak-7f7d79495d-szvzk to hoster
+2m27s       Normal    Scheduled           pod/lifecycle-sync-29968740-w27qj       Successfully assigned bergman-iam/lifecycle-sync-29968740-w27qj to hoster
+27m         Normal    Scheduled           pod/lifecycle-sync-29968715-sgth8       Successfully assigned bergman-iam/lifecycle-sync-29968715-sgth8 to hoster
+11m         Normal    Scheduled           pod/keycloak-7f7d79495d-zv44j           Successfully assigned bergman-iam/keycloak-7f7d79495d-zv44j to hoster
+7m27s       Normal    Scheduled           pod/lifecycle-sync-29968735-4jh44       Successfully assigned bergman-iam/lifecycle-sync-29968735-4jh44 to hoster
+11m         Normal    Scheduled           pod/bergman-portaal-77d5d7ccd6-9hvlv    Successfully assigned bergman-iam/bergman-portaal-77d5d7ccd6-9hvlv to hoster
+22m         Normal    Scheduled           pod/lifecycle-sync-29968720-j72pd       Successfully assigned bergman-iam/lifecycle-sync-29968720-j72pd to hoster
+11m         Normal    Scheduled           pod/bergman-portaal-77d5d7ccd6-wdbw9    Successfully assigned bergman-iam/bergman-portaal-77d5d7ccd6-wdbw9 to hoster
+52m         Normal    Scheduled           pod/lifecycle-sync-29968690-7hx2q       Successfully assigned bergman-iam/lifecycle-sync-29968690-7hx2q to hoster
+42m         Normal    Scheduled           pod/lifecycle-sync-29968700-jnrqg       Successfully assigned bergman-iam/lifecycle-sync-29968700-jnrqg to hoster
+12m         Normal    Scheduled           pod/bergman-portaal-77d5d7ccd6-ggcl4    Successfully assigned bergman-iam/bergman-portaal-77d5d7ccd6-ggcl4 to hoster
+12m         Normal    Scheduled           pod/keycloak-7f7d79495d-wblz4           Successfully assigned bergman-iam/keycloak-7f7d79495d-wblz4 to hoster
+12m         Normal    Scheduled           pod/lifecycle-sync-29968730-blwkd       Successfully assigned bergman-iam/lifecycle-sync-29968730-blwkd to hoster
+12m         Normal    Scheduled           pod/keycloak-7f7d79495d-q56r2           Successfully assigned bergman-iam/keycloak-7f7d79495d-q56r2 to hoster
+17m         Normal    Scheduled           pod/lifecycle-sync-29968725-fn5l6       Successfully assigned bergman-iam/lifecycle-sync-29968725-fn5l6 to hoster
+10m         Normal    Scheduled           pod/bergman-portaal-77d5d7ccd6-h9s8j    Successfully assigned bergman-iam/bergman-portaal-77d5d7ccd6-h9s8j to hoster
+10m         Normal    Scheduled           pod/keycloak-7f7d79495d-qbtqf           Successfully assigned bergman-iam/keycloak-7f7d79495d-qbtqf to hoster
+11m         Normal    Scheduled           pod/keycloak-7f7d79495d-tm4zk           Successfully assigned bergman-iam/keycloak-7f7d79495d-tm4zk to hoster
+14m         Normal    Scheduled           pod/keycloak-7f7d79495d-sncv2           Successfully assigned bergman-iam/keycloak-7f7d79495d-sncv2 to hoster
+12m         Normal    Scheduled           pod/bergman-portaal-77d5d7ccd6-ht6c5    Successfully assigned bergman-iam/bergman-portaal-77d5d7ccd6-ht6c5 to hoster
+47m         Normal    Scheduled           pod/lifecycle-sync-29968695-zlvmh       Successfully assigned bergman-iam/lifecycle-sync-29968695-zlvmh to hoster
+14m         Normal    Scheduled           pod/bergman-portaal-7577f8fb86-xndbs    Successfully assigned bergman-iam/bergman-portaal-7577f8fb86-xndbs to hoster
+57m         Normal    Scheduled           pod/lifecycle-sync-29968685-dw7mq       Successfully assigned bergman-iam/lifecycle-sync-29968685-dw7mq to hoster
+14m         Normal    Scheduled           pod/bergman-portaal-77d5d7ccd6-mcj6p    Successfully assigned bergman-iam/bergman-portaal-77d5d7ccd6-mcj6p to hoster
+57m         Normal    SuccessfulCreate    job/lifecycle-sync-29968685             Created pod: lifecycle-sync-29968685-dw7mq
+57m         Normal    Pulled              pod/lifecycle-sync-29968685-dw7mq       Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+57m         Normal    Created             pod/lifecycle-sync-29968685-dw7mq       Container created
+57m         Normal    Started             pod/lifecycle-sync-29968685-dw7mq       Container started
+57m         Normal    Completed           job/lifecycle-sync-29968685             Job completed
+52m         Normal    SuccessfulCreate    job/lifecycle-sync-29968690             Created pod: lifecycle-sync-29968690-7hx2q
+52m         Normal    Pulled              pod/lifecycle-sync-29968690-7hx2q       Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+52m         Normal    Started             pod/lifecycle-sync-29968690-7hx2q       Container started
+52m         Normal    Created             pod/lifecycle-sync-29968690-7hx2q       Container created
+52m         Normal    Completed           job/lifecycle-sync-29968690             Job completed
+47m         Normal    SuccessfulCreate    job/lifecycle-sync-29968695             Created pod: lifecycle-sync-29968695-zlvmh
+47m         Normal    Pulled              pod/lifecycle-sync-29968695-zlvmh       Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+47m         Normal    Created             pod/lifecycle-sync-29968695-zlvmh       Container created
+47m         Normal    Started             pod/lifecycle-sync-29968695-zlvmh       Container started
+47m         Normal    Completed           job/lifecycle-sync-29968695             Job completed
+42m         Normal    Pulled              pod/lifecycle-sync-29968700-jnrqg       Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+42m         Normal    SuccessfulCreate    job/lifecycle-sync-29968700             Created pod: lifecycle-sync-29968700-jnrqg
+42m         Normal    Created             pod/lifecycle-sync-29968700-jnrqg       Container created
+42m         Normal    Started             pod/lifecycle-sync-29968700-jnrqg       Container started
+42m         Normal    Completed           job/lifecycle-sync-29968700             Job completed
+37m         Normal    SuccessfulCreate    job/lifecycle-sync-29968705             Created pod: lifecycle-sync-29968705-58p54
+37m         Normal    Pulled              pod/lifecycle-sync-29968705-58p54       Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+37m         Normal    Created             pod/lifecycle-sync-29968705-58p54       Container created
+37m         Normal    Started             pod/lifecycle-sync-29968705-58p54       Container started
+37m         Normal    Completed           job/lifecycle-sync-29968705             Job completed
+32m         Normal    SuccessfulCreate    job/lifecycle-sync-29968710             Created pod: lifecycle-sync-29968710-cswsd
+32m         Normal    Pulled              pod/lifecycle-sync-29968710-cswsd       Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+32m         Normal    Started             pod/lifecycle-sync-29968710-cswsd       Container started
+32m         Normal    Created             pod/lifecycle-sync-29968710-cswsd       Container created
+32m         Normal    Completed           job/lifecycle-sync-29968710             Job completed
+27m         Normal    SuccessfulCreate    job/lifecycle-sync-29968715             Created pod: lifecycle-sync-29968715-sgth8
+27m         Normal    Pulled              pod/lifecycle-sync-29968715-sgth8       Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+27m         Normal    Created             pod/lifecycle-sync-29968715-sgth8       Container created
+27m         Normal    Started             pod/lifecycle-sync-29968715-sgth8       Container started
+27m         Normal    Completed           job/lifecycle-sync-29968715             Job completed
+22m         Normal    SuccessfulCreate    job/lifecycle-sync-29968720             Created pod: lifecycle-sync-29968720-j72pd
+22m         Normal    Started             pod/lifecycle-sync-29968720-j72pd       Container started
+22m         Normal    Pulled              pod/lifecycle-sync-29968720-j72pd       Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+22m         Normal    Created             pod/lifecycle-sync-29968720-j72pd       Container created
+22m         Normal    Completed           job/lifecycle-sync-29968720             Job completed
+17m         Normal    Pulled              pod/lifecycle-sync-29968725-fn5l6       Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+17m         Normal    SuccessfulCreate    job/lifecycle-sync-29968725             Created pod: lifecycle-sync-29968725-fn5l6
+17m         Normal    Started             pod/lifecycle-sync-29968725-fn5l6       Container started
+17m         Normal    Created             pod/lifecycle-sync-29968725-fn5l6       Container created
+17m         Normal    Completed           job/lifecycle-sync-29968725             Job completed
+14m         Normal    SuccessfulCreate    replicaset/bergman-portaal-77d5d7ccd6   Created pod: bergman-portaal-77d5d7ccd6-mcj6p
+14m         Normal    SuccessfulCreate    replicaset/keycloak-7f7d79495d          Created pod: keycloak-7f7d79495d-sncv2
+14m         Normal    Pulled              pod/keycloak-7f7d79495d-sncv2           Container image "quay.io/keycloak/keycloak:26.0.0" already present on machine and can be accessed by the pod
+14m         Normal    Created             pod/keycloak-7f7d79495d-sncv2           Container created
+14m         Normal    Started             pod/keycloak-7f7d79495d-sncv2           Container started
+14m         Normal    Pulled              pod/bergman-portaal-77d5d7ccd6-mcj6p    Container image "bergman-portaal:1.0" already present on machine and can be accessed by the pod
+14m         Normal    SuccessfulDelete    replicaset/keycloak-7f7d79495d          Deleted pod: keycloak-7f7d79495d-sncv2
+14m         Normal    Killing             pod/bergman-portaal-7577f8fb86-rg8zq    Stopping container portaal
+14m         Normal    SuccessfulCreate    replicaset/bergman-portaal-7577f8fb86   Created pod: bergman-portaal-7577f8fb86-xndbs
+14m         Normal    SuccessfulDelete    replicaset/bergman-portaal-7577f8fb86   Deleted pod: bergman-portaal-7577f8fb86-rg8zq
+14m         Normal    Created             pod/bergman-portaal-77d5d7ccd6-mcj6p    Container created
+14m         Normal    ScalingReplicaSet   deployment/bergman-portaal              Scaled up replica set bergman-portaal-7577f8fb86 from 0 to 1
+14m         Normal    Started             pod/bergman-portaal-77d5d7ccd6-mcj6p    Container started
+14m         Normal    Killing             pod/keycloak-7f7d79495d-sncv2           Stopping container keycloak
+14m         Normal    SuccessfulDelete    replicaset/bergman-portaal-77d5d7ccd6   Deleted pod: bergman-portaal-77d5d7ccd6-mcj6p
+14m         Normal    Killing             pod/bergman-portaal-77d5d7ccd6-mcj6p    Stopping container portaal
+14m         Normal    Started             pod/bergman-portaal-7577f8fb86-xndbs    Container started
+14m         Normal    Created             pod/bergman-portaal-7577f8fb86-xndbs    Container created
+14m         Normal    Pulled              pod/bergman-portaal-7577f8fb86-xndbs    Container image "bergman-portaal:1.0" already present on machine and can be accessed by the pod
+13m         Warning   Unhealthy           pod/keycloak-7f7d79495d-sncv2           Readiness probe failed: Get "http://10.42.0.124:8080/realms/bergman-clinics": dial tcp 10.42.0.124:8080: connect: connection refused
+12m         Normal    SuccessfulCreate    job/lifecycle-sync-29968730             Created pod: lifecycle-sync-29968730-blwkd
+12m         Normal    Created             pod/lifecycle-sync-29968730-blwkd       Container created
+12m         Normal    Started             pod/lifecycle-sync-29968730-blwkd       Container started
+12m         Normal    Pulled              pod/lifecycle-sync-29968730-blwkd       Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+12m         Normal    SuccessfulCreate    replicaset/bergman-portaal-77d5d7ccd6   Created pod: bergman-portaal-77d5d7ccd6-ht6c5
+12m         Normal    SuccessfulCreate    replicaset/keycloak-7f7d79495d          Created pod: keycloak-7f7d79495d-q56r2
+12m         Normal    SuccessfulDelete    replicaset/bergman-portaal-77d5d7ccd6   Deleted pod: bergman-portaal-77d5d7ccd6-ht6c5
+12m         Normal    Created             pod/keycloak-7f7d79495d-q56r2           Container created
+12m         Normal    Created             pod/bergman-portaal-77d5d7ccd6-ht6c5    Container created
+12m         Normal    Killing             pod/keycloak-7f7d79495d-q56r2           Stopping container keycloak
+12m         Normal    Pulled              pod/bergman-portaal-77d5d7ccd6-ht6c5    Container image "bergman-portaal:1.0" already present on machine and can be accessed by the pod
+12m         Normal    SuccessfulDelete    replicaset/keycloak-7f7d79495d          Deleted pod: keycloak-7f7d79495d-q56r2
+12m         Normal    Started             pod/keycloak-7f7d79495d-q56r2           Container started
+12m         Normal    Pulled              pod/keycloak-7f7d79495d-q56r2           Container image "quay.io/keycloak/keycloak:26.0.0" already present on machine and can be accessed by the pod
+12m         Normal    Completed           job/lifecycle-sync-29968730             Job completed
+12m         Normal    Started             pod/bergman-portaal-77d5d7ccd6-ht6c5    Container started
+12m         Normal    Killing             pod/bergman-portaal-77d5d7ccd6-ht6c5    Stopping container portaal
+12m         Normal    SuccessfulCreate    replicaset/keycloak-7f7d79495d          Created pod: keycloak-7f7d79495d-wblz4
+12m         Normal    SuccessfulCreate    replicaset/bergman-portaal-77d5d7ccd6   Created pod: bergman-portaal-77d5d7ccd6-ggcl4
+12m         Normal    SuccessfulDelete    replicaset/keycloak-7f7d79495d          Deleted pod: keycloak-7f7d79495d-wblz4
+12m         Normal    Pulled              pod/keycloak-7f7d79495d-wblz4           Container image "quay.io/keycloak/keycloak:26.0.0" already present on machine and can be accessed by the pod
+12m         Normal    Created             pod/keycloak-7f7d79495d-wblz4           Container created
+12m         Normal    Pulled              pod/bergman-portaal-77d5d7ccd6-ggcl4    Container image "bergman-portaal:1.0" already present on machine and can be accessed by the pod
+11m         Normal    Started             pod/keycloak-7f7d79495d-wblz4           Container started
+11m         Normal    Killing             pod/keycloak-7f7d79495d-wblz4           Stopping container keycloak
+11m         Normal    SuccessfulDelete    replicaset/bergman-portaal-77d5d7ccd6   Deleted pod: bergman-portaal-77d5d7ccd6-ggcl4
+11m         Normal    Created             pod/bergman-portaal-77d5d7ccd6-ggcl4    Container created
+11m         Normal    Started             pod/bergman-portaal-77d5d7ccd6-ggcl4    Container started
+11m         Normal    Killing             pod/bergman-portaal-77d5d7ccd6-ggcl4    Stopping container portaal
+11m         Warning   Unhealthy           pod/keycloak-7f7d79495d-q56r2           Readiness probe failed: Get "http://10.42.0.128:8080/realms/bergman-clinics": dial tcp 10.42.0.128:8080: connect: connection refused
+11m         Normal    SuccessfulDelete    replicaset/keycloak-7f7d79495d          Deleted pod: keycloak-7f7d79495d-zv44j
+11m         Normal    SuccessfulCreate    replicaset/keycloak-7f7d79495d          Created pod: keycloak-7f7d79495d-zv44j
+11m         Normal    SuccessfulCreate    replicaset/bergman-portaal-77d5d7ccd6   Created pod: bergman-portaal-77d5d7ccd6-9hvlv
+11m         Normal    SuccessfulDelete    replicaset/bergman-portaal-77d5d7ccd6   Deleted pod: bergman-portaal-77d5d7ccd6-9hvlv
+11m         Normal    Started             pod/bergman-portaal-77d5d7ccd6-9hvlv    Container started
+11m         Normal    Pulled              pod/bergman-portaal-77d5d7ccd6-9hvlv    Container image "bergman-portaal:1.0" already present on machine and can be accessed by the pod
+11m         Normal    Created             pod/bergman-portaal-77d5d7ccd6-9hvlv    Container created
+11m         Normal    Killing             pod/bergman-portaal-77d5d7ccd6-9hvlv    Stopping container portaal
+11m         Warning   Unhealthy           pod/keycloak-7f7d79495d-wblz4           Readiness probe failed: Get "http://10.42.0.130:8080/realms/bergman-clinics": dial tcp 10.42.0.130:8080: connect: connection refused
+11m         Normal    SuccessfulCreate    replicaset/keycloak-7f7d79495d          Created pod: keycloak-7f7d79495d-tm4zk
+11m         Normal    SuccessfulDelete    replicaset/keycloak-7f7d79495d          Deleted pod: keycloak-7f7d79495d-tm4zk
+11m         Normal    SuccessfulCreate    replicaset/bergman-portaal-77d5d7ccd6   Created pod: bergman-portaal-77d5d7ccd6-wdbw9
+11m         Normal    Pulled              pod/keycloak-7f7d79495d-tm4zk           Container image "quay.io/keycloak/keycloak:26.0.0" already present on machine and can be accessed by the pod
+11m         Normal    Killing             pod/bergman-portaal-77d5d7ccd6-wdbw9    Stopping container portaal
+11m         Normal    Started             pod/keycloak-7f7d79495d-tm4zk           Container started
+11m         Normal    Created             pod/keycloak-7f7d79495d-tm4zk           Container created
+11m         Normal    SuccessfulDelete    replicaset/bergman-portaal-77d5d7ccd6   Deleted pod: bergman-portaal-77d5d7ccd6-wdbw9
+11m         Normal    Killing             pod/keycloak-7f7d79495d-tm4zk           Stopping container keycloak
+11m         Normal    Pulled              pod/bergman-portaal-77d5d7ccd6-wdbw9    Container image "bergman-portaal:1.0" already present on machine and can be accessed by the pod
+11m         Normal    Created             pod/bergman-portaal-77d5d7ccd6-wdbw9    Container created
+11m         Normal    Started             pod/bergman-portaal-77d5d7ccd6-wdbw9    Container started
+11m         Normal    SuccessfulCreate    replicaset/bergman-portaal-77d5d7ccd6   Created pod: bergman-portaal-77d5d7ccd6-ts5g6
+11m         Normal    SuccessfulCreate    replicaset/keycloak-7f7d79495d          Created pod: keycloak-7f7d79495d-8gxsj
+11m         Normal    SuccessfulDelete    replicaset/keycloak-7f7d79495d          Deleted pod: keycloak-7f7d79495d-8gxsj
+11m         Normal    Created             pod/bergman-portaal-77d5d7ccd6-ts5g6    Container created
+11m         Normal    Created             pod/keycloak-7f7d79495d-8gxsj           Container created
+11m         Normal    Pulled              pod/keycloak-7f7d79495d-8gxsj           Container image "quay.io/keycloak/keycloak:26.0.0" already present on machine and can be accessed by the pod
+11m         Normal    Started             pod/keycloak-7f7d79495d-8gxsj           Container started
+11m         Normal    SuccessfulDelete    replicaset/bergman-portaal-77d5d7ccd6   Deleted pod: bergman-portaal-77d5d7ccd6-ts5g6
+11m         Normal    ScalingReplicaSet   deployment/bergman-portaal              Scaled down replica set bergman-portaal-77d5d7ccd6 from 1 to 0
+11m         Normal    Pulled              pod/bergman-portaal-77d5d7ccd6-ts5g6    Container image "bergman-portaal:1.0" already present on machine and can be accessed by the pod
+11m         Normal    Started             pod/bergman-portaal-77d5d7ccd6-ts5g6    Container started
+11m         Normal    Killing             pod/keycloak-7f7d79495d-8gxsj           Stopping container keycloak
+11m         Normal    Killing             pod/bergman-portaal-77d5d7ccd6-ts5g6    Stopping container portaal
+10m         Warning   Unhealthy           pod/keycloak-7f7d79495d-tm4zk           Readiness probe failed: Get "http://10.42.0.133:8080/realms/bergman-clinics": dial tcp 10.42.0.133:8080: connect: connection refused
+10m         Normal    SuccessfulCreate    replicaset/keycloak-7f7d79495d          Created pod: keycloak-7f7d79495d-szvzk
+10m         Normal    ScalingReplicaSet   deployment/bergman-portaal              Scaled up replica set bergman-portaal-77d5d7ccd6 from 0 to 1
+10m         Normal    SuccessfulCreate    replicaset/bergman-portaal-77d5d7ccd6   Created pod: bergman-portaal-77d5d7ccd6-h9s8j
+10m         Normal    SuccessfulDelete    replicaset/keycloak-7f7d79495d          Deleted pod: keycloak-7f7d79495d-szvzk
+10m         Normal    ScalingReplicaSet   deployment/keycloak                     Scaled down replica set keycloak-7f7d79495d from 1 to 0
+10m         Normal    Created             pod/keycloak-7f7d79495d-szvzk           Container created
+10m         Normal    Pulled              pod/bergman-portaal-77d5d7ccd6-h9s8j    Container image "bergman-portaal:1.0" already present on machine and can be accessed by the pod
+10m         Normal    Pulled              pod/keycloak-7f7d79495d-szvzk           Container image "quay.io/keycloak/keycloak:26.0.0" already present on machine and can be accessed by the pod
+10m         Normal    SuccessfulDelete    replicaset/bergman-portaal-7577f8fb86   Deleted pod: bergman-portaal-7577f8fb86-xndbs
+10m         Normal    Killing             pod/keycloak-7f7d79495d-szvzk           Stopping container keycloak
+10m         Normal    Started             pod/keycloak-7f7d79495d-szvzk           Container started
+10m         Normal    Started             pod/bergman-portaal-77d5d7ccd6-h9s8j    Container started
+10m         Normal    Created             pod/bergman-portaal-77d5d7ccd6-h9s8j    Container created
+10m         Normal    Killing             pod/bergman-portaal-7577f8fb86-xndbs    Stopping container portaal
+10m         Normal    ScalingReplicaSet   deployment/bergman-portaal              Scaled down replica set bergman-portaal-7577f8fb86 from 1 to 0
+10m         Warning   Unhealthy           pod/keycloak-7f7d79495d-8gxsj           Readiness probe failed: Get "http://10.42.0.136:8080/realms/bergman-clinics": dial tcp 10.42.0.136:8080: connect: connection refused
+10m         Normal    SuccessfulCreate    replicaset/keycloak-7f7d79495d          Created pod: keycloak-7f7d79495d-qbtqf
+10m         Normal    ScalingReplicaSet   deployment/keycloak                     Scaled up replica set keycloak-7f7d79495d from 0 to 1
+10m         Normal    Started             pod/keycloak-7f7d79495d-qbtqf           Container started
+10m         Normal    Created             pod/keycloak-7f7d79495d-qbtqf           Container created
+10m         Normal    Pulled              pod/keycloak-7f7d79495d-qbtqf           Container image "quay.io/keycloak/keycloak:26.0.0" already present on machine and can be accessed by the pod
+10m         Warning   Unhealthy           pod/keycloak-7f7d79495d-szvzk           Readiness probe failed: Get "http://10.42.0.137:8080/realms/bergman-clinics": dial tcp 10.42.0.137:8080: connect: connection refused
+9m2s        Warning   Unhealthy           pod/keycloak-7f7d79495d-qbtqf           Readiness probe failed: Get "http://10.42.0.139:8080/realms/bergman-clinics": dial tcp 10.42.0.139:8080: connect: connection refused
+8m51s       Normal    ScalingReplicaSet   deployment/keycloak                     Scaled down replica set keycloak-597fbfd7c8 from 1 to 0
+8m51s       Normal    SuccessfulDelete    replicaset/keycloak-597fbfd7c8          Deleted pod: keycloak-597fbfd7c8-z89c2
+8m51s       Normal    Killing             pod/keycloak-597fbfd7c8-z89c2           Stopping container keycloak
+7m27s       Normal    SuccessfulCreate    job/lifecycle-sync-29968735             Created pod: lifecycle-sync-29968735-4jh44
+7m26s       Normal    Started             pod/lifecycle-sync-29968735-4jh44       Container started
+7m26s       Normal    Created             pod/lifecycle-sync-29968735-4jh44       Container created
+7m26s       Normal    Pulled              pod/lifecycle-sync-29968735-4jh44       Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+7m16s       Normal    Completed           job/lifecycle-sync-29968735             Job completed
+7m16s       Normal    SuccessfulDelete    cronjob/lifecycle-sync                  (combined from similar events): Deleted job lifecycle-sync-29968720
+2m27s       Normal    SuccessfulCreate    job/lifecycle-sync-29968740             Created pod: lifecycle-sync-29968740-w27qj
+2m27s       Normal    SuccessfulCreate    cronjob/lifecycle-sync                  (combined from similar events): Created job lifecycle-sync-29968740
+2m26s       Normal    Pulled              pod/lifecycle-sync-29968740-w27qj       Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+2m26s       Normal    Created             pod/lifecycle-sync-29968740-w27qj       Container created
+2m26s       Normal    Started             pod/lifecycle-sync-29968740-w27qj       Container started
+2m16s       Normal    Completed           job/lifecycle-sync-29968740             Job completed

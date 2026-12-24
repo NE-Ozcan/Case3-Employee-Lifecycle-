@@ -1,0 +1,12 @@
+NAME                               READY   STATUS      RESTARTS         AGE     IP            NODE     NOMINATED NODE   READINESS GATES
+bergman-portaal-77d5d7ccd6-h9s8j   1/1     Running     0                2m40s   10.42.0.138   hoster   <none>           <none>
+grafana-8ffbc9cf4-6kkbn            1/1     Running     10 (3h50m ago)   14d     10.42.0.70    hoster   <none>           <none>
+keycloak-7f7d79495d-qbtqf          1/1     Running     0                2m20s   10.42.0.139   hoster   <none>           <none>
+lifecycle-sync-29968720-j72pd      0/1     Completed   0                14m     10.42.0.122   hoster   <none>           <none>
+lifecycle-sync-29968725-fn5l6      0/1     Completed   0                9m18s   10.42.0.123   hoster   <none>           <none>
+lifecycle-sync-29968730-blwkd      0/1     Completed   0                4m18s   10.42.0.127   hoster   <none>           <none>
+loki-57466c6bc9-dvms8              1/1     Running     10 (3h50m ago)   14d     10.42.0.72    hoster   <none>           <none>
+node-exporter-647449bc54-lh6dl     1/1     Running     10 (3h50m ago)   14d     10.42.0.69    hoster   <none>           <none>
+postgres-db-599fb8c5bc-9nbk5       1/1     Running     6 (3h50m ago)    9d      10.42.0.73    hoster   <none>           <none>
+prometheus-797cff94d6-vc7jn        1/1     Running     10 (3h50m ago)   14d     10.42.0.77    hoster   <none>           <none>
+promtail-nrrbh                     1/1     Running     10 (3h50m ago)   14d     10.42.0.66    hoster   <none>           <none>
