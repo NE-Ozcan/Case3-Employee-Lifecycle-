@@ -45,6 +45,7 @@ date -Iseconds > "$OUT/start.txt"
 set +e
 k6 run -e PROFILE="$PROFILE" \
   ${TARGET_IP:+-e TARGET_IP="$TARGET_IP"} ${SCHEME:+-e SCHEME="$SCHEME"} ${KC_PREFIX:+-e KC_PREFIX="$KC_PREFIX"} \
+  ${INSECURE_TLS:+-e INSECURE_TLS="$INSECURE_TLS"} \
   ${CLIENT_ID:+-e CLIENT_ID="$CLIENT_ID"} ${PEAK_VUS:+-e PEAK_VUS="$PEAK_VUS"} \
   ${TEST_USER:+-e TEST_USER="$TEST_USER"} ${TEST_PASS:+-e TEST_PASS="$TEST_PASS"} \
   --summary-export "$OUT/k6_summary.json" "$HERE/k6-keycloak-oidc.js" | tee "$OUT/k6_output.txt"

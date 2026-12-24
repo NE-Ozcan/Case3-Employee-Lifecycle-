@@ -1,0 +1,248 @@
+{
+    "metrics": {
+        "http_req_blocked": {
+            "med": 0.007764,
+            "p(90)": 0.011675,
+            "p(95)": 4.4016006999999995,
+            "p(99)": 138.72672074000025,
+            "max": 295.925942,
+            "avg": 5.636138581818184
+        },
+        "iterations": {
+            "count": 24,
+            "rate": 0.6924011238501121,
+            "thresholds": {
+                "count>0": false
+            }
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 402.08182929999964,
+            "p(99)": 651.2611439899998,
+            "max": 730.319861,
+            "avg": 150.72187185,
+            "med": 89.09754699999999,
+            "p(90)": 357.5870974
+        },
+        "group_duration": {
+            "p(95)": 231.624752,
+            "p(99)": 318.4821636000002,
+            "max": 355.735054,
+            "avg": 81.05481826666664,
+            "med": 42.60866,
+            "p(90)": 189.9976848
+        },
+        "http_req_waiting": {
+            "avg": 128.36377356363636,
+            "med": 46.843127,
+            "p(90)": 311.80723220000004,
+            "p(95)": 381.70985379999996,
+            "p(99)": 620.6890511200002,
+            "max": 730.161778
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 2
+        },
+        "http_req_duration{endpoint:token}": {
+            "avg": 381.09082211111115,
+            "med": 324.750625,
+            "p(90)": 568.1481338,
+            "p(95)": 649.2339973999999,
+            "p(99)": 714.1026882799999,
+            "max": 730.319861,
+            "thresholds": {
+                "p(95)<3000": false
+            }
+        },
+        "http_req_receiving": {
+            "avg": 0.1621388,
+            "med": 0.144187,
+            "p(90)": 0.2218946000000001,
+            "p(95)": 0.2724843,
+            "p(99)": 0.44509268,
+            "max": 0.467966
+        },
+        "http_req_duration{endpoint:login_page}": {
+            "avg": 69.48686793333333,
+            "med": 44.650479,
+            "p(90)": 147.1895768,
+            "p(95)": 179.54347439999992,
+            "p(99)": 221.24540207999996,
+            "max": 231.670884,
+            "thresholds": {
+                "p(95)<1500": false
+            }
+        },
+        "http_req_connecting": {
+            "p(90)": 0,
+            "p(95)": 4.315573,
+            "p(99)": 138.58905508000026,
+            "max": 295.790722,
+            "avg": 5.620518618181818,
+            "med": 0
+        },
+        "vus_max": {
+            "value": 2,
+            "min": 2,
+            "max": 2
+        },
+        "data_sent": {
+            "count": 9961,
+            "rate": 287.3753164446236
+        },
+        "http_req_duration{endpoint:portal}": {
+            "max": 141.238442,
+            "avg": 47.931543533333326,
+            "med": 29.309179,
+            "p(90)": 89.49021259999999,
+            "p(95)": 106.11414509999994,
+            "p(99)": 134.21358261999995,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_req_sending": {
+            "med": 0.029023,
+            "p(90)": 0.0822438,
+            "p(95)": 0.11262919999999998,
+            "p(99)": 0.12249326,
+            "max": 0.125642,
+            "avg": 0.04095841818181819
+        },
+        "http_reqs": {
+            "count": 55,
+            "rate": 1.5867525754898402
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0,
+            "avg": 0,
+            "med": 0
+        },
+        "http_req_duration": {
+            "med": 47.044108,
+            "p(90)": 312.02120020000007,
+            "p(95)": 381.92196399999995,
+            "p(99)": 620.8539451400002,
+            "max": 730.319861,
+            "avg": 128.5668707818182
+        },
+        "data_received": {
+            "count": 218084,
+            "rate": 6291.7336122386605
+        },
+        "checks": {
+            "passes": 48,
+            "fails": 30,
+            "thresholds": {
+                "rate>0.99": true
+            },
+            "value": 0.6153846153846154
+        },
+        "http_req_failed": {
+            "passes": 15,
+            "fails": 40,
+            "thresholds": {
+                "rate<0.01": true
+            },
+            "value": 0.2727272727272727
+        },
+        "iteration_duration": {
+            "p(99)": 4849.221237219999,
+            "max": 4916.568799,
+            "avg": 2743.9336912500003,
+            "med": 2693.059037,
+            "p(90)": 4518.6864441,
+            "p(95)": 4610.3338633
+        },
+        "http_req_duration{endpoint:discovery}": {
+            "avg": 124.36326120000003,
+            "med": 121.832359,
+            "p(90)": 254.4941444,
+            "p(95)": 296.23221699999993,
+            "p(99)": 343.6693409999999,
+            "max": 355.528622,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        }
+    },
+    "root_group": {
+        "checks": {
+            "token 200": {
+                "name": "token 200",
+                "path": "::token 200",
+                "id": "420a825950d8aed9c8bddbeea3994394",
+                "passes": 9,
+                "fails": 0
+            },
+            "access_token aanwezig": {
+                "passes": 9,
+                "fails": 0,
+                "name": "access_token aanwezig",
+                "path": "::access_token aanwezig",
+                "id": "4e38434e6a11e56f61cfb968c5dec084"
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "discovery": {
+                "groups": {},
+                "checks": {
+                        "discovery 200": {
+                            "name": "discovery 200",
+                            "path": "::discovery::discovery 200",
+                            "id": "4f7e9d43291f3b57b9e60bd1cd91bf32",
+                            "passes": 15,
+                            "fails": 0
+                        }
+                    },
+                "name": "discovery",
+                "path": "::discovery",
+                "id": "e88b3e719552f7bba694081214717f7a"
+            },
+            "login_page": {
+                "name": "login_page",
+                "path": "::login_page",
+                "id": "9b7f1c6240970cafb7d94dc23d8db446",
+                "groups": {},
+                "checks": {
+                        "loginpagina 200": {
+                            "name": "loginpagina 200",
+                            "path": "::login_page::loginpagina 200",
+                            "id": "f77a53bbf39c4ce7cea756b9cd8b66c5",
+                            "passes": 0,
+                            "fails": 15
+                        },
+                        "loginformulier aanwezig": {
+                            "fails": 15,
+                            "name": "loginformulier aanwezig",
+                            "path": "::login_page::loginformulier aanwezig",
+                            "id": "7cf7a2ca68feeabf317374cff15d686f",
+                            "passes": 0
+                        }
+                    }
+            },
+            "portal": {
+                "path": "::portal",
+                "id": "80be76c758a5254d5b60ee2920944200",
+                "groups": {},
+                "checks": {
+                        "portaal 200": {
+                            "fails": 0,
+                            "name": "portaal 200",
+                            "path": "::portal::portaal 200",
+                            "id": "4b2b6ae5dc0bc67f3c569de56b822c11",
+                            "passes": 15
+                        }
+                    },
+                "name": "portal"
+            }
+        }
+    }
+}

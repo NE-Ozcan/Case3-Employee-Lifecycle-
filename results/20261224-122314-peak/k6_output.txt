@@ -1,0 +1,72 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /home/emirozcan/Downloads/SCHOOLBRAIN/Case 3 Infra/k6-keycloak-oidc.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 30 max VUs, 8m15s max duration (incl. graceful stop):
+              * browse: Up to 30 looping VUs for 8m0s over 5 stages (gracefulRampDown: 15s, exec: browse, gracefulStop: 30s)
+
+
+running (0m01.0s), 00/30 VUs, 0 complete and 0 interrupted iterations
+browse   [   0% ] 00/30 VUs  0m00.9s/8m00.0s
+
+running (0m02.0s), 00/30 VUs, 0 complete and 0 interrupted iterations
+browse   [   0% ] 00/30 VUs  0m01.9s/8m00.0s
+
+running (0m03.0s), 00/30 VUs, 0 complete and 0 interrupted iterations
+browse   [   1% ] 00/30 VUs  0m02.9s/8m00.0s
+
+running (0m04.0s), 00/30 VUs, 0 complete and 0 interrupted iterations
+browse   [   1% ] 00/30 VUs  0m03.9s/8m00.0s
+
+running (0m05.0s), 00/30 VUs, 0 complete and 0 interrupted iterations
+browse   [   1% ] 00/30 VUs  0m04.9s/8m00.0s
+
+running (0m06.0s), 00/30 VUs, 0 complete and 0 interrupted iterations
+browse   [   1% ] 00/30 VUs  0m05.9s/8m00.0s
+
+running (0m07.0s), 01/30 VUs, 0 complete and 0 interrupted iterations
+browse   [   1% ] 01/30 VUs  0m06.9s/8m00.0s
+
+running (0m08.0s), 01/30 VUs, 0 complete and 0 interrupted iterations
+browse   [   2% ] 01/30 VUs  0m07.9s/8m00.0s
+
+running (0m09.0s), 01/30 VUs, 0 complete and 0 interrupted iterations
+browse   [   2% ] 01/30 VUs  0m08.9s/8m00.0s
+
+running (0m10.0s), 01/30 VUs, 0 complete and 0 interrupted iterations
+browse   [   2% ] 01/30 VUs  0m09.9s/8m00.0s
+
+running (0m11.0s), 01/30 VUs, 0 complete and 0 interrupted iterations
+browse   [   2% ] 01/30 VUs  0m10.9s/8m00.0s
+
+running (0m12.0s), 01/30 VUs, 1 complete and 0 interrupted iterations
+browse   [   2% ] 01/30 VUs  0m11.9s/8m00.0s
+
+running (0m13.0s), 02/30 VUs, 2 complete and 0 interrupted iterations
+browse   [   3% ] 02/30 VUs  0m12.9s/8m00.0s
+
+running (0m14.0s), 02/30 VUs, 3 complete and 0 interrupted iterations
+browse   [   3% ] 02/30 VUs  0m13.9s/8m00.0s
+
+running (0m15.0s), 02/30 VUs, 4 complete and 0 interrupted iterations
+browse   [   3% ] 02/30 VUs  0m14.9s/8m00.0s
+
+running (0m16.0s), 02/30 VUs, 5 complete and 0 interrupted iterations
+browse   [   3% ] 02/30 VUs  0m15.9s/8m00.0s
+
+running (0m17.0s), 02/30 VUs, 5 complete and 0 interrupted iterations
+browse   [   4% ] 02/30 VUs  0m16.9s/8m00.0s
+
+running (0m18.0s), 02/30 VUs, 6 complete and 0 interrupted iterations
+browse   [   4% ] 02/30 VUs  0m17.9s/8m00.0s
+
+running (0m19.0s), 03/30 VUs, 8 complete and 0 interrupted iterations
+browse   [   4% ] 03/30 VUs  0m18.9s/8m00.0s

@@ -1,0 +1,9 @@
+pod,max_cpu_m,max_mem_Mi
+loki-57466c6bc9-dvms8,19,100
+promtail-nrrbh,34,33
+node-exporter-647449bc54-lh6dl,10,13
+grafana-8ffbc9cf4-6kkbn,8,83
+prometheus-797cff94d6-vc7jn,5,51
+postgres-db-599fb8c5bc-9nbk5,34,39
+bergman-portaal-7577f8fb86-rg8zq,201,26
+keycloak-597fbfd7c8-z89c2,1001,1320

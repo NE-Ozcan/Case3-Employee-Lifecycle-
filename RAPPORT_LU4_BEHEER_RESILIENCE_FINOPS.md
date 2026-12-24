@@ -85,6 +85,26 @@ python3 scripts/asbuilt_diagram.py
 2. Controleer dat alle 3 targets (`keycloak`, `prometheus`, `node-exporter`) op **`UP`** staan.
 3. Controleer in het Loki-logpaneel (`{namespace="bergman-iam"}`) dat de herstart van `postgres-db` en de Keycloak-events zichtbaar binnenkomen.
 
+### Test 4 — k6 Piekbelasting & cgroups-bottlenecktest (`hoster`, 24 dec 2026)
+Doel: Meten wat er gebeurt bij 8 minuten piekbelasting (tot **30 VUs** `browse` + **10 VUs** `login` = 40 gelijktijdige virtuele gebruikers) op de live server `hoster` (`100.117.188.101`) inclusief cgroups-metingen (`run_loadtest.sh peak`, bewijsmap `results/20261224-125146-peak`).
+
+| Meetpunt | Gemeten waarde | Drempel / Limiet | Status |
+|---|---|---|---|
+| `discovery` (`/.well-known/openid-configuration`) | `p(95) = 126.68ms` | `< 500ms` | Gehaald |
+| `login_page` (`/protocol/openid-connect/auth`) | `p(95) = 789.08ms` | `< 1500ms` | Gehaald |
+| `token` (`POST /token`, PBKDF2-login) | `p(95) = 1.8s` | `< 3000ms` | Gehaald (latency), **313/692 fouten** |
+| `portal` (`https://portaal.bergman.local/`) | `p(95) = 2.00s` | `< 2000ms` | Overschreden (grensgeval) |
+| `http_req_failed` / `checks` | `3.51%` (`313/8907`) / `94.92%` | `< 1%` / `> 99%` | Overschreden (`exitcode 99`) |
+| `keycloak` piek (cgroups) | **`1001m` CPU / `1320Mi` RAM** | `1000m` CPU / `1536Mi` RAM | **CPU-plafond geraakt**, geen OOM |
+| `bergman-portaal` piek (cgroups) | **`201m` CPU / `26Mi` RAM** | `200m` CPU / `128Mi` RAM | **CPU-plafond geraakt** |
+| `postgres-db` piek (cgroups) | `34m` CPU / `39Mi` RAM | `500m` CPU / `512Mi` RAM | Ruime marge (geen bottleneck) |
+| Pod-stabiliteit (`restarts_before` -> `restarts_after`) | **0 nieuwe restarts** | `0` | Stabiel (0 OOMKills, node `1763m` / `2503Mi`) |
+
+**Conclusie uit de piektest:**
+- De Linux **cgroups-limieten** beschermden het cluster: ondanks 40 gelijktijdige gebruikers en 8.907 requests crashte geen enkele pod (0 OOMKills, 0 restarts).
+- De bottleneck is aantoonbaar **CPU-throttling**, niet RAM of de database: zowel `keycloak` (`1001m / 1000m` door PBKDF2-wachtwoordhashing) als `bergman-portaal` (`201m / 200m`) zaten op 100% van hun CPU-limiet, waardoor `portal` op `p(95)=2s` uitkwam en 313 `/token`-requests faalden.
+- **Concrete vervolgacties:** (1) `bergman-portaal` CPU-limiet verhogen (`200m` -> `400m` in `k3s/07-portaal.yaml`), (2) `keycloak` CPU-limiet verhogen (`1000m` -> `1500m`/`2000m` in `k3s/03-keycloak.yaml`), en (3) `directAccessGrantsEnabled` na de test weer op `false` zetten in Keycloak voor productie-hardening.
+
 ---
 
 ## 5. Transparantie over AI-gebruik (LU2 / LU4 / LU6)

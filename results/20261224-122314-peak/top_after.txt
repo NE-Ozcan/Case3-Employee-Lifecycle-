@@ -1,0 +1,9 @@
+NAME                               CPU(cores)   MEMORY(bytes)   
+bergman-portaal-7577f8fb86-rg8zq   3m           23Mi            
+grafana-8ffbc9cf4-6kkbn            4m           81Mi            
+keycloak-597fbfd7c8-z89c2          111m         483Mi           
+loki-57466c6bc9-dvms8              14m          69Mi            
+node-exporter-647449bc54-lh6dl     8m           12Mi            
+postgres-db-599fb8c5bc-9nbk5       9m           33Mi            
+prometheus-797cff94d6-vc7jn        3m           45Mi            
+promtail-nrrbh                     23m          31Mi            

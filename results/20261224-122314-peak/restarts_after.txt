@@ -1,0 +1,12 @@
+POD                                RESTARTS   LAST_TERMINATED
+bergman-portaal-7577f8fb86-rg8zq   7          Unknown
+grafana-8ffbc9cf4-6kkbn            10         Unknown
+keycloak-597fbfd7c8-z89c2          7          Unknown
+lifecycle-sync-29968510-frmxt      0          <none>
+lifecycle-sync-29968515-qjqvs      0          <none>
+lifecycle-sync-29968520-g6ds4      0          <none>
+loki-57466c6bc9-dvms8              10         Unknown
+node-exporter-647449bc54-lh6dl     10         Unknown
+postgres-db-599fb8c5bc-9nbk5       6          Unknown
+prometheus-797cff94d6-vc7jn        10         Unknown
+promtail-nrrbh                     10         Unknown

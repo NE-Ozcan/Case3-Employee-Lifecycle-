@@ -1,0 +1,197 @@
+LAST SEEN   TYPE      REASON                   OBJECT                                 MESSAGE
+6m13s       Normal    Scheduled                pod/lifecycle-sync-29968540-99xj2      Successfully assigned bergman-iam/lifecycle-sync-29968540-99xj2 to hoster
+101m        Normal    Scheduled                pod/lifecycle-sync-29968445-xktq2      Successfully assigned bergman-iam/lifecycle-sync-29968445-xktq2 to hoster
+73s         Normal    Scheduled                pod/lifecycle-sync-29968545-4jbr9      Successfully assigned bergman-iam/lifecycle-sync-29968545-4jbr9 to hoster
+16m         Normal    Scheduled                pod/lifecycle-sync-29968530-s92fl      Successfully assigned bergman-iam/lifecycle-sync-29968530-s92fl to hoster
+21m         Normal    Scheduled                pod/lifecycle-sync-29968525-dglh8      Successfully assigned bergman-iam/lifecycle-sync-29968525-dglh8 to hoster
+26m         Normal    Scheduled                pod/lifecycle-sync-29968520-g6ds4      Successfully assigned bergman-iam/lifecycle-sync-29968520-g6ds4 to hoster
+31m         Normal    Scheduled                pod/lifecycle-sync-29968515-qjqvs      Successfully assigned bergman-iam/lifecycle-sync-29968515-qjqvs to hoster
+36m         Normal    Scheduled                pod/lifecycle-sync-29968510-frmxt      Successfully assigned bergman-iam/lifecycle-sync-29968510-frmxt to hoster
+41m         Normal    Scheduled                pod/lifecycle-sync-29968505-h8ml5      Successfully assigned bergman-iam/lifecycle-sync-29968505-h8ml5 to hoster
+46m         Normal    Scheduled                pod/lifecycle-sync-29968500-zsz7m      Successfully assigned bergman-iam/lifecycle-sync-29968500-zsz7m to hoster
+51m         Normal    Scheduled                pod/lifecycle-sync-29968495-64tm9      Successfully assigned bergman-iam/lifecycle-sync-29968495-64tm9 to hoster
+56m         Normal    Scheduled                pod/lifecycle-sync-29968490-q9w4j      Successfully assigned bergman-iam/lifecycle-sync-29968490-q9w4j to hoster
+61m         Normal    Scheduled                pod/lifecycle-sync-29968485-qqwsc      Successfully assigned bergman-iam/lifecycle-sync-29968485-qqwsc to hoster
+71m         Normal    Scheduled                pod/lifecycle-sync-29968475-jj4fx      Successfully assigned bergman-iam/lifecycle-sync-29968475-jj4fx to hoster
+11m         Normal    Scheduled                pod/lifecycle-sync-29968535-t4f52      Successfully assigned bergman-iam/lifecycle-sync-29968535-t4f52 to hoster
+81m         Normal    Scheduled                pod/lifecycle-sync-29968465-22h7p      Successfully assigned bergman-iam/lifecycle-sync-29968465-22h7p to hoster
+96m         Normal    Scheduled                pod/lifecycle-sync-29968450-9nj6d      Successfully assigned bergman-iam/lifecycle-sync-29968450-9nj6d to hoster
+91m         Normal    Scheduled                pod/lifecycle-sync-29968455-5zl57      Successfully assigned bergman-iam/lifecycle-sync-29968455-5zl57 to hoster
+76m         Normal    Scheduled                pod/lifecycle-sync-29968470-gtgc8      Successfully assigned bergman-iam/lifecycle-sync-29968470-gtgc8 to hoster
+86m         Normal    Scheduled                pod/lifecycle-sync-29968460-t2wmn      Successfully assigned bergman-iam/lifecycle-sync-29968460-t2wmn to hoster
+66m         Normal    Scheduled                pod/lifecycle-sync-29968480-4sdln      Successfully assigned bergman-iam/lifecycle-sync-29968480-4sdln to hoster
+101m        Normal    SuccessfulCreate         job/lifecycle-sync-29968445            Created pod: lifecycle-sync-29968445-xktq2
+101m        Normal    Started                  pod/lifecycle-sync-29968445-xktq2      Container started
+101m        Normal    Created                  pod/lifecycle-sync-29968445-xktq2      Container created
+101m        Normal    Pulled                   pod/lifecycle-sync-29968445-xktq2      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+101m        Normal    Completed                job/lifecycle-sync-29968445            Job completed
+96m         Normal    SuccessfulCreate         job/lifecycle-sync-29968450            Created pod: lifecycle-sync-29968450-9nj6d
+96m         Normal    Pulled                   pod/lifecycle-sync-29968450-9nj6d      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+96m         Normal    Created                  pod/lifecycle-sync-29968450-9nj6d      Container created
+96m         Normal    Started                  pod/lifecycle-sync-29968450-9nj6d      Container started
+96m         Normal    Completed                job/lifecycle-sync-29968450            Job completed
+91m         Normal    SuccessfulCreate         job/lifecycle-sync-29968455            Created pod: lifecycle-sync-29968455-5zl57
+91m         Normal    Started                  pod/lifecycle-sync-29968455-5zl57      Container started
+91m         Normal    Created                  pod/lifecycle-sync-29968455-5zl57      Container created
+91m         Normal    Pulled                   pod/lifecycle-sync-29968455-5zl57      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+91m         Normal    Completed                job/lifecycle-sync-29968455            Job completed
+86m         Normal    SuccessfulCreate         job/lifecycle-sync-29968460            Created pod: lifecycle-sync-29968460-t2wmn
+86m         Normal    Pulled                   pod/lifecycle-sync-29968460-t2wmn      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+86m         Normal    Created                  pod/lifecycle-sync-29968460-t2wmn      Container created
+86m         Normal    Started                  pod/lifecycle-sync-29968460-t2wmn      Container started
+86m         Normal    Completed                job/lifecycle-sync-29968460            Job completed
+81m         Normal    SuccessfulCreate         job/lifecycle-sync-29968465            Created pod: lifecycle-sync-29968465-22h7p
+81m         Normal    Started                  pod/lifecycle-sync-29968465-22h7p      Container started
+81m         Normal    Pulled                   pod/lifecycle-sync-29968465-22h7p      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+81m         Normal    Created                  pod/lifecycle-sync-29968465-22h7p      Container created
+81m         Normal    Completed                job/lifecycle-sync-29968465            Job completed
+76m         Normal    SuccessfulCreate         job/lifecycle-sync-29968470            Created pod: lifecycle-sync-29968470-gtgc8
+76m         Normal    Pulled                   pod/lifecycle-sync-29968470-gtgc8      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+76m         Normal    Created                  pod/lifecycle-sync-29968470-gtgc8      Container created
+76m         Normal    Started                  pod/lifecycle-sync-29968470-gtgc8      Container started
+76m         Normal    Completed                job/lifecycle-sync-29968470            Job completed
+71m         Normal    SuccessfulCreate         job/lifecycle-sync-29968475            Created pod: lifecycle-sync-29968475-jj4fx
+71m         Normal    Started                  pod/lifecycle-sync-29968475-jj4fx      Container started
+71m         Normal    Pulled                   pod/lifecycle-sync-29968475-jj4fx      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+71m         Normal    Created                  pod/lifecycle-sync-29968475-jj4fx      Container created
+71m         Normal    Completed                job/lifecycle-sync-29968475            Job completed
+66m         Normal    SuccessfulCreate         job/lifecycle-sync-29968480            Created pod: lifecycle-sync-29968480-4sdln
+66m         Normal    Started                  pod/lifecycle-sync-29968480-4sdln      Container started
+66m         Normal    Pulled                   pod/lifecycle-sync-29968480-4sdln      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+66m         Normal    Created                  pod/lifecycle-sync-29968480-4sdln      Container created
+66m         Normal    Completed                job/lifecycle-sync-29968480            Job completed
+61m         Normal    SuccessfulCreate         job/lifecycle-sync-29968485            Created pod: lifecycle-sync-29968485-qqwsc
+61m         Normal    Created                  pod/lifecycle-sync-29968485-qqwsc      Container created
+61m         Normal    Started                  pod/lifecycle-sync-29968485-qqwsc      Container started
+61m         Normal    Pulled                   pod/lifecycle-sync-29968485-qqwsc      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+61m         Normal    Completed                job/lifecycle-sync-29968485            Job completed
+56m         Normal    SuccessfulCreate         job/lifecycle-sync-29968490            Created pod: lifecycle-sync-29968490-q9w4j
+56m         Normal    Created                  pod/lifecycle-sync-29968490-q9w4j      Container created
+56m         Normal    Started                  pod/lifecycle-sync-29968490-q9w4j      Container started
+56m         Normal    Pulled                   pod/lifecycle-sync-29968490-q9w4j      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+56m         Normal    Completed                job/lifecycle-sync-29968490            Job completed
+51m         Normal    SuccessfulCreate         job/lifecycle-sync-29968495            Created pod: lifecycle-sync-29968495-64tm9
+51m         Normal    Started                  pod/lifecycle-sync-29968495-64tm9      Container started
+51m         Normal    Created                  pod/lifecycle-sync-29968495-64tm9      Container created
+51m         Normal    Pulled                   pod/lifecycle-sync-29968495-64tm9      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+51m         Normal    Completed                job/lifecycle-sync-29968495            Job completed
+46m         Normal    SuccessfulCreate         job/lifecycle-sync-29968500            Created pod: lifecycle-sync-29968500-zsz7m
+46m         Normal    SuccessfulCreate         cronjob/lifecycle-sync                 (combined from similar events): Created job lifecycle-sync-29968500
+46m         Normal    Pulled                   pod/lifecycle-sync-29968500-zsz7m      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+46m         Normal    Created                  pod/lifecycle-sync-29968500-zsz7m      Container created
+46m         Normal    Started                  pod/lifecycle-sync-29968500-zsz7m      Container started
+46m         Normal    Completed                job/lifecycle-sync-29968500            Job completed
+42m         Normal    SandboxChanged           pod/node-exporter-647449bc54-lh6dl     Pod sandbox changed, it will be killed and re-created.
+42m         Normal    SandboxChanged           pod/loki-57466c6bc9-dvms8              Pod sandbox changed, it will be killed and re-created.
+42m         Normal    SandboxChanged           pod/grafana-8ffbc9cf4-6kkbn            Pod sandbox changed, it will be killed and re-created.
+42m         Normal    SandboxChanged           pod/promtail-nrrbh                     Pod sandbox changed, it will be killed and re-created.
+42m         Warning   FailedCreatePodSandBox   pod/bergman-portaal-7577f8fb86-rg8zq   Failed to create pod sandbox: rpc error: code = Unknown desc = failed to setup network for sandbox "70ab3778d823f2e91e23c01922afbf857704902a5d99357f3bc2d588a456b500": plugin type="flannel" failed (add): failed to load flannel 'subnet.env' file: open /run/flannel/subnet.env: no such file or directory. Check the flannel pod log for this node.
+42m         Warning   FailedCreatePodSandBox   pod/keycloak-597fbfd7c8-z89c2          Failed to create pod sandbox: rpc error: code = Unknown desc = failed to setup network for sandbox "48031cf334d337edbfe02481205b3b7ca981545217285b5af58354299df88e8f": plugin type="flannel" failed (add): failed to load flannel 'subnet.env' file: open /run/flannel/subnet.env: no such file or directory. Check the flannel pod log for this node.
+42m         Normal    SandboxChanged           pod/postgres-db-599fb8c5bc-9nbk5       Pod sandbox changed, it will be killed and re-created.
+42m         Warning   FailedCreatePodSandBox   pod/prometheus-797cff94d6-vc7jn        Failed to create pod sandbox: rpc error: code = Unknown desc = failed to setup network for sandbox "0951489a473e6bd6f1679552aa51d6ee26e3f042321d8c34f960cc5d3e7fff52": plugin type="flannel" failed (add): failed to load flannel 'subnet.env' file: open /run/flannel/subnet.env: no such file or directory. Check the flannel pod log for this node.
+42m         Normal    Pulled                   pod/loki-57466c6bc9-dvms8              Container image "grafana/loki:3.2.1" already present on machine and can be accessed by the pod
+42m         Normal    Pulled                   pod/promtail-nrrbh                     Container image "grafana/promtail:3.2.1" already present on machine and can be accessed by the pod
+42m         Normal    Pulled                   pod/grafana-8ffbc9cf4-6kkbn            Container image "grafana/grafana:11.3.0" already present on machine and can be accessed by the pod
+42m         Normal    Pulled                   pod/postgres-db-599fb8c5bc-9nbk5       Container image "postgres:16-alpine" already present on machine and can be accessed by the pod
+42m         Normal    Created                  pod/loki-57466c6bc9-dvms8              Container created
+42m         Normal    Started                  pod/promtail-nrrbh                     Container started
+42m         Normal    Created                  pod/grafana-8ffbc9cf4-6kkbn            Container created
+42m         Normal    Started                  pod/loki-57466c6bc9-dvms8              Container started
+42m         Normal    Pulled                   pod/node-exporter-647449bc54-lh6dl     Container image "prom/node-exporter:v1.8.2" already present on machine and can be accessed by the pod
+42m         Normal    Created                  pod/node-exporter-647449bc54-lh6dl     Container created
+42m         Normal    Created                  pod/promtail-nrrbh                     Container created
+42m         Normal    Started                  pod/postgres-db-599fb8c5bc-9nbk5       Container started
+42m         Normal    Started                  pod/node-exporter-647449bc54-lh6dl     Container started
+42m         Normal    Started                  pod/grafana-8ffbc9cf4-6kkbn            Container started
+42m         Normal    Created                  pod/postgres-db-599fb8c5bc-9nbk5       Container created
+42m         Normal    SandboxChanged           pod/keycloak-597fbfd7c8-z89c2          Pod sandbox changed, it will be killed and re-created.
+42m         Normal    Pulled                   pod/keycloak-597fbfd7c8-z89c2          Container image "quay.io/keycloak/keycloak:26.0.0" already present on machine and can be accessed by the pod
+42m         Normal    Created                  pod/keycloak-597fbfd7c8-z89c2          Container created
+42m         Normal    Started                  pod/keycloak-597fbfd7c8-z89c2          Container started
+42m         Normal    Created                  pod/postgres-db-599fb8c5bc-9nbk5       Container created
+42m         Normal    Pulled                   pod/postgres-db-599fb8c5bc-9nbk5       Container image "postgres:16-alpine" already present on machine and can be accessed by the pod
+42m         Normal    Started                  pod/postgres-db-599fb8c5bc-9nbk5       Container started
+41m         Normal    SandboxChanged           pod/bergman-portaal-7577f8fb86-rg8zq   Pod sandbox changed, it will be killed and re-created.
+41m         Normal    Pulled                   pod/prometheus-797cff94d6-vc7jn        Container image "prom/prometheus:v2.55.1" already present on machine and can be accessed by the pod
+41m         Normal    Created                  pod/prometheus-797cff94d6-vc7jn        Container created
+41m         Normal    SandboxChanged           pod/prometheus-797cff94d6-vc7jn        Pod sandbox changed, it will be killed and re-created.
+41m         Normal    Started                  pod/bergman-portaal-7577f8fb86-rg8zq   Container started
+41m         Normal    Started                  pod/prometheus-797cff94d6-vc7jn        Container started
+41m         Normal    Pulled                   pod/bergman-portaal-7577f8fb86-rg8zq   Container image "bergman-portaal:1.0" already present on machine and can be accessed by the pod
+41m         Normal    Created                  pod/bergman-portaal-7577f8fb86-rg8zq   Container created
+41m         Normal    SuccessfulCreate         job/lifecycle-sync-29968505            Created pod: lifecycle-sync-29968505-h8ml5
+41m         Normal    SuccessfulCreate         cronjob/lifecycle-sync                 Created job lifecycle-sync-29968505
+40m         Normal    Created                  pod/lifecycle-sync-29968505-h8ml5      Container created
+40m         Normal    Started                  pod/lifecycle-sync-29968505-h8ml5      Container started
+40m         Normal    Pulled                   pod/lifecycle-sync-29968505-h8ml5      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+40m         Normal    SuccessfulDelete         job/lifecycle-sync-29968505            Deleted pod: lifecycle-sync-29968505-h8ml5
+40m         Normal    Killing                  pod/lifecycle-sync-29968505-h8ml5      Stopping container lifecycle-sync
+40m         Normal    SawCompletedJob          cronjob/lifecycle-sync                 Saw completed job: lifecycle-sync-29968505, condition: Failed
+40m         Normal    SuccessfulDelete         cronjob/lifecycle-sync                 Deleted job lifecycle-sync-29963050
+40m         Warning   BackoffLimitExceeded     job/lifecycle-sync-29968505            Job has reached the specified backoff limit
+39m         Warning   Unhealthy                pod/keycloak-597fbfd7c8-z89c2          Readiness probe failed: Get "http://10.42.0.74:8080/realms/bergman-clinics": dial tcp 10.42.0.74:8080: connect: connection refused
+39m         Warning   Unhealthy                pod/keycloak-597fbfd7c8-z89c2          Readiness probe failed: Get "http://10.42.0.74:8080/realms/bergman-clinics": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+36m         Normal    SuccessfulCreate         cronjob/lifecycle-sync                 Created job lifecycle-sync-29968510
+36m         Normal    SuccessfulCreate         job/lifecycle-sync-29968510            Created pod: lifecycle-sync-29968510-frmxt
+36m         Normal    Started                  pod/lifecycle-sync-29968510-frmxt      Container started
+36m         Normal    Created                  pod/lifecycle-sync-29968510-frmxt      Container created
+36m         Normal    Pulled                   pod/lifecycle-sync-29968510-frmxt      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+35m         Normal    Completed                job/lifecycle-sync-29968510            Job completed
+35m         Normal    SawCompletedJob          cronjob/lifecycle-sync                 Saw completed job: lifecycle-sync-29968510, condition: Complete
+35m         Normal    SuccessfulDelete         cronjob/lifecycle-sync                 Deleted job lifecycle-sync-29968490
+31m         Normal    SuccessfulCreate         cronjob/lifecycle-sync                 Created job lifecycle-sync-29968515
+31m         Normal    SuccessfulCreate         job/lifecycle-sync-29968515            Created pod: lifecycle-sync-29968515-qjqvs
+31m         Normal    Pulled                   pod/lifecycle-sync-29968515-qjqvs      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+31m         Normal    Started                  pod/lifecycle-sync-29968515-qjqvs      Container started
+31m         Normal    Created                  pod/lifecycle-sync-29968515-qjqvs      Container created
+31m         Normal    SawCompletedJob          cronjob/lifecycle-sync                 Saw completed job: lifecycle-sync-29968515, condition: Complete
+31m         Normal    SuccessfulDelete         cronjob/lifecycle-sync                 Deleted job lifecycle-sync-29968495
+31m         Normal    Completed                job/lifecycle-sync-29968515            Job completed
+26m         Normal    SuccessfulCreate         cronjob/lifecycle-sync                 Created job lifecycle-sync-29968520
+26m         Normal    SuccessfulCreate         job/lifecycle-sync-29968520            Created pod: lifecycle-sync-29968520-g6ds4
+26m         Normal    Started                  pod/lifecycle-sync-29968520-g6ds4      Container started
+26m         Normal    Pulled                   pod/lifecycle-sync-29968520-g6ds4      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+26m         Normal    Created                  pod/lifecycle-sync-29968520-g6ds4      Container created
+26m         Normal    SawCompletedJob          cronjob/lifecycle-sync                 Saw completed job: lifecycle-sync-29968520, condition: Complete
+26m         Normal    Completed                job/lifecycle-sync-29968520            Job completed
+26m         Normal    SuccessfulDelete         cronjob/lifecycle-sync                 Deleted job lifecycle-sync-29968500
+21m         Normal    SuccessfulCreate         cronjob/lifecycle-sync                 Created job lifecycle-sync-29968525
+21m         Normal    Pulled                   pod/lifecycle-sync-29968525-dglh8      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+21m         Normal    Created                  pod/lifecycle-sync-29968525-dglh8      Container created
+21m         Normal    SuccessfulCreate         job/lifecycle-sync-29968525            Created pod: lifecycle-sync-29968525-dglh8
+21m         Normal    Started                  pod/lifecycle-sync-29968525-dglh8      Container started
+21m         Normal    Completed                job/lifecycle-sync-29968525            Job completed
+21m         Normal    SuccessfulDelete         cronjob/lifecycle-sync                 Deleted job lifecycle-sync-29968510
+21m         Normal    SawCompletedJob          cronjob/lifecycle-sync                 Saw completed job: lifecycle-sync-29968525, condition: Complete
+16m         Normal    SuccessfulCreate         job/lifecycle-sync-29968530            Created pod: lifecycle-sync-29968530-s92fl
+16m         Normal    SuccessfulCreate         cronjob/lifecycle-sync                 Created job lifecycle-sync-29968530
+16m         Normal    Started                  pod/lifecycle-sync-29968530-s92fl      Container started
+16m         Normal    Pulled                   pod/lifecycle-sync-29968530-s92fl      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+16m         Normal    Created                  pod/lifecycle-sync-29968530-s92fl      Container created
+16m         Normal    Completed                job/lifecycle-sync-29968530            Job completed
+16m         Normal    SuccessfulDelete         cronjob/lifecycle-sync                 Deleted job lifecycle-sync-29968515
+16m         Normal    SawCompletedJob          cronjob/lifecycle-sync                 Saw completed job: lifecycle-sync-29968530, condition: Complete
+11m         Normal    SuccessfulCreate         cronjob/lifecycle-sync                 Created job lifecycle-sync-29968535
+11m         Normal    SuccessfulCreate         job/lifecycle-sync-29968535            Created pod: lifecycle-sync-29968535-t4f52
+11m         Normal    Pulled                   pod/lifecycle-sync-29968535-t4f52      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+11m         Normal    Created                  pod/lifecycle-sync-29968535-t4f52      Container created
+11m         Normal    Started                  pod/lifecycle-sync-29968535-t4f52      Container started
+11m         Normal    SawCompletedJob          cronjob/lifecycle-sync                 Saw completed job: lifecycle-sync-29968535, condition: Complete
+11m         Normal    Completed                job/lifecycle-sync-29968535            Job completed
+11m         Normal    SuccessfulDelete         cronjob/lifecycle-sync                 Deleted job lifecycle-sync-29968520
+6m13s       Normal    SuccessfulCreate         job/lifecycle-sync-29968540            Created pod: lifecycle-sync-29968540-99xj2
+6m13s       Normal    SuccessfulCreate         cronjob/lifecycle-sync                 Created job lifecycle-sync-29968540
+6m12s       Normal    Pulled                   pod/lifecycle-sync-29968540-99xj2      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+6m12s       Normal    Created                  pod/lifecycle-sync-29968540-99xj2      Container created
+6m12s       Normal    Started                  pod/lifecycle-sync-29968540-99xj2      Container started
+6m3s        Normal    SuccessfulDelete         cronjob/lifecycle-sync                 Deleted job lifecycle-sync-29968525
+6m3s        Normal    SawCompletedJob          cronjob/lifecycle-sync                 Saw completed job: lifecycle-sync-29968540, condition: Complete
+6m3s        Normal    Completed                job/lifecycle-sync-29968540            Job completed
+73s         Normal    SuccessfulCreate         job/lifecycle-sync-29968545            Created pod: lifecycle-sync-29968545-4jbr9
+73s         Normal    SuccessfulCreate         cronjob/lifecycle-sync                 Created job lifecycle-sync-29968545
+72s         Normal    Pulled                   pod/lifecycle-sync-29968545-4jbr9      Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+72s         Normal    Created                  pod/lifecycle-sync-29968545-4jbr9      Container created
+72s         Normal    Started                  pod/lifecycle-sync-29968545-4jbr9      Container started
+63s         Normal    Completed                job/lifecycle-sync-29968545            Job completed
+63s         Normal    SuccessfulDelete         cronjob/lifecycle-sync                 Deleted job lifecycle-sync-29968530
+63s         Normal    SawCompletedJob          cronjob/lifecycle-sync                 Saw completed job: lifecycle-sync-29968545, condition: Complete
