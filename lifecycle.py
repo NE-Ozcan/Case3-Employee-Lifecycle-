@@ -13,7 +13,7 @@ import os
 import sys
 
 from ilm_core import joiner, laad_rollen, leaver, mover, setup, sync, toon, toon_audit, toon_rollen
-from ilm_db import AUDIT_PAD, STATUSSEN, Audit, _k, db_bestaat, fout, init_db, lijst, medewerker, zet_db
+from ilm_db import AUDIT_PAD, STATUSSEN, Audit, _k, db_bestaat, fout, init_db, lijst, medewerker, voeg_toe, zet_db
 from ilm_providers import AwsFout, KeycloakFout, maak_provider
 
 
@@ -60,6 +60,12 @@ def main():
     s = sub.add_parser("zet-status", help="HR past de status aan")
     s.add_argument("id", type=int)
     s.add_argument("status", choices=STATUSSEN)
+    s = sub.add_parser("nieuw", help="nieuwe medewerker toevoegen met status 'nieuw'")
+    s.add_argument("voornaam")
+    s.add_argument("achternaam")
+    s.add_argument("rol")
+    s.add_argument("--afdeling", default="Kliniek")
+    s.add_argument("--id", type=int, default=None, dest="mid")
     sub.add_parser("sync", help="hele tabel verwerken op basis van status")
     s = sub.add_parser("audit", help="audit-log tonen")
     s.add_argument("id", type=int, nargs="?")
@@ -81,6 +87,12 @@ def main():
         return zet_db(a.id, a.dry_run, Audit(AUDIT_PAD, "database", a.dry_run), status=a.status)
 
     rollen = laad_rollen()
+    if a.cmd == "nieuw":
+        geldig = rollen.get("rollen", rollen)
+        if a.rol not in geldig:
+            fout(f"Onbekende rol '{a.rol}'. Kies uit: {', '.join(geldig)}")
+            sys.exit(2)
+        return voeg_toe(a.voornaam, a.achternaam, a.rol, a.afdeling, a.mid, a.dry_run, Audit(AUDIT_PAD, "database", a.dry_run))
     if a.cmd == "rollen":
         return toon_rollen(rollen)
     try:

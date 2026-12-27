@@ -209,3 +209,26 @@ def zet_db(mid, dry_run, audit, **velden):
     for veld, nieuw in velden.items():
         audit.log(f"{veld}_gewijzigd", mid, nieuw, detail={"van": oud[veld]})
     ok(f"database: medewerker {mid} -> {velden}")
+
+
+def voeg_toe(voornaam, achternaam, rol, afdeling, mid, dry_run, audit):
+    """Voeg een nieuwe medewerker met status 'nieuw' toe aan de database."""
+    con = db()
+    if mid is None:
+        rij = con.execute("SELECT COALESCE(MAX(id), 1000) + 1 AS volgend_id FROM employees").fetchone()
+        mid = rij["volgend_id"] if isinstance(rij, dict) or hasattr(rij, "keys") else rij[0]
+    email = f"{gebruikersnaam(voornaam, achternaam)}@{EMAILDOMEIN}"
+    if dry_run:
+        plan(f"database: nieuwe medewerker {mid} ({voornaam} {achternaam}, {rol}, {email})")
+        return mid
+    if con.execute("SELECT 1 FROM employees WHERE id = ? OR email = ?", (mid, email)).fetchone():
+        fout(f"Medewerker met ID {mid} of e-mail {email} bestaat al")
+        sys.exit(2)
+    con.execute(
+        "INSERT INTO employees VALUES (?,?,?,?,?,?,?,?)",
+        (mid, voornaam, achternaam, email, afdeling, rol, "nieuw", nu()),
+    )
+    con.commit()
+    audit.log("medewerker_toegevoegd", mid, email, detail={"rol": rol, "afdeling": afdeling})
+    ok(f"Medewerker {mid} ({voornaam} {achternaam}, {rol}) toegevoegd met status 'nieuw'")
+    return mid
