@@ -33,9 +33,9 @@ PostgreSQL / HR-tabel  ──►  lifecycle.py  ──►  Keycloak IdP (op K3s)
 |---|---|
 | `lifecycle.py` | Hoofdscript voor Joiner, Mover, Leaver en Sync (idempotent, `--dry-run`, UTC audit-logging) |
 | `rollen.json` | Rollenmatrix als code (5 zorgrollen binnen Bergman Clinics → groepen & rechten) |
-| `rollenmatrix-template.md` | Werkblad voor rol- en rechtentoewijzing |
+| `docs/rapporten/rollenmatrix-template.md` | Werkblad voor rol- en rechtentoewijzing |
 | `.github/workflows/ci.yml` | GitHub Actions CI-pipeline met geautomatiseerde tests voor joiner, mover, leaver, idempotentie en dry-run |
-| `WS1-CHANGELOG.md` | Wijzigingslog van de oorspronkelijke workshop-kit (`v2.1`) |
+| `docs/rapporten/WS1-CHANGELOG.md` | Wijzigingslog van de oorspronkelijke workshop-kit (`v2.1`) |
 
 ---
 

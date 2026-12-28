@@ -282,9 +282,9 @@ def render_pdf(md_path: Path, pdf_out: Path):
 def main():
     jobs = [
         (REPO / "AS-BUILT.md", INLEVER / "09_As_Built_Architectuur_en_RBAC_Waarheid_CS3.pdf"),
-        (REPO / "RAPPORT_LU4_BEHEER_RESILIENCE_FINOPS.md", INLEVER / "10_Beheeranalyse_Monitoring_Resilience_en_FinOps_LU4.pdf"),
-        (REPO / "RAPPORT_LU3_AUTOMATION_CICD.md", INLEVER / "11_Automatisering_CICD_Pipeline_en_K3s_CronJob_LU3.pdf"),
-        (REPO / "RAPPORT_K3S_KEYCLOAK.md", INLEVER / "12_Troubleshooting_en_Debug_Log_K3s_Keycloak.pdf"),
+        (REPO / "docs/rapporten/RAPPORT_LU4_BEHEER_RESILIENCE_FINOPS.md", INLEVER / "10_Beheeranalyse_Monitoring_Resilience_en_FinOps_LU4.pdf"),
+        (REPO / "docs/rapporten/RAPPORT_LU3_AUTOMATION_CICD.md", INLEVER / "11_Automatisering_CICD_Pipeline_en_K3s_CronJob_LU3.pdf"),
+        (REPO / "docs/rapporten/RAPPORT_K3S_KEYCLOAK.md", INLEVER / "12_Troubleshooting_en_Debug_Log_K3s_Keycloak.pdf"),
     ]
     for src, dst in jobs:
         render_pdf(src, dst)

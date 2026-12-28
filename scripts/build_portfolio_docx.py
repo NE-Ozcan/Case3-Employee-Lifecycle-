@@ -268,15 +268,15 @@ def main():
             "09_As_Built_Architectuur_en_RBAC_Waarheid_CS3.docx",
         ),
         (
-            REPO / "RAPPORT_LU4_BEHEER_RESILIENCE_FINOPS.md",
+            REPO / "docs/rapporten/RAPPORT_LU4_BEHEER_RESILIENCE_FINOPS.md",
             "10_Beheeranalyse_Monitoring_Resilience_en_FinOps_LU4.docx",
         ),
         (
-            REPO / "RAPPORT_LU3_AUTOMATION_CICD.md",
+            REPO / "docs/rapporten/RAPPORT_LU3_AUTOMATION_CICD.md",
             "11_Automatisering_CICD_Pipeline_en_K3s_CronJob_LU3.docx",
         ),
         (
-            REPO / "RAPPORT_K3S_KEYCLOAK.md",
+            REPO / "docs/rapporten/RAPPORT_K3S_KEYCLOAK.md",
             "12_Troubleshooting_en_Debug_Log_K3s_Keycloak.docx",
         ),
     ]

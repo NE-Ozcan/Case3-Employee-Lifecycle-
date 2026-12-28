@@ -54,7 +54,7 @@ kubectl get cronjob,jobs -n bergman-iam && kubectl logs job/lifecycle-test-run -
 ```
 De CronJob (`*/5 * * * *`) draait actief in `bergman-iam`, maakt de 7 medewerkers van Bergman Clinics (`@bergmanclinics.example`) aan in Keycloak met `"uitvoerder": "k3s-cronjob"` en schrijft gestructureerde `AUDIT_JSON`-regels naar `stdout`:
 
-![Bewijs 1: K3s CronJob Joiners en AUDIT_JSON output](docs/screenshots/14_LU3_K3s_CronJob_Joiners_AuditJSON.jpg)
+![Bewijs 1: K3s CronJob Joiners en AUDIT_JSON output](../screenshots/14_LU3_K3s_CronJob_Joiners_AuditJSON.jpg)
 
 ---
 
@@ -67,7 +67,7 @@ kubectl logs job/leaver-demo-run -n bergman-iam
 ```
 Resultaat: de K3s-job controleert de 6 actieve medewerkers (`groepen kloppen al`), herkent Eva als `LEAVER`, verwijdert haar automatisch uit `bergman-alle-medewerkers` en `bergman-chirurgen` in Keycloak, en zet haar database-status op `uit_dienst` (`✔ sync klaar: 0 joiners, 6 gecontroleerd, 1 leavers`):
 
-![Bewijs 2: Automatische Leaver in K3s voor Eva van den Berg](docs/screenshots/15_LU3_K3s_CronJob_Automatische_Leaver_Eva.jpg)
+![Bewijs 2: Automatische Leaver in K3s voor Eva van den Berg](../screenshots/15_LU3_K3s_CronJob_Automatische_Leaver_Eva.jpg)
 
 ---
 
@@ -77,9 +77,9 @@ Tijdens het uitbreiden van de workflow faalde run **#8** op GitHub Actions met `
 - **Herstelactie (`commit ce903b2`):** Regel 28 omgezet naar een YAML block-scalar (`run: |`) én `.github/` toegevoegd aan het `yamllint`-pad zodat workflow-bestanden voortaan zelf ook lokaal en in CI op YAML-syntax worden gecontroleerd.
 - **Resultaat in run #9:** Alle **3 de pipeline-jobs** slagen in `1m 39s` — inclusief het live opstarten en testen van het K3s-cluster in `validate-k3s-deploy` (`1m 16s`):
 
-![Bewijs 3a: GitHub Actions commit- en foutopsporingshistorie (Rood naar Groen)](docs/screenshots/16_LU3_GitHub_Actions_Historie_Rood_naar_Groen.jpg)
+![Bewijs 3a: GitHub Actions commit- en foutopsporingshistorie (Rood naar Groen)](../screenshots/16_LU3_GitHub_Actions_Historie_Rood_naar_Groen.jpg)
 
-![Bewijs 3b: Alle 3 CI/CD jobs groen inclusief validate-k3s-deploy](docs/screenshots/17_LU3_GitHub_Actions_3Jobs_K3s_Deploy_Groen.jpg)
+![Bewijs 3b: Alle 3 CI/CD jobs groen inclusief validate-k3s-deploy](../screenshots/17_LU3_GitHub_Actions_3Jobs_K3s_Deploy_Groen.jpg)
 
 ---
 

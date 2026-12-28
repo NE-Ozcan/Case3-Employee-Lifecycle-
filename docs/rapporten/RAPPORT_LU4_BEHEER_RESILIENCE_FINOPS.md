@@ -78,7 +78,7 @@ python3 scripts/asbuilt_diagram.py
 ```
 *Uitgevoerd op 8 dec 2026 (eigen terminal-bewijs):* Pod `postgres-db-6f87f45f89-lvznp` verwijderd -> K3s rolde een nieuwe pod uit met een **gemeten hersteltijd (RTO) van 9 seconden** (< 60s eis) en `AS-BUILT_Topologie.png` bevestigde groen (`✔ Code = Live Keycloak (6 bergman-* groepen)`, **0 dataverlies op PVC**):
 
-![Eigen terminal-bewijs: PostgreSQL pod crash-recovery met RTO = 9 seconden](docs/screenshots/13_LU4_Postgres_Crash_Recovery_RTO_9s.png)
+![Eigen terminal-bewijs: PostgreSQL pod crash-recovery met RTO = 9 seconden](../screenshots/13_LU4_Postgres_Crash_Recovery_RTO_9s.png)
 
 ### Test 3 — Observability & Log-verificatie tijdens incident
 1. Open Grafana (`http://localhost:3000`) -> IAM Observability Dashboard.
