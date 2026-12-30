@@ -20,6 +20,9 @@ spec:
         - podSelector:
             matchLabels:
               app: lifecycle-sync
+        - podSelector:
+            matchLabels:
+              app: hr-afas
       ports:
         - protocol: TCP
           port: 5432

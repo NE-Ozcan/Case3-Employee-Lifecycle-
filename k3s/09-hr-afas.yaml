@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hr-afas
+  namespace: bergman-iam
+  labels:
+    app: hr-afas
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hr-afas
+  template:
+    metadata:
+      labels:
+        app: hr-afas
+    spec:
+      containers:
+        - name: hr-afas
+          image: bergman-lifecycle-runner:1.0
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+          command: ["python3", "/opt/hr/app.py"]
+          ports:
+            - containerPort: 8001
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: iam-db-secret
+                  key: POSTGRES_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: iam-db-secret
+                  key: POSTGRES_PASSWORD
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+          volumeMounts:
+            - name: hr-code
+              mountPath: /opt/hr
+              readOnly: true
+      volumes:
+        - name: hr-code
+          configMap:
+            name: hr-afas-code
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hr-afas
+  namespace: bergman-iam
+spec:
+  selector:
+    app: hr-afas
+  ports:
+    - protocol: TCP
+      port: 8001
+      targetPort: 8001

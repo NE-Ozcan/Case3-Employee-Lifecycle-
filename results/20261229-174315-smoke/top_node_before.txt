@@ -1,0 +1,2 @@
+NAME                       CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%   
+k3d-bergman-cs3-server-0   208m         2%     1971Mi          13%       

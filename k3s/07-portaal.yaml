@@ -36,6 +36,8 @@ spec:
               value: "bergman-portaal"
             - name: OIDC_REDIRECT_URI
               value: "https://portaal.bergman.local/callback"
+            - name: HR_API_URL
+              value: "http://hr-afas:8001"
           resources:
             requests:
               cpu: "50m"
@@ -43,6 +45,15 @@ spec:
             limits:
               cpu: "400m"
               memory: "128Mi"
+          volumeMounts:
+            - name: portaal-code
+              mountPath: /app/app.py
+              subPath: app.py
+              readOnly: true
+      volumes:
+        - name: portaal-code
+          configMap:
+            name: portaal-code
 ---
 apiVersion: v1
 kind: Service

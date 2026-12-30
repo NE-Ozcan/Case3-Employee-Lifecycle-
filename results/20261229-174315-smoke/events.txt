@@ -1,0 +1,92 @@
+LAST SEEN   TYPE      REASON                 OBJECT                              MESSAGE
+5h1m        Normal    Scheduled              pod/lifecycle-sync-29975740-66cpv   Successfully assigned bergman-iam/lifecycle-sync-29975740-66cpv to k3d-bergman-cs3-server-0
+38m         Normal    Scheduled              pod/lifecycle-sync-29976005-hmw52   Successfully assigned bergman-iam/lifecycle-sync-29976005-hmw52 to k3d-bergman-cs3-server-0
+33m         Normal    Scheduled              pod/lifecycle-sync-29976010-gjc64   Successfully assigned bergman-iam/lifecycle-sync-29976010-gjc64 to k3d-bergman-cs3-server-0
+46m         Normal    Scheduled              pod/lifecycle-sync-29975995-pbrnh   Successfully assigned bergman-iam/lifecycle-sync-29975995-pbrnh to k3d-bergman-cs3-server-0
+28m         Normal    Scheduled              pod/lifecycle-sync-29976015-rzntr   Successfully assigned bergman-iam/lifecycle-sync-29976015-rzntr to k3d-bergman-cs3-server-0
+18m         Normal    Scheduled              pod/lifecycle-sync-29976025-8gnlt   Successfully assigned bergman-iam/lifecycle-sync-29976025-8gnlt to k3d-bergman-cs3-server-0
+18h         Normal    Scheduled              pod/lifecycle-sync-29974940-m2s7r   Successfully assigned bergman-iam/lifecycle-sync-29974940-m2s7r to k3d-bergman-cs3-server-0
+18h         Normal    Scheduled              pod/lifecycle-sync-29974935-4qhnr   Successfully assigned bergman-iam/lifecycle-sync-29974935-4qhnr to k3d-bergman-cs3-server-0
+13m         Normal    Scheduled              pod/lifecycle-sync-29976030-mtgkw   Successfully assigned bergman-iam/lifecycle-sync-29976030-mtgkw to k3d-bergman-cs3-server-0
+23m         Normal    Scheduled              pod/lifecycle-sync-29976020-plpj2   Successfully assigned bergman-iam/lifecycle-sync-29976020-plpj2 to k3d-bergman-cs3-server-0
+8m52s       Normal    Scheduled              pod/lifecycle-sync-29976035-pw7pm   Successfully assigned bergman-iam/lifecycle-sync-29976035-pw7pm to k3d-bergman-cs3-server-0
+8m27s       Normal    Scheduled              pod/postgres-db-6f87f45f89-49qdh    Successfully assigned bergman-iam/postgres-db-6f87f45f89-49qdh to k3d-bergman-cs3-server-0
+43m         Normal    Scheduled              pod/lifecycle-sync-29976000-dtgzw   Successfully assigned bergman-iam/lifecycle-sync-29976000-dtgzw to k3d-bergman-cs3-server-0
+3m52s       Normal    Scheduled              pod/lifecycle-sync-29976040-gxcr2   Successfully assigned bergman-iam/lifecycle-sync-29976040-gxcr2 to k3d-bergman-cs3-server-0
+18h         Normal    SuccessfulCreate       job/lifecycle-sync-29974935         Created pod: lifecycle-sync-29974935-4qhnr
+18h         Normal    Pulled                 pod/lifecycle-sync-29974935-4qhnr   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+18h         Normal    Started                pod/lifecycle-sync-29974935-4qhnr   Container started
+18h         Normal    Created                pod/lifecycle-sync-29974935-4qhnr   Container created
+18h         Normal    Completed              job/lifecycle-sync-29974935         Job completed
+18h         Normal    SuccessfulCreate       job/lifecycle-sync-29974940         Created pod: lifecycle-sync-29974940-m2s7r
+18h         Normal    Started                pod/lifecycle-sync-29974940-m2s7r   Container started
+18h         Normal    Pulled                 pod/lifecycle-sync-29974940-m2s7r   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+18h         Normal    Created                pod/lifecycle-sync-29974940-m2s7r   Container created
+18h         Normal    Completed              job/lifecycle-sync-29974940         Job completed
+5h1m        Warning   TooManyMissedTimes     cronjob/lifecycle-sync              too many missed start times. Set or decrease .spec.startingDeadlineSeconds or check clock skew
+5h1m        Warning   FailedCreate           job/lifecycle-sync-29975740         Error creating: Unauthorized
+5h1m        Normal    SuccessfulCreate       job/lifecycle-sync-29975740         Created pod: lifecycle-sync-29975740-66cpv
+5h1m        Normal    Pulled                 pod/lifecycle-sync-29975740-66cpv   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+5h1m        Normal    Started                pod/lifecycle-sync-29975740-66cpv   Container started
+5h1m        Normal    Created                pod/lifecycle-sync-29975740-66cpv   Container created
+5h1m        Normal    Completed              job/lifecycle-sync-29975740         Job completed
+46m         Warning   FailedCreate           cronjob/lifecycle-sync              Error creating job: Unauthorized
+46m         Warning   FailedCreate           job/lifecycle-sync-29975995         Error creating: Unauthorized
+46m         Normal    SuccessfulCreate       job/lifecycle-sync-29975995         Created pod: lifecycle-sync-29975995-pbrnh
+46m         Normal    Pulled                 pod/lifecycle-sync-29975995-pbrnh   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+46m         Normal    Created                pod/lifecycle-sync-29975995-pbrnh   Container created
+46m         Normal    Started                pod/lifecycle-sync-29975995-pbrnh   Container started
+46m         Normal    Completed              job/lifecycle-sync-29975995         Job completed
+43m         Normal    SuccessfulCreate       job/lifecycle-sync-29976000         Created pod: lifecycle-sync-29976000-dtgzw
+43m         Normal    Pulled                 pod/lifecycle-sync-29976000-dtgzw   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+43m         Normal    Created                pod/lifecycle-sync-29976000-dtgzw   Container created
+43m         Normal    Started                pod/lifecycle-sync-29976000-dtgzw   Container started
+43m         Normal    Completed              job/lifecycle-sync-29976000         Job completed
+38m         Normal    SuccessfulCreate       job/lifecycle-sync-29976005         Created pod: lifecycle-sync-29976005-hmw52
+38m         Normal    Started                pod/lifecycle-sync-29976005-hmw52   Container started
+38m         Normal    Created                pod/lifecycle-sync-29976005-hmw52   Container created
+38m         Normal    Pulled                 pod/lifecycle-sync-29976005-hmw52   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+38m         Normal    Completed              job/lifecycle-sync-29976005         Job completed
+33m         Normal    SuccessfulCreate       job/lifecycle-sync-29976010         Created pod: lifecycle-sync-29976010-gjc64
+33m         Normal    Started                pod/lifecycle-sync-29976010-gjc64   Container started
+33m         Normal    Created                pod/lifecycle-sync-29976010-gjc64   Container created
+33m         Normal    Pulled                 pod/lifecycle-sync-29976010-gjc64   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+33m         Normal    Completed              job/lifecycle-sync-29976010         Job completed
+28m         Normal    SuccessfulCreate       job/lifecycle-sync-29976015         Created pod: lifecycle-sync-29976015-rzntr
+28m         Normal    Started                pod/lifecycle-sync-29976015-rzntr   Container started
+28m         Normal    Pulled                 pod/lifecycle-sync-29976015-rzntr   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+28m         Normal    Created                pod/lifecycle-sync-29976015-rzntr   Container created
+28m         Normal    Completed              job/lifecycle-sync-29976015         Job completed
+23m         Normal    SuccessfulCreate       job/lifecycle-sync-29976020         Created pod: lifecycle-sync-29976020-plpj2
+23m         Normal    Created                pod/lifecycle-sync-29976020-plpj2   Container created
+23m         Normal    Started                pod/lifecycle-sync-29976020-plpj2   Container started
+23m         Normal    Pulled                 pod/lifecycle-sync-29976020-plpj2   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+23m         Normal    Completed              job/lifecycle-sync-29976020         Job completed
+18m         Normal    SuccessfulCreate       job/lifecycle-sync-29976025         Created pod: lifecycle-sync-29976025-8gnlt
+18m         Normal    Pulled                 pod/lifecycle-sync-29976025-8gnlt   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+18m         Normal    Started                pod/lifecycle-sync-29976025-8gnlt   Container started
+18m         Normal    Created                pod/lifecycle-sync-29976025-8gnlt   Container created
+18m         Normal    Completed              job/lifecycle-sync-29976025         Job completed
+13m         Normal    SuccessfulCreate       job/lifecycle-sync-29976030         Created pod: lifecycle-sync-29976030-mtgkw
+13m         Normal    Pulled                 pod/lifecycle-sync-29976030-mtgkw   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+13m         Normal    Started                pod/lifecycle-sync-29976030-mtgkw   Container started
+13m         Normal    Created                pod/lifecycle-sync-29976030-mtgkw   Container created
+13m         Normal    SuccessfulDelete       job/lifecycle-sync-29976030         Deleted pod: lifecycle-sync-29976030-mtgkw
+13m         Normal    Killing                pod/lifecycle-sync-29976030-mtgkw   Stopping container lifecycle-sync
+13m         Warning   BackoffLimitExceeded   job/lifecycle-sync-29976030         Job has reached the specified backoff limit
+8m53s       Normal    SuccessfulCreate       job/lifecycle-sync-29976035         Created pod: lifecycle-sync-29976035-pw7pm
+8m51s       Normal    Pulled                 pod/lifecycle-sync-29976035-pw7pm   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+8m51s       Normal    Created                pod/lifecycle-sync-29976035-pw7pm   Container created
+8m51s       Normal    Started                pod/lifecycle-sync-29976035-pw7pm   Container started
+8m42s       Normal    Completed              job/lifecycle-sync-29976035         Job completed
+8m28s       Normal    SuccessfulCreate       replicaset/postgres-db-6f87f45f89   Created pod: postgres-db-6f87f45f89-49qdh
+8m28s       Normal    Killing                pod/postgres-db-6f87f45f89-tbdhn    Stopping container postgres
+8m27s       Normal    Pulled                 pod/postgres-db-6f87f45f89-49qdh    Container image "postgres:16-alpine" already present on machine and can be accessed by the pod
+8m27s       Normal    Created                pod/postgres-db-6f87f45f89-49qdh    Container created
+8m27s       Normal    Started                pod/postgres-db-6f87f45f89-49qdh    Container started
+3m53s       Normal    SuccessfulCreate       cronjob/lifecycle-sync              (combined from similar events): Created job lifecycle-sync-29976040
+3m53s       Normal    SuccessfulCreate       job/lifecycle-sync-29976040         Created pod: lifecycle-sync-29976040-gxcr2
+3m52s       Normal    Pulled                 pod/lifecycle-sync-29976040-gxcr2   Container image "bergman-lifecycle-runner:1.0" already present on machine and can be accessed by the pod
+3m52s       Normal    Started                pod/lifecycle-sync-29976040-gxcr2   Container started
+3m52s       Normal    Created                pod/lifecycle-sync-29976040-gxcr2   Container created
+3m44s       Normal    Completed              job/lifecycle-sync-29976040         Job completed
