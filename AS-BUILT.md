@@ -76,3 +76,14 @@ python3 scripts/asbuilt_diagram.py      # diagram toont nu groen: "geen drift"
 
 - **Wat met AI is opgezet:** De Python- en HTML-structuur van `scripts/asbuilt_diagram.py` en het eerste opschoonscript (`scripts/opruimen_ino.sh`).
 - **Wat ik zelf heb gecontroleerd en uitgevoerd:** Alle `ino-*` resten uit de live Keycloak-realm verwijderd, de drie scope-diagrammen (`09b`, `09c`, `09d`) apart laten uitwerken om overlap te voorkomen, en handmatig gecontroleerd of elke groep in `rollen.json` 1-op-1 overeenkomt met Keycloak en K3s.
+
+---
+
+## 6. Update (29–31 december 2026): HR / AFAS-PoC Portaal & NetworkPolicy
+
+Om HR-mutaties zonder handmatige terminalcommando's te demonstreren is een interne HR-service toegevoegd op `hoster` (`192.168.2.12` / `100.117.188.101`):
+
+- **HR-API (`k3s/09-hr-afas.yaml`, `hr_afas/app.py`):** Draait non-root (`UID 10001`, poort `8001`) en schrijft direct naar `bergman_hr` (PostgreSQL). Ondersteunt nieuw toevoegen met BW art. 7:652 proeftijd (`proeftijd_tot`, `einddatum`), verlengen (`+6m`, `+1j`, `+2j`, `Vast`), 7-dagen-alerts en direct `uit_dienst` zetten.
+- **Portaal-UI (`portaal/app.py`, route `/hr`):** Alleen toegankelijk met OIDC-groep `bergman-hr` (`403 Forbidden` voor overige rollen). `bergman-portaal` praat via `HR_API_URL=http://hr-afas:8001`.
+- **Zero Trust NetworkPolicy (`k3s/06-network-policies.yaml`):** `postgres-only-iam-access` laat `keycloak`, `lifecycle-sync` en `hr-afas` toe op poort `5432`; `bergman-portaal` blijft op netwerkniveau geblokkeerd van `postgres-db:5432`.
+- **Productie-inpassing:** In productie wordt de `bergman_hr`-tabel vervangen door de AFAS GetConnector / REST API, terwijl `lifecycle-sync` en Keycloak identiek blijven.
